@@ -22,6 +22,13 @@ namespace AutoLevelUpPro
         private static Harmony _harmony;
         private static string _settingsPath;
         private static bool _showLogs;
+        private static string _plannerCodeInput = "";
+        private static string _plannerCustomName = "";
+        private static string _plannerTargetKey = "AUTO";
+        private static string _plannerTargetLabel = "";
+        private static string _plannerStatusEn = "";
+        private static string _plannerStatusZh = "";
+        private static bool _plannerStatusError;
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -146,8 +153,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.0.4</b> (Base Game + DLC1/DLC2/DLC3 Eogunn/DLC4 Stella)",
-                "<b>智能自动加点与强力配装 v1.0.4</b>（本体 + DLC1 绮贝菈 / DLC2 索罗蒙 / DLC3 伊奥贡 / DLC4 斯特拉）"));
+                "<b>Auto Level-Up & Meta Builds v1.1.0</b> (Base + DLC1-DLC4 + rt-planner Import)",
+                "<b>智能自动加点与强力配装 v1.1.0</b>（本体 + DLC1–DLC4 + 支持导入 rt-planner 配装代码）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.Width(50f))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -211,39 +218,139 @@ namespace AutoLevelUpPro
 
             GUILayout.Space(8f);
 
-            // Section 2: Rogue Trader (PC) Meta Build Selector
+            // Section 2: Rogue Trader (PC) Meta Build Selector (Built-in + Imported Planner Builds)
             GUILayout.BeginVertical(GUI.skin.box);
-            GUILayout.Label(UiText.T("<b>2. Rogue Trader (PC) Built-in Top Meta Builds</b>", "<b>2. 行商浪人（主角）内置强力配装选择</b>"));
+            GUILayout.Label(UiText.T("<b>2. Rogue Trader (PC) Builds (Built-in + Imported)</b>", "<b>2. 行商浪人（主角）配装选择（内置强力 + 已导入）</b>"));
 
-            if (BuildMatcher.Database != null && BuildMatcher.Database.PcBuilds != null)
+            List<BuildProfile> allPcBuilds = BuildMatcher.GetAllPcBuilds();
+            for (int i = 0; i < allPcBuilds.Count; i++)
             {
-                for (int i = 0; i < BuildMatcher.Database.PcBuilds.Count; i++)
+                BuildProfile pcBuild = allPcBuilds[i];
+                bool isSelected = string.Equals(Settings.SelectedPcBuildId, pcBuild.Id, StringComparison.OrdinalIgnoreCase);
+                bool isImported = BuildMatcher.IsImportedBuild(pcBuild);
+                string prefix = isSelected ? "[●] " : "[  ] ";
+
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button(prefix + pcBuild.GetDisplayName(zh), GUILayout.Height(24f)))
                 {
-                    BuildProfile pcBuild = BuildMatcher.Database.PcBuilds[i];
-                    bool isSelected = string.Equals(Settings.SelectedPcBuildId, pcBuild.Id, StringComparison.OrdinalIgnoreCase);
-                    string prefix = isSelected ? "[●] " : "[  ] ";
-                    if (GUILayout.Button(prefix + pcBuild.GetDisplayName(zh), GUILayout.Height(24f)))
+                    Settings.SelectedPcBuildId = pcBuild.Id;
+                    SaveSettings();
+                }
+                if (isImported)
+                {
+                    if (GUILayout.Button("×", GUILayout.Width(28f), GUILayout.Height(24f)))
                     {
-                        Settings.SelectedPcBuildId = pcBuild.Id;
-                        SaveSettings();
+                        BuildMatcher.RemovePcImportedBuild(pcBuild.Id);
+                        GUILayout.EndHorizontal();
+                        break;
                     }
-                    if (isSelected)
-                    {
-                        GUIStyle descStyle = new GUIStyle(GUI.skin.label);
-                        descStyle.wordWrap = true;
-                        GUILayout.Label("    " + pcBuild.GetDescription(zh), descStyle);
-                    }
+                }
+                GUILayout.EndHorizontal();
+
+                if (isSelected)
+                {
+                    GUIStyle descStyle = new GUIStyle(GUI.skin.label);
+                    descStyle.wordWrap = true;
+                    GUILayout.Label("    " + pcBuild.GetDescription(zh), descStyle);
                 }
             }
             GUILayout.EndVertical();
 
             GUILayout.Space(8f);
 
-            // Section 3: One-Click Manual Auto-Level Controls
-            GUILayout.BeginVertical(GUI.skin.box);
-            GUILayout.Label(UiText.T("<b>3. One-Click Auto Level-Up (Roster)</b>", "<b>3. 一键自动升满与队伍状态</b>"));
-
+            // Section 3: Import rt-planner.pages.dev Build Code
             bool inGame = Game.HasInstance && Game.Instance.Player != null;
+            List<BaseUnitEntity> rosterUnits = inGame ? LevelUpEngine.GetAllManageableUnits() : new List<BaseUnitEntity>();
+
+            GUILayout.BeginVertical(GUI.skin.box);
+            GUILayout.Label(UiText.T(
+                "<b>3. Import rt-planner.pages.dev Build Code</b> (paste share code or full ?buildCode= URL)",
+                "<b>3. 导入 rt-planner.pages.dev 配装代码</b>（支持直接粘贴代码或完整 ?buildCode= 分享链接）"));
+
+            GUILayout.BeginHorizontal();
+            GUILayout.Label(UiText.T("Code / URL:", "代码/链接:"), GUILayout.Width(76f));
+            _plannerCodeInput = GUILayout.TextField(_plannerCodeInput ?? "", GUILayout.ExpandWidth(true));
+            if (GUILayout.Button(UiText.T("Paste", "粘贴"), GUILayout.Width(58f)))
+            {
+                string clip = GUIUtility.systemCopyBuffer;
+                if (!string.IsNullOrEmpty(clip))
+                {
+                    _plannerCodeInput = clip.Trim();
+                }
+            }
+            if (GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.Width(54f)))
+            {
+                _plannerCodeInput = "";
+                _plannerCustomName = "";
+                _plannerStatusEn = "";
+                _plannerStatusZh = "";
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            GUILayout.Label(UiText.T("Target:", "套用目标:"), GUILayout.Width(76f));
+            string targetDisplay;
+            if (string.Equals(_plannerTargetKey, "AUTO", StringComparison.OrdinalIgnoreCase))
+                targetDisplay = UiText.T("Auto-detect from code", "自动识别代码所属角色");
+            else if (string.Equals(_plannerTargetKey, "PC", StringComparison.OrdinalIgnoreCase))
+                targetDisplay = UiText.T("Rogue Trader (PC)", "行商浪人（主角）");
+            else
+                targetDisplay = !string.IsNullOrEmpty(_plannerTargetLabel) ? _plannerTargetLabel : _plannerTargetKey;
+
+            if (GUILayout.Button(targetDisplay + " ▸", GUILayout.Width(190f)))
+            {
+                CyclePlannerTarget(rosterUnits);
+            }
+            if (!string.Equals(_plannerTargetKey, "AUTO", StringComparison.OrdinalIgnoreCase))
+            {
+                if (GUILayout.Button(UiText.T("Auto", "自动"), GUILayout.Width(48f)))
+                {
+                    _plannerTargetKey = "AUTO";
+                    _plannerTargetLabel = "";
+                }
+            }
+
+            GUILayout.Label(UiText.T("Name (opt):", "备注名(选填):"), GUILayout.Width(82f));
+            _plannerCustomName = GUILayout.TextField(_plannerCustomName ?? "", GUILayout.ExpandWidth(true));
+
+            if (GUILayout.Button(UiText.T("Import & Apply", "导入并应用"), GUILayout.Width(118f)))
+            {
+                string sEn;
+                string sZh;
+                bool ok = BuildMatcher.ImportPlannerBuild(
+                    _plannerCodeInput,
+                    _plannerTargetKey,
+                    _plannerTargetLabel,
+                    _plannerCustomName,
+                    out sEn,
+                    out sZh);
+                _plannerStatusEn = sEn;
+                _plannerStatusZh = sZh;
+                _plannerStatusError = !ok;
+                if (ok)
+                {
+                    _plannerCodeInput = "";
+                    _plannerCustomName = "";
+                }
+            }
+            GUILayout.EndHorizontal();
+
+            if (!string.IsNullOrEmpty(_plannerStatusEn) || !string.IsNullOrEmpty(_plannerStatusZh))
+            {
+                GUIStyle statusStyle = new GUIStyle(GUI.skin.label);
+                statusStyle.wordWrap = true;
+                string msg = zh ? _plannerStatusZh : _plannerStatusEn;
+                string colorTag = _plannerStatusError ? "<color=#ff6666>" : "<color=#66ee88>";
+                GUILayout.Label(colorTag + msg + "</color>", statusStyle);
+            }
+            GUILayout.EndVertical();
+
+            GUILayout.Space(8f);
+
+            // Section 4: One-Click Manual Auto-Level Controls
+            GUILayout.BeginVertical(GUI.skin.box);
+            GUILayout.Label(UiText.T("<b>4. One-Click Auto Level-Up (Roster)</b>", "<b>4. 一键自动升满与队伍状态</b>"));
+
             if (!inGame)
             {
                 GUILayout.Label(UiText.T(
@@ -261,7 +368,7 @@ namespace AutoLevelUpPro
                 {
                     LevelUpEngine.LevelUpAllEligibleUnits(true, Settings.AutoLevelPetsInBackground);
                 }
-                if (GUILayout.Button(UiText.T("Reload builds.json", "重新加载 builds.json"), GUILayout.Height(28f), GUILayout.Width(160f)))
+                if (GUILayout.Button(UiText.T("Reload Builds", "重新加载配装"), GUILayout.Height(28f), GUILayout.Width(140f)))
                 {
                     BuildMatcher.ReloadDatabase();
                 }
@@ -269,10 +376,9 @@ namespace AutoLevelUpPro
 
                 GUILayout.Space(6f);
 
-                List<BaseUnitEntity> units = LevelUpEngine.GetAllManageableUnits();
-                for (int i = 0; i < units.Count; i++)
+                for (int i = 0; i < rosterUnits.Count; i++)
                 {
-                    BaseUnitEntity u = units[i];
+                    BaseUnitEntity u = rosterUnits[i];
                     if (u == null || u.Progression == null) continue;
 
                     int curLv = u.Progression.CharacterLevel;
@@ -281,6 +387,7 @@ namespace AutoLevelUpPro
                     BuildProfile prof = BuildMatcher.ResolveProfileForUnit(u);
                     string buildLabel = prof != null ? prof.GetDisplayName(zh) : "-";
                     string unitGuid = LevelUpEngine.GetUnitIdentifierGuid(u);
+                    bool hasOverride = !u.IsMainCharacter && BuildMatcher.HasCompanionOverride(u);
 
                     GUILayout.BeginHorizontal();
 
@@ -305,8 +412,16 @@ namespace AutoLevelUpPro
                         ? string.Format("Lv.{0}/{1} (+{2})", curLv, maxLv, pending)
                         : string.Format("Lv.{0}", curLv);
 
-                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.Width(220f));
+                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.Width(210f));
                     GUILayout.Label(buildLabel, GUILayout.ExpandWidth(true));
+
+                    if (hasOverride)
+                    {
+                        if (GUILayout.Button(UiText.T("Reset", "还原"), GUILayout.Width(52f)))
+                        {
+                            BuildMatcher.RemoveCompanionOverride(u);
+                        }
+                    }
 
                     GUI.enabled = pending > 0;
                     if (GUILayout.Button(UiText.T("+Tier", "升本阶"), GUILayout.Width(56f)))
@@ -363,10 +478,43 @@ namespace AutoLevelUpPro
             }
 
             GUILayout.Label(UiText.T(
-                "Custom builds file: " + BuildMatcher.GetBuildsJsonPath(),
-                "自定义配装文件路径: " + BuildMatcher.GetBuildsJsonPath()));
+                "Custom builds: " + BuildMatcher.GetBuildsJsonPath() + " | Imported: " + BuildMatcher.GetImportedJsonPath(),
+                "内置配装路径: " + BuildMatcher.GetBuildsJsonPath() + " | 已导入配装: " + BuildMatcher.GetImportedJsonPath()));
 
             GUILayout.EndVertical();
+        }
+
+        private static void CyclePlannerTarget(List<BaseUnitEntity> rosterUnits)
+        {
+            List<string> keys = new List<string> { "AUTO", "PC" };
+            List<string> labels = new List<string> { "", "" };
+
+            if (rosterUnits != null)
+            {
+                for (int i = 0; i < rosterUnits.Count; i++)
+                {
+                    BaseUnitEntity u = rosterUnits[i];
+                    if (u == null || u.IsMainCharacter || u.IsPet) continue;
+                    string g = LevelUpEngine.GetUnitIdentifierGuid(u);
+                    if (string.IsNullOrEmpty(g)) continue;
+                    keys.Add(g);
+                    labels.Add(u.CharacterName ?? g);
+                }
+            }
+
+            int idx = 0;
+            for (int i = 0; i < keys.Count; i++)
+            {
+                if (string.Equals(keys[i], _plannerTargetKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    idx = i;
+                    break;
+                }
+            }
+
+            int next = (idx + 1) % keys.Count;
+            _plannerTargetKey = keys[next];
+            _plannerTargetLabel = labels[next];
         }
     }
 }

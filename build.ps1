@@ -71,16 +71,24 @@ Remove-Item $rspPath -Force -ErrorAction SilentlyContinue
 
 Copy-Item (Join-Path $projectDir "Info.json") (Join-Path $distDir "Info.json") -Force
 Copy-Item (Join-Path $projectDir "Builds\builds.json") (Join-Path $distDir "Builds\builds.json") -Force
+if (Test-Path (Join-Path $projectDir "Builds\rt_planner_map.json")) {
+    Copy-Item (Join-Path $projectDir "Builds\rt_planner_map.json") (Join-Path $distDir "Builds\rt_planner_map.json") -Force
+}
 if (Test-Path (Join-Path $projectDir "README.md")) {
     Copy-Item (Join-Path $projectDir "README.md") (Join-Path $distDir "README.md") -Force
 }
 
-# Install into Rogue Trader UnityModManager\AutoLevelUpPro (preserving Settings.json if present)
+# Install into Rogue Trader UnityModManager\AutoLevelUpPro (preserving Settings.json and imported_builds.json if present)
 $installDir = Join-Path $ummDir "AutoLevelUpPro"
 $settingsPath = Join-Path $installDir "Settings.json"
+$importedPath = Join-Path $installDir "Builds\imported_builds.json"
 $savedSettings = $null
+$savedImported = $null
 if (Test-Path $settingsPath) {
     $savedSettings = [System.IO.File]::ReadAllBytes($settingsPath)
+}
+if (Test-Path $importedPath) {
+    $savedImported = [System.IO.File]::ReadAllBytes($importedPath)
 }
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
@@ -88,9 +96,12 @@ Copy-Item "$distDir\*" $installDir -Recurse -Force
 if ($null -ne $savedSettings) {
     [System.IO.File]::WriteAllBytes($settingsPath, $savedSettings)
 }
+if ($null -ne $savedImported) {
+    [System.IO.File]::WriteAllBytes($importedPath, $savedImported)
+}
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.0.4.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_1.1.0.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null

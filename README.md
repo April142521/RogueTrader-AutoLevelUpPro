@@ -26,21 +26,32 @@
      5. **神圣力量·炎术大师灵能核爆流**（适配任意一阶职业 → 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范）
    - **全 17 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**伊奥贡·操纵者（DLC3）**、**斯特拉·圣迹士（DLC4）**，以及隐藏队友因森蒂娅·库尔达、卡里戈斯·温特斯凯尔、残暴者乌拉隆，外加 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
    - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的二阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载 builds.json」即时生效，无需重启。
-3. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
+3. **支持直接导入 `rt-planner.pages.dev` 配装代码（v1.1.0 新增！）**
+   - 在线配装器 **WH40K Rogue Trader Character Planner**（[rt-planner.pages.dev](https://rt-planner.pages.dev/)）生成的分享代码或完整 `?buildCode=...` 链接，现在可直接粘贴进 `Ctrl + F10` 面板（自带「粘贴」剪贴板按钮），纯离线精准解码。
+   - 自动识别代码所属角色（主角或对应队友），也可手动套用到任意队友或自建雇佣兵；按 `(职业路径, 阶数, 槽位ID)` 实现 **1–55 级逐级精准复刻**，同时保留百宝袋防卡死保护与一键升满/后台自动升级。
+   - 导入的配装单独保存在 `Builds/imported_builds.json` 中，随时可在队伍列表点击「还原」恢复默认内置配装，且更新 Mod 时不会丢失。
+4. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
    - 每次选点均调用游戏原生 `CanSelect()` 校验，自动跳过已点满、已通过百宝袋提前获取或不满足前置条件的属性/技能/天赋。
    - 智能兜底评分避免在通用天赋槽里浪费点数去选无关的武器专家/专精。
    - **全灰死锁破除**：当使用百宝袋修改属性/技能（例如饮酒、医疗等）导致某个槽位所有选项全灰无法点击时，安全放行该死锁槽位，**无论自动升级还是手动升级都绝不会卡死**。
-4. **中英双语界面**：自动跟随游戏语言切换，并完全对齐游戏官方简中译名，也支持在面板右上角随时手动切换中文 / EN。
+5. **中英双语界面**：自动跟随游戏语言切换，并完全对齐游戏官方简中译名，也支持在面板右上角随时手动切换中文 / EN。
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.4.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.1.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-   确保 `Info.json`、`AutoLevelUpPro.dll` 与 `Builds\builds.json` 位于 `AutoLevelUpPro` 文件夹内。
+   确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
 3. 启动游戏并读取存档，按 **`Ctrl + F10`** 即可配置和使用（与 ToyBox 完全兼容）。
+
+### 导入 `rt-planner.pages.dev` 配装代码教程（v1.1.0）
+
+1. 在 [rt-planner.pages.dev](https://rt-planner.pages.dev/) 配好主角或任意队友的加点后，点击网站上的 **Share / Copy Build Code** 复制代码或完整链接。
+2. 回到游戏按 **`Ctrl + F10`**，找到 **「3. 导入 rt-planner.pages.dev 配装代码」** 区域。
+3. 点击 **「粘贴」**（自动读取剪贴板，避免游戏内 Ctrl+V 失效），套用目标默认 **「自动识别代码所属角色」**（也可点击切换套用到指定队友或雇佣兵），可选填自定义备注名，最后点击 **「导入并应用」**。
+4. 导入成功后，直接点击该角色的 **「升满」** 或等待后台自动升级，Mod 会严格按你导入的配装逐级点出每一级的一/二/三阶职业、属性、技能、能力与天赋；如需恢复默认内置配装，点击该角色右侧的 **「还原」**（或主角配装旁的 `×`）即可。
 
 ### 自定义配装教程（修改现有路线 / 新增主角预设）
 
@@ -178,20 +189,32 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
      5. Sanctic & Pyro Psyker Nuker
    - **All 17 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Eogunn the Manipulus (DLC3)**, **Stella the Miraculist (DLC4)**, plus secret companions Incendia Chorda, Calligos Winterscale, and Uralon — along with 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
    - **100% Customizable JSON (`Builds/builds.json`)**: Matches by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
-3. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
+3. **Direct `rt-planner.pages.dev` Build Code Import (NEW in v1.1.0!)**
+   - Paste any share code or full `?buildCode=...` URL from **WH40K Rogue Trader Character Planner** ([rt-planner.pages.dev](https://rt-planner.pages.dev/)) directly into the `Ctrl + F10` panel (includes a one-click **Paste** button) — 100% offline decoding!
+   - Auto-detects the target character (Rogue Trader or companion) or lets you override any companion/mercenary; replicates **exact level-by-level, slot-by-slot picks (Lv.1–55)** while keeping one-click/background auto-leveling and ToyBox anti-softlock safety.
+   - Imported builds are saved separately in `Builds/imported_builds.json` (never overwritten by mod updates) and can be reset back to built-in meta builds in one click.
+4. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
    - Live `CanSelect()` validation skips maxed-out or already-owned attributes, skills, and talents.
    - Smart fallback scoring avoids wasting common talent slots on unlisted off-weapon experts/proficiencies.
    - **Deadlock Breaker**: Safely bypasses completely greyed-out/unselectable skill or attribute slots (such as maxed Carouse / Medicae on edited saves) in **both auto-leveling AND manual leveling**.
-4. **Bilingual UI**: Automatically follows the game's locale (`enGB` / `zhCN`, aligned with official in-game terminology) with instant manual toggle.
+5. **Bilingual UI**: Automatically follows the game's locale (`enGB` / `zhCN`, aligned with official in-game terminology) with instant manual toggle.
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.0.4.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.1.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
+   Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
 3. Launch the game and press **`Ctrl + F10`** to open the mod menu. Fully compatible with ToyBox.
+
+### Importing `rt-planner.pages.dev` Build Codes (v1.1.0)
+
+1. Create or open any Rogue Trader or companion build on [rt-planner.pages.dev](https://rt-planner.pages.dev/) and copy the share code or full `?buildCode=...` URL.
+2. In-game, press **`Ctrl + F10`** and open **Section 3: Import rt-planner.pages.dev Build Code**.
+3. Click **Paste** (reads directly from your system clipboard), leave Target on **Auto-detect from code** (or click to target any companion/mercenary), optionally enter a custom label, and click **Import & Apply**.
+4. Hit **Max** (or let background auto-leveling run) — your character will follow the exact Tier 1/2/3 careers and every planned level pick! Click **Reset** on any overridden companion (or `×` on an imported PC build) at any time to revert to the built-in meta builds.
 
 ### Customizing & Adding Your Own Builds
 

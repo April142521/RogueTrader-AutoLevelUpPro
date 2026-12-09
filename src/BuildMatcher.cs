@@ -17,8 +17,10 @@ namespace AutoLevelUpPro
     public static class BuildMatcher
     {
         public static BuildsDatabase Database { get; private set; }
+        public static ImportedBuildsStore ImportedStore { get; private set; }
         public static string LastLoadMessage { get; private set; }
         private static string _buildsJsonPath;
+        private static string _importedJsonPath;
         private static readonly Dictionary<string, string> _rememberedTier1CareerGuid =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, string> _rememberedTier1CareerName =
@@ -51,6 +53,8 @@ namespace AutoLevelUpPro
         public static void Initialize(string modPath)
         {
             _buildsJsonPath = Path.Combine(modPath, "Builds", "builds.json");
+            _importedJsonPath = Path.Combine(modPath, "Builds", "imported_builds.json");
+            PlannerCodeDecoder.Initialize(modPath);
             ReloadDatabase();
         }
 
@@ -59,8 +63,15 @@ namespace AutoLevelUpPro
             return _buildsJsonPath ?? "";
         }
 
+        public static string GetImportedJsonPath()
+        {
+            return _importedJsonPath ?? "";
+        }
+
         public static void ReloadDatabase()
         {
+            LoadImportedStore();
+            PlannerCodeDecoder.ReloadMap();
             try
             {
                 if (!string.IsNullOrEmpty(_buildsJsonPath) && File.Exists(_buildsJsonPath))
@@ -71,11 +82,13 @@ namespace AutoLevelUpPro
                     {
                         NormalizeDatabase(db);
                         Database = db;
+                        int importedCount = (ImportedStore.PcImportedBuilds != null ? ImportedStore.PcImportedBuilds.Count : 0) +
+                                            (ImportedStore.CompanionOverrides != null ? ImportedStore.CompanionOverrides.Count : 0);
                         LastLoadMessage = string.Format(
-                            "Loaded builds.json ({0} PC, {1} Companions, {2} Archetype Fallbacks)",
+                            "Loaded builds.json ({0} PC, {1} Companions, {2} Imported)",
                             db.PcBuilds.Count,
                             db.CompanionBuilds.Count,
-                            db.UniversalArchetypeFallbacks.Count);
+                            importedCount);
                         if (Main.ModEntry != null)
                         {
                             Main.ModEntry.Logger.Log(LastLoadMessage);
@@ -95,6 +108,270 @@ namespace AutoLevelUpPro
             }
 
             Database = CreateMinimalFallbackDatabase();
+        }
+
+        private static void LoadImportedStore()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(_importedJsonPath) && File.Exists(_importedJsonPath))
+                {
+                    string json = File.ReadAllText(_importedJsonPath, Encoding.UTF8);
+                    ImportedBuildsStore store = JsonConvert.DeserializeObject<ImportedBuildsStore>(json);
+                    if (store != null)
+                    {
+                        NormalizeImportedStore(store);
+                        ImportedStore = store;
+                        return;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                if (Main.ModEntry != null)
+                {
+                    Main.ModEntry.Logger.Warning("Failed to load imported_builds.json: " + ex.Message);
+                }
+            }
+            ImportedStore = new ImportedBuildsStore();
+        }
+
+        private static void NormalizeImportedStore(ImportedBuildsStore store)
+        {
+            if (store.PcImportedBuilds == null)
+                store.PcImportedBuilds = new List<BuildProfile>();
+            if (store.CompanionOverrides == null)
+                store.CompanionOverrides = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
+            else
+                store.CompanionOverrides = new Dictionary<string, BuildProfile>(store.CompanionOverrides, StringComparer.OrdinalIgnoreCase);
+
+            for (int i = 0; i < store.PcImportedBuilds.Count; i++)
+            {
+                NormalizeProfile(store.PcImportedBuilds[i]);
+            }
+            foreach (KeyValuePair<string, BuildProfile> kv in store.CompanionOverrides)
+            {
+                NormalizeProfile(kv.Value);
+            }
+        }
+
+        private static void NormalizeProfile(BuildProfile p)
+        {
+            if (p == null) return;
+            if (p.UnitGuids == null) p.UnitGuids = new List<string>();
+            if (p.Tier1Careers == null) p.Tier1Careers = new List<string>();
+            if (p.Tier2Careers == null) p.Tier2Careers = new List<string>();
+            if (p.Tier3Careers == null) p.Tier3Careers = new List<string>();
+            if (p.Attributes == null) p.Attributes = new List<string>();
+            if (p.Skills == null) p.Skills = new List<string>();
+            if (p.PriorityFeatures == null) p.PriorityFeatures = new List<string>();
+            if (p.ExactSlotPicks == null)
+                p.ExactSlotPicks = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            else
+                p.ExactSlotPicks = new Dictionary<string, string>(p.ExactSlotPicks, StringComparer.OrdinalIgnoreCase);
+            if (p.LevelPicks == null)
+                p.LevelPicks = new Dictionary<int, List<string>>();
+        }
+
+        public static void SaveImportedStore()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(_importedJsonPath) || ImportedStore == null) return;
+                string dir = Path.GetDirectoryName(_importedJsonPath);
+                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+                string json = JsonConvert.SerializeObject(ImportedStore, Formatting.Indented);
+                File.WriteAllText(_importedJsonPath, json, Encoding.UTF8);
+            }
+            catch (Exception ex)
+            {
+                if (Main.ModEntry != null)
+                {
+                    Main.ModEntry.Logger.Error("Failed to save imported_builds.json: " + ex);
+                }
+            }
+        }
+
+        public static bool ImportPlannerBuild(
+            string rawInput,
+            string overrideTargetKey,
+            string overrideTargetLabel,
+            string customName,
+            out string statusEn,
+            out string statusZh)
+        {
+            PlannerDecodeResult decoded = PlannerCodeDecoder.Decode(rawInput, customName);
+            if (!decoded.Success)
+            {
+                statusEn = decoded.ErrorEn;
+                statusZh = decoded.ErrorZh;
+                return false;
+            }
+
+            if (ImportedStore == null)
+            {
+                ImportedStore = new ImportedBuildsStore();
+            }
+
+            bool targetIsPc;
+            string targetGuid = null;
+            string targetNameEn = decoded.CharacterNameEn;
+            string targetNameZh = decoded.CharacterNameZh;
+
+            if (string.IsNullOrEmpty(overrideTargetKey) ||
+                string.Equals(overrideTargetKey, "AUTO", StringComparison.OrdinalIgnoreCase))
+            {
+                targetIsPc = decoded.IsMainCharacter;
+                targetGuid = decoded.CharacterGuid;
+            }
+            else if (string.Equals(overrideTargetKey, "PC", StringComparison.OrdinalIgnoreCase))
+            {
+                targetIsPc = true;
+                targetNameEn = "Rogue Trader (PC)";
+                targetNameZh = "行商浪人（主角）";
+            }
+            else
+            {
+                targetIsPc = false;
+                targetGuid = overrideTargetKey;
+                if (!string.IsNullOrEmpty(overrideTargetLabel))
+                {
+                    targetNameEn = overrideTargetLabel;
+                    targetNameZh = overrideTargetLabel;
+                }
+            }
+
+            BuildProfile prof = decoded.Profile;
+            NormalizeProfile(prof);
+
+            if (targetIsPc)
+            {
+                // Replace if identical Id already exists
+                int existingIdx = -1;
+                for (int i = 0; i < ImportedStore.PcImportedBuilds.Count; i++)
+                {
+                    if (string.Equals(ImportedStore.PcImportedBuilds[i].Id, prof.Id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        existingIdx = i;
+                        break;
+                    }
+                }
+                if (existingIdx >= 0)
+                    ImportedStore.PcImportedBuilds[existingIdx] = prof;
+                else
+                    ImportedStore.PcImportedBuilds.Add(prof);
+
+                if (Main.Settings != null)
+                {
+                    Main.Settings.SelectedPcBuildId = prof.Id;
+                    Main.SaveSettings();
+                }
+                SaveImportedStore();
+
+                statusEn = string.Format("Imported & selected for PC: {0} ({1} picks).", prof.NameEn, decoded.TotalPicks);
+                statusZh = string.Format("已导入并选中为主角配装：{0}（共 {1} 项精准加点）。", prof.NameZh, decoded.TotalPicks);
+                return true;
+            }
+
+            if (string.IsNullOrEmpty(targetGuid))
+            {
+                statusEn = "Could not determine target unit GUID.";
+                statusZh = "无法确定目标角色的 GUID。";
+                return false;
+            }
+
+            ImportedStore.CompanionOverrides[targetGuid] = prof;
+            SaveImportedStore();
+
+            statusEn = string.Format("Imported & applied to {0}: {1} ({2} picks).", targetNameEn, prof.NameEn, decoded.TotalPicks);
+            statusZh = string.Format("已导入并套用到 {0}：{1}（共 {2} 项精准加点）。", targetNameZh, prof.NameZh, decoded.TotalPicks);
+            return true;
+        }
+
+        public static List<BuildProfile> GetAllPcBuilds()
+        {
+            List<BuildProfile> all = new List<BuildProfile>();
+            if (Database != null && Database.PcBuilds != null)
+            {
+                all.AddRange(Database.PcBuilds);
+            }
+            if (ImportedStore != null && ImportedStore.PcImportedBuilds != null)
+            {
+                all.AddRange(ImportedStore.PcImportedBuilds);
+            }
+            return all;
+        }
+
+        public static bool IsImportedBuild(BuildProfile profile)
+        {
+            return profile != null && string.Equals(profile.SourceTag, "rt-planner", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static void RemovePcImportedBuild(string buildId)
+        {
+            if (ImportedStore == null || ImportedStore.PcImportedBuilds == null || string.IsNullOrEmpty(buildId)) return;
+            for (int i = ImportedStore.PcImportedBuilds.Count - 1; i >= 0; i--)
+            {
+                if (string.Equals(ImportedStore.PcImportedBuilds[i].Id, buildId, StringComparison.OrdinalIgnoreCase))
+                {
+                    ImportedStore.PcImportedBuilds.RemoveAt(i);
+                }
+            }
+            if (Main.Settings != null && string.Equals(Main.Settings.SelectedPcBuildId, buildId, StringComparison.OrdinalIgnoreCase))
+            {
+                if (Database != null && Database.PcBuilds != null && Database.PcBuilds.Count > 0)
+                {
+                    Main.Settings.SelectedPcBuildId = Database.PcBuilds[0].Id;
+                    Main.SaveSettings();
+                }
+            }
+            SaveImportedStore();
+        }
+
+        public static bool HasCompanionOverride(BaseUnitEntity unit)
+        {
+            BuildProfile ignored;
+            return TryGetCompanionOverride(unit, out ignored);
+        }
+
+        private static bool TryGetCompanionOverride(BaseUnitEntity unit, out BuildProfile matched)
+        {
+            matched = null;
+            if (unit == null || unit.IsMainCharacter || ImportedStore == null || ImportedStore.CompanionOverrides == null)
+            {
+                return false;
+            }
+            string origGuid = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.AssetGuid : null;
+            string bpGuid = unit.Blueprint != null ? unit.Blueprint.AssetGuid : null;
+            string uniq = unit.UniqueId;
+
+            if (!string.IsNullOrEmpty(origGuid) && ImportedStore.CompanionOverrides.TryGetValue(origGuid, out matched))
+                return true;
+            if (!string.IsNullOrEmpty(bpGuid) && ImportedStore.CompanionOverrides.TryGetValue(bpGuid, out matched))
+                return true;
+            if (!string.IsNullOrEmpty(uniq) && ImportedStore.CompanionOverrides.TryGetValue(uniq, out matched))
+                return true;
+            return false;
+        }
+
+        public static void RemoveCompanionOverride(BaseUnitEntity unit)
+        {
+            if (unit == null || ImportedStore == null || ImportedStore.CompanionOverrides == null) return;
+            bool removed = false;
+            string origGuid = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.AssetGuid : null;
+            string bpGuid = unit.Blueprint != null ? unit.Blueprint.AssetGuid : null;
+            string uniq = unit.UniqueId;
+
+            if (!string.IsNullOrEmpty(origGuid) && ImportedStore.CompanionOverrides.Remove(origGuid)) removed = true;
+            if (!string.IsNullOrEmpty(bpGuid) && ImportedStore.CompanionOverrides.Remove(bpGuid)) removed = true;
+            if (!string.IsNullOrEmpty(uniq) && ImportedStore.CompanionOverrides.Remove(uniq)) removed = true;
+            if (removed)
+            {
+                SaveImportedStore();
+            }
         }
 
         private static void NormalizeDatabase(BuildsDatabase db)
@@ -133,22 +410,23 @@ namespace AutoLevelUpPro
 
         public static BuildProfile GetSelectedPcBuild()
         {
-            if (Database == null || Database.PcBuilds == null || Database.PcBuilds.Count == 0)
+            List<BuildProfile> allPc = GetAllPcBuilds();
+            if (allPc.Count == 0)
             {
                 return null;
             }
             string selectedId = Main.Settings != null ? Main.Settings.SelectedPcBuildId : null;
             if (!string.IsNullOrEmpty(selectedId))
             {
-                for (int i = 0; i < Database.PcBuilds.Count; i++)
+                for (int i = 0; i < allPc.Count; i++)
                 {
-                    if (string.Equals(Database.PcBuilds[i].Id, selectedId, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(allPc[i].Id, selectedId, StringComparison.OrdinalIgnoreCase))
                     {
-                        return Database.PcBuilds[i];
+                        return allPc[i];
                     }
                 }
             }
-            return Database.PcBuilds[0];
+            return allPc[0];
         }
 
         public static BuildProfile ResolveProfileForUnit(BaseUnitEntity unit)
@@ -161,6 +439,13 @@ namespace AutoLevelUpPro
             if (unit.IsMainCharacter)
             {
                 return GetSelectedPcBuild();
+            }
+
+            // 0. Imported rt-planner companion/mercenary override (highest priority)
+            BuildProfile importedOverride;
+            if (TryGetCompanionOverride(unit, out importedOverride))
+            {
+                return importedOverride;
             }
 
             string bpName = unit.Blueprint != null ? unit.Blueprint.name : null;
@@ -404,6 +689,13 @@ namespace AutoLevelUpPro
                 return legalItems[0];
             }
 
+            // 0. Exact slot / level pick matching (for imported rt-planner.pages.dev builds)
+            if (profile != null)
+            {
+                FeatureSelectionItem? exactPick = MatchExactPlannerPick(selection, legalItems, profile);
+                if (exactPick.HasValue) return exactPick.Value;
+            }
+
             // Determine if this slot is primarily Attributes or Skills
             bool hasAttributes = false;
             bool hasSkills = false;
@@ -455,6 +747,73 @@ namespace AutoLevelUpPro
                 }
             }
             return best;
+        }
+
+        private static FeatureSelectionItem? MatchExactPlannerPick(
+            SelectionStateFeature selection,
+            List<FeatureSelectionItem> legalItems,
+            BuildProfile profile)
+        {
+            if (selection == null || profile == null) return null;
+
+            string pathGuid = selection.Path != null ? selection.Path.AssetGuid : "";
+            int pathRank = selection.PathRank;
+            string selGuid = selection.Blueprint != null ? selection.Blueprint.AssetGuid : "";
+
+            // 0a. Exact (CareerPathGuid : PathRank : SelectionBlueprintGuid) match
+            if (profile.ExactSlotPicks != null && profile.ExactSlotPicks.Count > 0 &&
+                !string.IsNullOrEmpty(pathGuid) && !string.IsNullOrEmpty(selGuid))
+            {
+                string slotKey = pathGuid + ":" + pathRank + ":" + selGuid;
+                string wantedGuid;
+                if (profile.ExactSlotPicks.TryGetValue(slotKey, out wantedGuid) && !string.IsNullOrEmpty(wantedGuid))
+                {
+                    for (int i = 0; i < legalItems.Count; i++)
+                    {
+                        if (legalItems[i].Feature != null &&
+                            string.Equals(legalItems[i].Feature.AssetGuid, wantedGuid, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return legalItems[i];
+                        }
+                    }
+                }
+            }
+
+            // 0b. Level-based exact GUID match fallback
+            if (profile.LevelPicks != null && profile.LevelPicks.Count > 0)
+            {
+                int charLevel = ComputeCharacterLevel(selection);
+                List<string> levelGuids;
+                if (charLevel > 0 && profile.LevelPicks.TryGetValue(charLevel, out levelGuids) && levelGuids != null)
+                {
+                    for (int p = 0; p < levelGuids.Count; p++)
+                    {
+                        string wanted = levelGuids[p];
+                        if (string.IsNullOrEmpty(wanted)) continue;
+                        for (int i = 0; i < legalItems.Count; i++)
+                        {
+                            if (legalItems[i].Feature != null &&
+                                string.Equals(legalItems[i].Feature.AssetGuid, wanted, StringComparison.OrdinalIgnoreCase))
+                            {
+                                return legalItems[i];
+                            }
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private static int ComputeCharacterLevel(SelectionStateFeature selection)
+        {
+            if (selection == null) return 0;
+            BlueprintCareerPath cp = selection.Path as BlueprintCareerPath;
+            if (cp == null) return selection.PathRank;
+            if (cp.Tier == CareerPathTier.One) return selection.PathRank;
+            if (cp.Tier == CareerPathTier.Two) return 15 + selection.PathRank;
+            if (cp.Tier == CareerPathTier.Three) return 35 + selection.PathRank;
+            return selection.PathRank;
         }
 
         private static FeatureSelectionItem? MatchStatPriority(List<FeatureSelectionItem> legalItems, List<string> priorityStats, bool isAttribute)

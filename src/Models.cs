@@ -62,6 +62,8 @@ namespace AutoLevelUpPro
         public string NameZh;
         public string DescriptionEn;
         public string DescriptionZh;
+        public string SourceTag;
+        public string PlannerCode;
         public List<string> UnitGuids = new List<string>();
         public List<string> Tier1Careers = new List<string>();
         public List<string> Tier2Careers = new List<string>();
@@ -69,6 +71,8 @@ namespace AutoLevelUpPro
         public List<string> Attributes = new List<string>();
         public List<string> Skills = new List<string>();
         public List<string> PriorityFeatures = new List<string>();
+        public Dictionary<string, string> ExactSlotPicks = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<int, List<string>> LevelPicks = new Dictionary<int, List<string>>();
 
         public string GetDisplayName(bool isZh)
         {
@@ -82,6 +86,12 @@ namespace AutoLevelUpPro
             if (isZh && !string.IsNullOrEmpty(DescriptionZh)) return DescriptionZh;
             return DescriptionEn ?? "";
         }
+    }
+
+    public class ImportedBuildsStore
+    {
+        public List<BuildProfile> PcImportedBuilds = new List<BuildProfile>();
+        public Dictionary<string, BuildProfile> CompanionOverrides = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
     }
 
     public class BuildsDatabase
