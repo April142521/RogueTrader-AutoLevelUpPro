@@ -19,6 +19,34 @@ namespace AutoLevelUpPro
         public static BuildsDatabase Database { get; private set; }
         public static string LastLoadMessage { get; private set; }
         private static string _buildsJsonPath;
+        private static readonly Dictionary<string, string> _rememberedTier1CareerGuid =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> _rememberedTier1CareerName =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        public static void RememberUnitTier1Career(BaseUnitEntity unit)
+        {
+            if (unit == null || unit.Progression == null) return;
+            string uid = LevelUpEngine.GetUnitIdentifierGuid(unit);
+            if (string.IsNullOrEmpty(uid)) return;
+
+            foreach (ValueTuple<BlueprintCareerPath, int> entry in unit.Progression.AllCareerPaths)
+            {
+                BlueprintCareerPath path = entry.Item1;
+                if (path != null && path.Tier == CareerPathTier.One)
+                {
+                    if (!string.IsNullOrEmpty(path.AssetGuid))
+                    {
+                        _rememberedTier1CareerGuid[uid] = path.AssetGuid;
+                    }
+                    if (!string.IsNullOrEmpty(path.name))
+                    {
+                        _rememberedTier1CareerName[uid] = path.name;
+                    }
+                    return;
+                }
+            }
+        }
 
         public static void Initialize(string modPath)
         {
@@ -191,6 +219,16 @@ namespace AutoLevelUpPro
                         }
                     }
                 }
+
+                // If the unit was respecced to Level 0 (e.g. ToyBox Respec From Level 0), use remembered Tier-1 career
+                string uid = LevelUpEngine.GetUnitIdentifierGuid(unit);
+                string rememberedName;
+                if (!string.IsNullOrEmpty(uid) &&
+                    _rememberedTier1CareerName.TryGetValue(uid, out rememberedName) &&
+                    Database.UniversalArchetypeFallbacks.TryGetValue(rememberedName, out matched))
+                {
+                    return matched;
+                }
             }
 
             return GetSelectedPcBuild();
@@ -231,6 +269,19 @@ namespace AutoLevelUpPro
             if (!hasTier1)
             {
                 neededTier = CareerPathTier.One;
+                if (profile != null && profile.Tier1Careers != null && profile.Tier1Careers.Count > 0)
+                {
+                    preferredIds = profile.Tier1Careers;
+                }
+                else
+                {
+                    string uid = LevelUpEngine.GetUnitIdentifierGuid(unit);
+                    string rememberedGuid;
+                    if (!string.IsNullOrEmpty(uid) && _rememberedTier1CareerGuid.TryGetValue(uid, out rememberedGuid))
+                    {
+                        preferredIds = new List<string> { rememberedGuid };
+                    }
+                }
             }
             else if (!hasTier2)
             {

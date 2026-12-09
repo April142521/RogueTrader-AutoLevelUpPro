@@ -75,14 +75,22 @@ if (Test-Path (Join-Path $projectDir "README.md")) {
     Copy-Item (Join-Path $projectDir "README.md") (Join-Path $distDir "README.md") -Force
 }
 
-# Install into Rogue Trader UnityModManager\AutoLevelUpPro
+# Install into Rogue Trader UnityModManager\AutoLevelUpPro (preserving Settings.json if present)
 $installDir = Join-Path $ummDir "AutoLevelUpPro"
+$settingsPath = Join-Path $installDir "Settings.json"
+$savedSettings = $null
+if (Test-Path $settingsPath) {
+    $savedSettings = [System.IO.File]::ReadAllBytes($settingsPath)
+}
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 Copy-Item "$distDir\*" $installDir -Recurse -Force
+if ($null -ne $savedSettings) {
+    [System.IO.File]::WriteAllBytes($settingsPath, $savedSettings)
+}
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.0.3.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_1.0.4.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null

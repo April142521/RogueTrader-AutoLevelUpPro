@@ -34,7 +34,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.3.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.4.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -48,6 +48,7 @@
 
 #### 1. 怎么修改队友的预设？（换二阶职业 / 改属性、技能与天赋）
 在 `CompanionBuilds` 中找到对应队友的键名（详见下方对照表），即可修改他的任意配装项：
+- **`Tier1Careers`**：一阶职业优先列表（当使用百宝袋「0 级彻底洗点」清除了初始职业时，会自动按此恢复原职业或你自定义的一阶职业）；
 - **`Tier2Careers`**：二阶职业优先列表，排第 1 个的就是首选职业（不满足前置条件时自动顺延第 2 个）；
 - **`Attributes`**：属性加点优先级（排越前越优先点）；
 - **`Skills`**：技能加点优先级（排越前越优先点）；
@@ -100,19 +101,25 @@
 | 卡里戈斯·温特斯凯尔 | `Winterscale_Companion` | 战士 → 首席战士 → 典范 |
 | 残暴者乌拉隆 | `UralonCompanion` | 军官 → 战术专家 → 典范 |
 
-**常用二阶/三阶职业 GUID 速查表**：
-| 职业（官方简中） | 英文名 | GUID |
-|---|---|---|
-| 先锋 | Vanguard | `fec9cd09f11b4615b7a17f441350d2d4` |
-| 首席战士 | Arch-Militant | `651684417def4c258c72ba91f481b817` |
-| 刺客 | Assassin | `7b90955673a54136be9c11743943fdfe` |
-| 赏金猎人 | Bounty Hunter | `6f276e8a8e2c4a548504ae39d2a7f22a` |
-| 战略大师 | Grand Strategist | `a31b390cabe7464fbfd0e1ba53c4112f` |
-| 战术专家 | Master Tactician | `604fa184d7d944c8ae5965f9700782b5` |
-| 行刑者 | Executioner | `d6c0498a227040c891e4e2703eb55c13` |
-| 监察官 | Overseer | `21b0fc8cfbe940ecbef0114d5d27b44a` |
-| 监察官（索罗蒙专属） | Overseer (Solomorne) | `f95e3d9a049345ec918926f092ec67e2` |
-| 典范（三阶） | Exemplar | `bcefe9c41c7841c9a99b1dbac1793025` |
+**常用一阶/二阶/三阶职业 GUID 速查表**：
+| 职业（官方简中） | 英文名 | 阶层 | GUID |
+|---|---|---|---|
+| 战士 | Warrior | 一阶 | `974496d72fbe4329b438ee15cf004bd2` |
+| 军官 | Officer | 一阶 | `33725d84e95e4323ac46d8fbf899b250` |
+| 士兵 | Soldier | 一阶 | `06f4f78a9c1a472b85cd79a9a142153d` |
+| 特工 | Operative | 一阶 | `1529e5a0e7844bf3bb8d0cc0501264d4` |
+| 刀锋舞者 | Bladedancer | 一阶 | `dd6948ee596346a69733d0bb107c2f42` |
+| 狂信徒 | Zealot | 一阶 | `0c0b6f27111c43028e7d2a63da34cccd` |
+| 先锋 | Vanguard | 二阶 | `fec9cd09f11b4615b7a17f441350d2d4` |
+| 首席战士 | Arch-Militant | 二阶 | `651684417def4c258c72ba91f481b817` |
+| 刺客 | Assassin | 二阶 | `7b90955673a54136be9c11743943fdfe` |
+| 赏金猎人 | Bounty Hunter | 二阶 | `6f276e8a8e2c4a548504ae39d2a7f22a` |
+| 战略大师 | Grand Strategist | 二阶 | `a31b390cabe7464fbfd0e1ba53c4112f` |
+| 战术专家 | Master Tactician | 二阶 | `604fa184d7d944c8ae5965f9700782b5` |
+| 行刑者 | Executioner | 二阶 | `d6c0498a227040c891e4e2703eb55c13` |
+| 监察官 | Overseer | 二阶 | `21b0fc8cfbe940ecbef0114d5d27b44a` |
+| 监察官（索罗蒙专属） | Overseer (Solomorne) | 二阶 | `f95e3d9a049345ec918926f092ec67e2` |
+| 典范 | Exemplar | 三阶 | `bcefe9c41c7841c9a99b1dbac1793025` |
 
 #### 2. 怎么给主角新增一套自定义配装预设？
 在 `PcBuilds` 数组中照下面格式追加一个新对象（确保 `Id` 唯一，且用英文逗号分隔）：
@@ -179,7 +186,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.0.3.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.0.4.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -192,6 +199,7 @@ Open `Builds/builds.json` in any UTF-8 text editor (Notepad, VS Code, Notepad++)
 
 #### 1. Customize Any Companion Preset (Tier 2 Career, Stats, Skills, Talents)
 Find the companion's key inside `CompanionBuilds` (see the 17-companion table below) and edit any field:
+- **`Tier1Careers`**: Ordered list of Tier 1 Career GUIDs (used automatically if a character is respecced to Level 0, e.g. with ToyBox's "Respec From Level 0", so companions always keep their proper base archetype or any custom Tier 1 career you set).
 - **`Tier2Careers`**: Ordered list of preferred Tier 2 Career GUIDs (the first legal career whose prerequisites are met is selected).
 - **`Attributes` / `Skills`**: Ordered priority lists (higher items are picked first; maxed/unavailable stats are skipped automatically).
 - **`PriorityFeatures`**: Ordered priority list of active abilities and talents (plain English display names, localized names, Blueprint names, or 32-char AssetGuids all work).
@@ -242,9 +250,15 @@ Find the companion's key inside `CompanionBuilds` (see the 17-companion table be
 | Calligos Winterscale | `Winterscale_Companion` | Warrior → Arch-Militant → Exemplar |
 | Uralon | `UralonCompanion` | Officer → Master Tactician → Exemplar |
 
-**Tier 2 & Tier 3 Career GUID Reference**:
+**Tier 1, Tier 2 & Tier 3 Career GUID Reference**:
 | Career | Tier | GUID |
 |---|---|---|
+| Warrior | Tier 1 | `974496d72fbe4329b438ee15cf004bd2` |
+| Officer | Tier 1 | `33725d84e95e4323ac46d8fbf899b250` |
+| Soldier | Tier 1 | `06f4f78a9c1a472b85cd79a9a142153d` |
+| Operative | Tier 1 | `1529e5a0e7844bf3bb8d0cc0501264d4` |
+| Bladedancer | Tier 1 | `dd6948ee596346a69733d0bb107c2f42` |
+| Zealot | Tier 1 | `0c0b6f27111c43028e7d2a63da34cccd` |
 | Vanguard | Tier 2 | `fec9cd09f11b4615b7a17f441350d2d4` |
 | Arch-Militant | Tier 2 | `651684417def4c258c72ba91f481b817` |
 | Assassin | Tier 2 | `7b90955673a54136be9c11743943fdfe` |

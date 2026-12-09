@@ -236,6 +236,9 @@ namespace AutoLevelUpPro
             _isLevelingNow = true;
             try
             {
+                // Preserve unit's current Tier-1 career in case ToyBox's "Respec From Level 0" wipes it
+                BuildMatcher.RememberUnitTier1Career(unit);
+
                 int before = unit.Progression.CharacterLevel;
                 unit.Progression.Respec();
                 int after = unit.Progression.CharacterLevel;

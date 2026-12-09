@@ -63,6 +63,7 @@ namespace AutoLevelUpPro
         public string DescriptionEn;
         public string DescriptionZh;
         public List<string> UnitGuids = new List<string>();
+        public List<string> Tier1Careers = new List<string>();
         public List<string> Tier2Careers = new List<string>();
         public List<string> Tier3Careers = new List<string>();
         public List<string> Attributes = new List<string>();
