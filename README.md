@@ -10,21 +10,21 @@
 
 ## 简体中文
 
-一款专为 **《战锤40K：行商浪人》**（支持游戏 **v1.7.0**，完整覆盖本体 + DLC1《虚空之影》+ DLC2《帝国法典》+ DLC4《亡者行军》）打造的内置 Unity Mod Manager 模组。旨在彻底解决中后期十几名队友、55 级反复加点的繁琐疲劳，内置适配困难 / 不公（Hard / Unfair）难度的强力配装，并提供外置可编辑 JSON 配置与百宝袋（ToyBox）友好的三层防卡死保护。
+一款专为 **《战锤40K：行商浪人》**（支持游戏 **v1.7.0**，完整覆盖本体 + DLC1《虚空之影》+ DLC2《帝国法典》+ DLC3《无限藏馆》+ DLC4《亡者行军》）打造的内置 Unity Mod Manager 模组。旨在彻底解决中后期十几名队友、55 级反复加点的繁琐疲劳，内置适配困难 / 不公（Hard / Unfair）难度的强力配装，并提供外置可编辑 JSON 配置与百宝袋（ToyBox）友好的三层防卡死保护。
 
 ### 核心功能
 
 1. **双重触发模式（一键升满 + 后台自动）**
    - **一键自动升满**：在游戏内按 **`Ctrl + F10`** 打开面板，可对单个角色点击「升本阶 / 升满 / 洗点」，也可点击「一键升满全部队友（跳过主角）」或「一键升满全队（含主角）」。
    - **后台自动升级**：获取经验解锁新等级时，在非战斗、非对话过场、非读条状态下自动安全完成加点（支持分别开关队友、行商浪人主角与宠物/使魔，也支持单独排除任意队友）。
-2. **内置版本高强度配装（全本体 + DLC1 / DLC2 / DLC4）**
+2. **内置版本高强度配装（全本体 + DLC1～DLC4 全部队友）**
    - **行商浪人（主角）内置 5 套顶级强力配装**（面板一键切换）：
      1. **贵族枪剑首席战士**（士兵 / 战士 / 狂信徒 → 首席战士 → 典范）
      2. **行刑者清屏战神**（刀锋舞者 / 战士 / 特工 → 行刑者 → 典范）
      3. **帝国贵族先手战略大师**（军官 / 特工 → 战略大师 → 典范）
      4. **暗影特工一击必杀刺客**（特工 / 战士 / 刀锋舞者 → 刺客 → 典范）
      5. **神圣力量·炎术大师灵能核爆流**（适配任意一阶职业 → 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范）
-   - **全 14 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**斯特拉·圣迹士（DLC4）**、残暴者乌拉隆，以及 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
+   - **全 17 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**伊奥贡·操纵者（DLC3）**、**斯特拉·圣迹士（DLC4）**，以及隐藏队友因森蒂娅·库尔达、卡里戈斯·温特斯凯尔、残暴者乌拉隆，外加 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
    - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的二阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载 builds.json」即时生效，无需重启。
 3. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
    - 每次选点均调用游戏原生 `CanSelect()` 校验，自动跳过已点满、已通过百宝袋提前获取或不满足前置条件的属性/技能/天赋。
@@ -34,7 +34,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.2.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.3.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -53,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with curated Hard/Unfair-viable meta builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
+A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with curated Hard/Unfair-viable meta builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
 
 ### Key Features
 
@@ -67,7 +67,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
      3. Noble Officer Grand Strategist
      4. Operative One-Shot Assassin
      5. Sanctic & Pyro Psyker Nuker
-   - **All 14 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Stella the Miraculist (DLC4)**, Uralon — plus 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
+   - **All 17 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Eogunn the Manipulus (DLC3)**, **Stella the Miraculist (DLC4)**, plus secret companions Incendia Chorda, Calligos Winterscale, and Uralon — along with 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
    - **100% Customizable JSON (`Builds/builds.json`)**: Matches by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
 3. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
    - Live `CanSelect()` validation skips maxed-out or already-owned attributes, skills, and talents.
@@ -77,7 +77,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.0.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.0.3.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\

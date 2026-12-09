@@ -146,8 +146,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.0.2</b> (Supports Base Game + DLC1/DLC2/DLC4 Stella)",
-                "<b>智能自动加点与强力配装 v1.0.2</b>（支持本体 + DLC1 绮贝菈 / DLC2 索罗蒙 / DLC4 斯特拉）"));
+                "<b>Auto Level-Up & Meta Builds v1.0.3</b> (Base Game + DLC1/DLC2/DLC3 Eogunn/DLC4 Stella)",
+                "<b>智能自动加点与强力配装 v1.0.3</b>（本体 + DLC1 绮贝菈 / DLC2 索罗蒙 / DLC3 伊奥贡 / DLC4 斯特拉）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.Width(50f))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }

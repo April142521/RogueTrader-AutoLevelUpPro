@@ -536,6 +536,7 @@ namespace AutoLevelUpPro
 
             // Prefer signature origin/archetype/heroic features
             if (n.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0) score += 40;
+            if (n.IndexOf("Manipulus", StringComparison.OrdinalIgnoreCase) >= 0) score += 40;
             if (n.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0) score += 35;
             if (n.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 || en.IndexOf("Psy Rating", StringComparison.OrdinalIgnoreCase) >= 0) score += 35;
             if (n.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0) score += 30;

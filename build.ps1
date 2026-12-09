@@ -82,7 +82,7 @@ New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 Copy-Item "$distDir\*" $installDir -Recurse -Force
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.0.2.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_1.0.3.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null
