@@ -190,9 +190,46 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 Open `Builds/builds.json` in any UTF-8 text editor (Notepad, VS Code, Notepad++). After saving, click **Reload builds.json** inside the `Ctrl + F10` panel — no restart required!
 
-- **Customize any companion preset**: Find the companion's key inside `CompanionBuilds` (see the 17-companion table above, e.g. `AbelardCompanion`, `PascalCompanion`, `KibellahCompanion`, `EogannCompanion`, `StellaCompanion`), then edit their `Tier2Careers` (first legal GUID is chosen), `Attributes`, `Skills`, and `PriorityFeatures` — or edit `UniversalArchetypeFallbacks` to customize builds for mercenaries.
-- **Add a new Rogue Trader (PC) preset**: Append a new JSON object with a unique `Id` to `PcBuilds` (following the example above). It will automatically appear in the in-game PC build selector after clicking **Reload builds.json**.
-- **`PriorityFeatures` matching & validation**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. After editing, click **Reload builds.json** in `Ctrl + F10` and check the status line at the top to confirm zero JSON syntax errors.
+#### 1. Customize a Companion Preset (Tier 2 Career, Stats, Skills, Talents)
+Locate the companion's key inside `CompanionBuilds` (`AbelardCompanion`, `ArgentaCompanion`, `CassiaCompanion`, `IdiraCompanion`, `PascalCompanion`, `HeinrixCompanion`, `JaeCompanion`, `YrlietCompanion`, `UlfarCompanion`, `MarazhaiCompanion`, `KibellahCompanion`, `SolomorneCompanion`, `EogannCompanion`, `StellaCompanion`, `Chorda_Companion`, `Winterscale_Companion`, `UralonCompanion`). You can also customize `UniversalArchetypeFallbacks` for custom mercenaries.
+
+Example — changing Abelard from Vanguard to Executioner:
+```json
+"AbelardCompanion": {
+  "Id": "abelard_executioner_custom",
+  "NameEn": "Abelard — Custom Executioner",
+  "NameZh": "阿贝拉德 — 自定义行刑者",
+  "UnitGuids": ["51604d37ac0e499da70e2c4a4f086066"],
+  "Tier2Careers": [
+    "d6c0498a227040c891e4e2703eb55c13",
+    "fec9cd09f11b4615b7a17f441350d2d4"
+  ],
+  "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+  "Attributes": ["WarhammerWeaponSkill", "WarhammerToughness", "WarhammerStrength", "WarhammerAgility"],
+  "Skills": ["SkillMedicae", "SkillAthletics", "SkillCarouse", "SkillAwareness"],
+  "PriorityFeatures": [
+    "Where It Hurts",
+    "Carnival of Misery",
+    "Reckless Abandon",
+    "Peak Condition",
+    "Heavy Armour Proficiency"
+  ]
+}
+```
+
+#### 2. Add a New Rogue Trader (PC) Preset
+Append a new object with a unique `Id` to the `PcBuilds` array (using the same fields: `Id`, `NameEn`, `NameZh`, `DescriptionEn`, `DescriptionZh`, `Tier2Careers`, `Tier3Careers`, `Attributes`, `Skills`, `PriorityFeatures`). Click **Reload builds.json** in-game and it will appear in the PC build selector immediately.
+
+#### 3. Quick Reference (Career GUIDs, Attributes, Skills & Matching)
+- **Tier 2 / Tier 3 Career GUIDs**:
+  - `Vanguard`: `fec9cd09f11b4615b7a17f441350d2d4` | `Arch-Militant`: `651684417def4c258c72ba91f481b817`
+  - `Assassin`: `7b90955673a54136be9c11743943fdfe` | `Bounty Hunter`: `6f276e8a8e2c4a548504ae39d2a7f22a`
+  - `Grand Strategist`: `a31b390cabe7464fbfd0e1ba53c4112f` | `Master Tactician`: `604fa184d7d944c8ae5965f9700782b5`
+  - `Executioner`: `d6c0498a227040c891e4e2703eb55c13` | `Overseer`: `21b0fc8cfbe940ecbef0114d5d27b44a`
+  - `Overseer (Solomorne)`: `f95e3d9a049345ec918926f092ec67e2` | `Exemplar (Tier 3)`: `bcefe9c41c7841c9a99b1dbac1793025`
+- **Attributes**: `WarhammerWeaponSkill`, `WarhammerBallisticSkill`, `WarhammerStrength`, `WarhammerToughness`, `WarhammerAgility`, `WarhammerIntelligence`, `WarhammerPerception`, `WarhammerWillpower`, `WarhammerFellowship`
+- **Skills**: `SkillAthletics`, `SkillAwareness`, `SkillCarouse`, `SkillPersuasion`, `SkillDemolition`, `SkillCoercion`, `SkillMedicae`, `SkillLoreXenos`, `SkillLoreWarp`, `SkillLoreImperium`, `SkillTechUse`, `SkillCommerce`, `SkillLogic`
+- **`PriorityFeatures` matching**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. After editing, click **Reload builds.json** in `Ctrl + F10` and verify the top status line reports `Loaded builds.json` with zero errors.
 
 ### Building from Source
 
