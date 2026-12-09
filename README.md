@@ -46,16 +46,59 @@
 
 打开模组目录内的 `Builds/builds.json`（推荐使用记事本、VS Code 或 Notepad++，以 **UTF-8** 编码保存），改完后无需重启游戏，直接在 `Ctrl + F10` 面板点击 **「重新加载 builds.json」** 即可即时生效！
 
-#### 1. 怎么给队友换二阶职业？（最常见）
-在 `CompanionBuilds` 里找到对应队友（例如阿贝拉德 `AbelardCompanion`、帕斯卡 `PascalCompanion`），调整 `Tier2Careers` 数组的**第一个 GUID**即可：
+#### 1. 怎么修改队友的预设？（换二阶职业 / 改属性、技能与天赋）
+在 `CompanionBuilds` 中找到对应队友的键名（详见下方对照表），即可修改他的任意配装项：
+- **`Tier2Careers`**：二阶职业优先列表，排第 1 个的就是首选职业（不满足前置条件时自动顺延第 2 个）；
+- **`Attributes`**：属性加点优先级（排越前越优先点）；
+- **`Skills`**：技能加点优先级（排越前越优先点）；
+- **`PriorityFeatures`**：主动能力与天赋优先级（**直接填游戏内官方简中名或英文名均可**）。
 
+**示例：把阿贝拉德从「先锋」改成「行刑者」，并优先点医疗与攻击痛处：**
 ```json
-"Tier2Careers": [
-  "d6c0498a227040c891e4e2703eb55c13",
-  "fec9cd09f11b4615b7a17f441350d2d4"
-]
+"AbelardCompanion": {
+  "Id": "abelard_executioner_custom",
+  "NameEn": "Abelard — Custom Executioner",
+  "NameZh": "阿贝拉德 — 自定义行刑者",
+  "UnitGuids": ["51604d37ac0e499da70e2c4a4f086066"],
+  "Tier2Careers": [
+    "d6c0498a227040c891e4e2703eb55c13",
+    "fec9cd09f11b4615b7a17f441350d2d4"
+  ],
+  "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+  "Attributes": ["WarhammerWeaponSkill", "WarhammerToughness", "WarhammerStrength", "WarhammerAgility"],
+  "Skills": ["SkillMedicae", "SkillAthletics", "SkillCarouse", "SkillAwareness"],
+  "PriorityFeatures": [
+    "坚毅不倒",
+    "攻击痛处",
+    "痛苦狂欢",
+    "鲁莽决意",
+    "Peak Condition",
+    "Heavy Armour Proficiency"
+  ]
+}
 ```
-> 上面表示：优先转 **行刑者**，如果不满足前置条件再退而求其次转 **先锋**。
+> 提示：同样可以把 `UniversalArchetypeFallbacks` 里的 6 个通用一阶职业模板改成你喜欢的雇佣兵配装（`FighterCareerPath` 战士、`LeaderCareerPath` 军官、`SoldierCareerPath` 士兵、`AdeptCareerPath` 特工、`ReaperCareerPath` 刀锋舞者、`Zealot_CareerPath` 狂信徒）。
+
+**全 17 位队友键名对照表（在 `CompanionBuilds` 中按此查找）**：
+| 队友（官方简中） | `builds.json` 键名 | 默认路线 |
+|---|---|---|
+| 阿贝拉德 | `AbelardCompanion` | 战士 → 先锋 → 典范 |
+| 阿洁塔 | `ArgentaCompanion` | 士兵 → 首席战士 → 典范 |
+| 卡西娅 | `CassiaCompanion` | 军官 → 战略大师 → 典范 |
+| 伊迪拉 | `IdiraCompanion` | 特工 → 监察官 → 典范 |
+| 帕斯卡 | `PascalCompanion` | 特工 → 赏金猎人 → 典范 |
+| 海因里希 | `HeinrixCompanion` | 战士 → 行刑者 → 典范 |
+| 婕伊 | `JaeCompanion` | 军官 → 战术专家 → 典范 |
+| 伊莉耶特 | `YrlietCompanion` | 特工 → 刺客 → 典范 |
+| 乌尔法 | `UlfarCompanion` | 士兵 → 首席战士 → 典范 |
+| 玛拉斋 | `MarazhaiCompanion` | 战士 → 刺客 → 典范 |
+| 绮贝菈（DLC1） | `KibellahCompanion` | 刀锋舞者 → 行刑者 → 典范 |
+| 索罗蒙（DLC2） | `SolomorneCompanion` | 士兵 → 监察官（专属） → 典范 |
+| 伊奥贡（DLC3） | `EogannCompanion` | 军官 → 战略大师 / 监察官 → 典范 |
+| 斯特拉（DLC4） | `StellaCompanion` | 狂信徒 → 首席战士 → 典范 |
+| 因森蒂娅·库尔达 | `Chorda_Companion` | 军官 → 战术专家 → 典范 |
+| 卡里戈斯·温特斯凯尔 | `Winterscale_Companion` | 战士 → 首席战士 → 典范 |
+| 残暴者乌拉隆 | `UralonCompanion` | 军官 → 战术专家 → 典范 |
 
 **常用二阶/三阶职业 GUID 速查表**：
 | 职业（官方简中） | 英文名 | GUID |
@@ -99,6 +142,7 @@
 - **天赋与主动能力（`PriorityFeatures`）**：**直接填游戏里看到的中文名（官方简中）或英文名都行**，同时也支持蓝图名（如 `Veteran_Wildfire_Feature`）和 32 位 GUID，排在越前面优先级越高；已点满或不满足前提的项会自动跳过。
 - **9 项属性名（`Attributes`）**：`WarhammerWeaponSkill`（武器技能）、`WarhammerBallisticSkill`（弹道技能）、`WarhammerStrength`（力量）、`WarhammerToughness`（坚韧）、`WarhammerAgility`（敏捷）、`WarhammerIntelligence`（智力）、`WarhammerPerception`（感知）、`WarhammerWillpower`（意志）、`WarhammerFellowship`（社交）。
 - **13 项技能名（`Skills`）**：`SkillAthletics`（运动）、`SkillAwareness`（警觉）、`SkillCarouse`（饮酒）、`SkillPersuasion`（劝说）、`SkillDemolition`（爆破）、`SkillCoercion`（胁迫）、`SkillMedicae`（医疗）、`SkillLoreXenos`（知识-异形）、`SkillLoreWarp`（知识-亚空间）、`SkillLoreImperium`（知识-帝国）、`SkillTechUse`（科技使用）、`SkillCommerce`（商业）、`SkillLogic`（逻辑）。
+- **防踩坑检查**：JSON 必须使用**英文双引号**和**英文逗号**，数组最后一项后面不要多写逗号；改完后点游戏里的 **「重新加载 builds.json」**，看到面板顶部提示 `Loaded builds.json (5 PC, 17 Companions, ...)` 即说明格式完全正确！
 
 ### 从源码编译
 
@@ -146,9 +190,9 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 Open `Builds/builds.json` in any UTF-8 text editor (Notepad, VS Code, Notepad++). After saving, click **Reload builds.json** inside the `Ctrl + F10` panel — no restart required!
 
-- **Change a companion's Tier 2 career**: Reorder or replace the first GUID in that companion's `Tier2Careers` array using the Career GUID table above (`Vanguard`, `Arch-Militant`, `Assassin`, `Bounty Hunter`, `Grand Strategist`, `Master Tactician`, `Executioner`, `Overseer`, `Exemplar`).
+- **Customize any companion preset**: Find the companion's key inside `CompanionBuilds` (see the 17-companion table above, e.g. `AbelardCompanion`, `PascalCompanion`, `KibellahCompanion`, `EogannCompanion`, `StellaCompanion`), then edit their `Tier2Careers` (first legal GUID is chosen), `Attributes`, `Skills`, and `PriorityFeatures` — or edit `UniversalArchetypeFallbacks` to customize builds for mercenaries.
 - **Add a new Rogue Trader (PC) preset**: Append a new JSON object with a unique `Id` to `PcBuilds` (following the example above). It will automatically appear in the in-game PC build selector after clicking **Reload builds.json**.
-- **`PriorityFeatures` matching**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. Items are evaluated strictly in order; maxed or unavailable picks are skipped automatically.
+- **`PriorityFeatures` matching & validation**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. After editing, click **Reload builds.json** in `Ctrl + F10` and check the status line at the top to confirm zero JSON syntax errors.
 
 ### Building from Source
 
