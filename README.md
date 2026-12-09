@@ -3,8 +3,8 @@
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
+> - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
 > - **GitHub Releases 下载**：[点击前往下载最新版](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
-> - **Nexus Mods（N 网）**：*(即将上线，发布后立即补充链接 / Coming soon)*
 
 ---
 
