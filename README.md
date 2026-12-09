@@ -1,23 +1,29 @@
 # Auto Level-Up & Meta Builds / 智能自动加点与强力配装
 
+> **v1.1.0 重磅新功能 / NEW in v1.1.0**：现已原生支持直接粘贴导入 **[rt-planner.pages.dev](https://rt-planner.pages.dev/)（WH40K Rogue Trader Character Planner）** 配装代码与分享链接！纯离线解码、1–55 级逐槽精准复刻、自动识别主角/队友或套用任意雇佣兵，并保留一键升满 + 后台自动 + 百宝袋防卡死保护！
+>
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.1.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
 ## 简体中文
 
-一款专为 **《战锤40K：行商浪人》**（支持游戏 **v1.7.0**，完整覆盖本体 + DLC1《虚空之影》+ DLC2《帝国法典》+ DLC3《无限藏馆》+ DLC4《亡者行军》）打造的内置 Unity Mod Manager 模组。旨在彻底解决中后期十几名队友、55 级反复加点的繁琐疲劳，内置适配困难 / 不公（Hard / Unfair）难度的强力配装，并提供外置可编辑 JSON 配置与百宝袋（ToyBox）友好的三层防卡死保护。
+一款专为 **《战锤40K：行商浪人》**（支持游戏 **v1.7.0**，完整覆盖本体 + DLC1《虚空之影》+ DLC2《帝国法典》+ DLC3《无限藏馆》+ DLC4《亡者行军》）打造的内置 Unity Mod Manager 模组。支持 **直接粘贴导入 [rt-planner.pages.dev](https://rt-planner.pages.dev/) 配装代码（1–55 级逐槽精准复刻）**，内置适配困难 / 不公（Hard / Unfair）难度的全 17 队友 + 5 套主角强力配装，并提供外置可编辑 JSON 热重载与百宝袋（ToyBox）友好的三层防卡死保护。
 
 ### 核心功能
 
-1. **双重触发模式（一键升满 + 后台自动）**
+1. **原生导入 `rt-planner.pages.dev` 配装代码（v1.1.0 重磅新功能！）**
+   - 在线配装器 **WH40K Rogue Trader Character Planner**（[rt-planner.pages.dev](https://rt-planner.pages.dev/)）生成的分享代码或完整 `?buildCode=...` 链接，现在可直接粘贴进 `Ctrl + F10` 面板（自带「粘贴」剪贴板按钮），纯离线精准解码。
+   - 自动识别代码所属角色（主角或对应队友，含 DLC3 伊奥贡与 DLC4 斯特拉），也可手动套用到任意队友或自建雇佣兵；按 `(职业路径, 阶数, 槽位ID)` 实现 **1–55 级逐级逐槽精准复刻**，同时保留百宝袋防卡死保护与一键升满/后台自动升级。
+   - 导入的配装单独保存在 `Builds/imported_builds.json` 中，随时可在队伍列表点击「还原」恢复默认内置配装，且更新 Mod 时不会丢失。
+2. **双重触发模式（一键升满 + 后台自动）**
    - **一键自动升满**：在游戏内按 **`Ctrl + F10`** 打开面板，可对单个角色点击「升本阶 / 升满 / 洗点」，也可点击「一键升满全部队友（跳过主角）」或「一键升满全队（含主角）」。
    - **后台自动升级**：获取经验解锁新等级时，在非战斗、非对话过场、非读条状态下自动安全完成加点（支持分别开关队友、行商浪人主角与宠物/使魔，也支持单独排除任意队友）。
-2. **内置版本高强度配装（全本体 + DLC1～DLC4 全部队友）**
+3. **内置版本高强度配装（全本体 + DLC1～DLC4 全部队友）**
    - **行商浪人（主角）内置 5 套顶级强力配装**（面板一键切换）：
      1. **贵族枪剑首席战士**（士兵 / 战士 / 狂信徒 → 首席战士 → 典范）
      2. **行刑者清屏战神**（刀锋舞者 / 战士 / 特工 → 行刑者 → 典范）
@@ -25,11 +31,7 @@
      4. **暗影特工一击必杀刺客**（特工 / 战士 / 刀锋舞者 → 刺客 → 典范）
      5. **神圣力量·炎术大师灵能核爆流**（适配任意一阶职业 → 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范）
    - **全 17 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**伊奥贡·操纵者（DLC3）**、**斯特拉·圣迹士（DLC4）**，以及隐藏队友因森蒂娅·库尔达、卡里戈斯·温特斯凯尔、残暴者乌拉隆，外加 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
-   - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的二阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载 builds.json」即时生效，无需重启。
-3. **支持直接导入 `rt-planner.pages.dev` 配装代码（v1.1.0 新增！）**
-   - 在线配装器 **WH40K Rogue Trader Character Planner**（[rt-planner.pages.dev](https://rt-planner.pages.dev/)）生成的分享代码或完整 `?buildCode=...` 链接，现在可直接粘贴进 `Ctrl + F10` 面板（自带「粘贴」剪贴板按钮），纯离线精准解码。
-   - 自动识别代码所属角色（主角或对应队友），也可手动套用到任意队友或自建雇佣兵；按 `(职业路径, 阶数, 槽位ID)` 实现 **1–55 级逐级精准复刻**，同时保留百宝袋防卡死保护与一键升满/后台自动升级。
-   - 导入的配装单独保存在 `Builds/imported_builds.json` 中，随时可在队伍列表点击「还原」恢复默认内置配装，且更新 Mod 时不会丢失。
+   - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的一/二/三阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载配装」即时生效，无需重启。
 4. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
    - 每次选点均调用游戏原生 `CanSelect()` 校验，自动跳过已点满、已通过百宝袋提前获取或不满足前置条件的属性/技能/天赋。
    - 智能兜底评分避免在通用天赋槽里浪费点数去选无关的武器专家/专精。
@@ -173,14 +175,20 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with curated Hard/Unfair-viable meta builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
+> **NEW in v1.1.0 — Direct `rt-planner.pages.dev` Build Code Import!** Paste any share code or `?buildCode=...` URL from **[WH40K Rogue Trader Character Planner](https://rt-planner.pages.dev/)** right inside `Ctrl + F10` for 100% offline, exact Lv.1–55 slot-by-slot auto-leveling — complete with one-click max-level, background auto-leveling, and ToyBox anti-softlock protection!
+
+A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
 
 ### Key Features
 
-1. **Dual Level-Up Modes**
-   - **One-Click Auto Level-Up**: Level up any individual character (`+Tier` / `Max`), all companions (skipping PC), or the entire party in one click from **`Ctrl + F10`**, plus a convenient per-character **`Respec`** button.
+1. **Direct `rt-planner.pages.dev` Build Code Import (NEW in v1.1.0!)**
+   - Paste any share code or full `?buildCode=...` URL from **WH40K Rogue Trader Character Planner** ([rt-planner.pages.dev](https://rt-planner.pages.dev/)) directly into the `Ctrl + F10` panel (includes a one-click **Paste** button) — 100% offline decoding!
+   - Auto-detects the target character (Rogue Trader or companion, including DLC3 Eogunn & DLC4 Stella) or lets you override any companion/mercenary; replicates **exact level-by-level, slot-by-slot picks (Lv.1–55)** while keeping one-click/background auto-leveling and ToyBox anti-softlock safety.
+   - Imported builds are saved separately in `Builds/imported_builds.json` (never overwritten by mod updates) and can be reset back to built-in meta builds in one click.
+2. **Dual Level-Up Modes**
+   - **One-Click Auto Level-Up**: Level up any individual character (`+Tier` / `Max`), all companions (skipping PC), or the entire party in one click from **`Ctrl + F10`**, plus a convenient per-character **`Respec`** button (preserving Tier-1 archetypes even with ToyBox Level-0 Respec).
    - **Automatic Background Level-Up**: Safely levels companions (and optionally the Rogue Trader / Pets) automatically outside combat, cutscenes, and loading screens whenever XP unlocks a new level. Individual companions can be excluded via checkboxes.
-2. **Curated Hard / Unfair-Viable Meta Builds (Base + DLC1–DLC4)**
+3. **Curated Hard / Unfair-Viable Meta Builds (Base + DLC1–DLC4)**
    - **5 Selectable Rogue Trader (PC) Meta Builds**:
      1. Noble Sword & Bolter Arch-Militant
      2. Executioner Room-Wiper
@@ -189,10 +197,6 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
      5. Sanctic & Pyro Psyker Nuker
    - **All 17 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Eogunn the Manipulus (DLC3)**, **Stella the Miraculist (DLC4)**, plus secret companions Incendia Chorda, Calligos Winterscale, and Uralon — along with 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
    - **100% Customizable JSON (`Builds/builds.json`)**: Matches by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
-3. **Direct `rt-planner.pages.dev` Build Code Import (NEW in v1.1.0!)**
-   - Paste any share code or full `?buildCode=...` URL from **WH40K Rogue Trader Character Planner** ([rt-planner.pages.dev](https://rt-planner.pages.dev/)) directly into the `Ctrl + F10` panel (includes a one-click **Paste** button) — 100% offline decoding!
-   - Auto-detects the target character (Rogue Trader or companion) or lets you override any companion/mercenary; replicates **exact level-by-level, slot-by-slot picks (Lv.1–55)** while keeping one-click/background auto-leveling and ToyBox anti-softlock safety.
-   - Imported builds are saved separately in `Builds/imported_builds.json` (never overwritten by mod updates) and can be reset back to built-in meta builds in one click.
 4. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
    - Live `CanSelect()` validation skips maxed-out or already-owned attributes, skills, and talents.
    - Smart fallback scoring avoids wasting common talent slots on unlisted off-weapon experts/proficiencies.
