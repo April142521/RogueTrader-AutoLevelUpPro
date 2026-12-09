@@ -1,0 +1,9 @@
+dist/
+bin/
+obj/
+.vs/
+*.zip
+*.rsp
+Settings.json
+*.user
+*.suo
