@@ -188,12 +188,15 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Customizing & Adding Your Own Builds
 
-Open `Builds/builds.json` in any UTF-8 text editor (Notepad, VS Code, Notepad++). After saving, click **Reload builds.json** inside the `Ctrl + F10` panel — no restart required!
+Open `Builds/builds.json` in any UTF-8 text editor (Notepad, VS Code, Notepad++). After saving, click **Reload builds.json** inside the `Ctrl + F10` panel — no game restart required!
 
-#### 1. Customize a Companion Preset (Tier 2 Career, Stats, Skills, Talents)
-Locate the companion's key inside `CompanionBuilds` (`AbelardCompanion`, `ArgentaCompanion`, `CassiaCompanion`, `IdiraCompanion`, `PascalCompanion`, `HeinrixCompanion`, `JaeCompanion`, `YrlietCompanion`, `UlfarCompanion`, `MarazhaiCompanion`, `KibellahCompanion`, `SolomorneCompanion`, `EogannCompanion`, `StellaCompanion`, `Chorda_Companion`, `Winterscale_Companion`, `UralonCompanion`). You can also customize `UniversalArchetypeFallbacks` for custom mercenaries.
+#### 1. Customize Any Companion Preset (Tier 2 Career, Stats, Skills, Talents)
+Find the companion's key inside `CompanionBuilds` (see the 17-companion table below) and edit any field:
+- **`Tier2Careers`**: Ordered list of preferred Tier 2 Career GUIDs (the first legal career whose prerequisites are met is selected).
+- **`Attributes` / `Skills`**: Ordered priority lists (higher items are picked first; maxed/unavailable stats are skipped automatically).
+- **`PriorityFeatures`**: Ordered priority list of active abilities and talents (plain English display names, localized names, Blueprint names, or 32-char AssetGuids all work).
 
-Example — changing Abelard from Vanguard to Executioner:
+**Example — changing Abelard from Vanguard to Executioner:**
 ```json
 "AbelardCompanion": {
   "Id": "abelard_executioner_custom",
@@ -216,20 +219,72 @@ Example — changing Abelard from Vanguard to Executioner:
   ]
 }
 ```
+> Tip: You can also customize the 6 mercenary fallback builds inside `UniversalArchetypeFallbacks` (`FighterCareerPath` Warrior, `LeaderCareerPath` Officer, `SoldierCareerPath` Soldier, `AdeptCareerPath` Operative, `ReaperCareerPath` Bladedancer, `Zealot_CareerPath` Zealot).
+
+**All 17 Companion Keys (`CompanionBuilds`)**:
+| Companion | `builds.json` Key | Default Build Path |
+|---|---|---|
+| Abelard | `AbelardCompanion` | Warrior → Vanguard → Exemplar |
+| Argenta | `ArgentaCompanion` | Soldier → Arch-Militant → Exemplar |
+| Cassia | `CassiaCompanion` | Officer → Grand Strategist → Exemplar |
+| Idira | `IdiraCompanion` | Operative → Overseer → Exemplar |
+| Pasqal | `PascalCompanion` | Operative → Bounty Hunter → Exemplar |
+| Heinrix | `HeinrixCompanion` | Warrior → Executioner → Exemplar |
+| Jae | `JaeCompanion` | Officer → Master Tactician → Exemplar |
+| Yrliet | `YrlietCompanion` | Operative → Assassin → Exemplar |
+| Ulfar | `UlfarCompanion` | Soldier → Arch-Militant → Exemplar |
+| Marazhai | `MarazhaiCompanion` | Warrior → Assassin → Exemplar |
+| Kibellah (DLC1) | `KibellahCompanion` | Bladedancer → Executioner → Exemplar |
+| Solomorne (DLC2) | `SolomorneCompanion` | Soldier → Overseer (Unique) → Exemplar |
+| Eogunn (DLC3) | `EogannCompanion` | Officer → Grand Strategist / Overseer → Exemplar |
+| Stella (DLC4) | `StellaCompanion` | Zealot → Arch-Militant → Exemplar |
+| Incendia Chorda | `Chorda_Companion` | Officer → Master Tactician → Exemplar |
+| Calligos Winterscale | `Winterscale_Companion` | Warrior → Arch-Militant → Exemplar |
+| Uralon | `UralonCompanion` | Officer → Master Tactician → Exemplar |
+
+**Tier 2 & Tier 3 Career GUID Reference**:
+| Career | Tier | GUID |
+|---|---|---|
+| Vanguard | Tier 2 | `fec9cd09f11b4615b7a17f441350d2d4` |
+| Arch-Militant | Tier 2 | `651684417def4c258c72ba91f481b817` |
+| Assassin | Tier 2 | `7b90955673a54136be9c11743943fdfe` |
+| Bounty Hunter | Tier 2 | `6f276e8a8e2c4a548504ae39d2a7f22a` |
+| Grand Strategist | Tier 2 | `a31b390cabe7464fbfd0e1ba53c4112f` |
+| Master Tactician | Tier 2 | `604fa184d7d944c8ae5965f9700782b5` |
+| Executioner | Tier 2 | `d6c0498a227040c891e4e2703eb55c13` |
+| Overseer | Tier 2 | `21b0fc8cfbe940ecbef0114d5d27b44a` |
+| Overseer (Solomorne Unique) | Tier 2 | `f95e3d9a049345ec918926f092ec67e2` |
+| Exemplar | Tier 3 | `bcefe9c41c7841c9a99b1dbac1793025` |
 
 #### 2. Add a New Rogue Trader (PC) Preset
-Append a new object with a unique `Id` to the `PcBuilds` array (using the same fields: `Id`, `NameEn`, `NameZh`, `DescriptionEn`, `DescriptionZh`, `Tier2Careers`, `Tier3Careers`, `Attributes`, `Skills`, `PriorityFeatures`). Click **Reload builds.json** in-game and it will appear in the PC build selector immediately.
+Append a new JSON object with a unique `Id` to the `PcBuilds` array (separated by a comma):
+```json
+{
+  "Id": "pc_my_custom_build",
+  "NameEn": "My Custom Vanguard Tank",
+  "NameZh": "我的自定义铁壁先锋",
+  "DescriptionEn": "Warrior -> Vanguard -> Exemplar.",
+  "DescriptionZh": "战士 → 先锋 → 典范。",
+  "Tier2Careers": ["fec9cd09f11b4615b7a17f441350d2d4"],
+  "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+  "Attributes": ["WarhammerToughness", "WarhammerWeaponSkill", "WarhammerStrength", "WarhammerAgility"],
+  "Skills": ["SkillAthletics", "SkillCarouse", "SkillCoercion", "SkillAwareness"],
+  "PriorityFeatures": [
+    "Endure",
+    "Defensive Stance",
+    "Bulwark",
+    "Peak Condition",
+    "Heavy Armour Proficiency"
+  ]
+}
+```
+Click **Reload builds.json** inside `Ctrl + F10` and your new preset will appear in the PC build selector immediately.
 
-#### 3. Quick Reference (Career GUIDs, Attributes, Skills & Matching)
-- **Tier 2 / Tier 3 Career GUIDs**:
-  - `Vanguard`: `fec9cd09f11b4615b7a17f441350d2d4` | `Arch-Militant`: `651684417def4c258c72ba91f481b817`
-  - `Assassin`: `7b90955673a54136be9c11743943fdfe` | `Bounty Hunter`: `6f276e8a8e2c4a548504ae39d2a7f22a`
-  - `Grand Strategist`: `a31b390cabe7464fbfd0e1ba53c4112f` | `Master Tactician`: `604fa184d7d944c8ae5965f9700782b5`
-  - `Executioner`: `d6c0498a227040c891e4e2703eb55c13` | `Overseer`: `21b0fc8cfbe940ecbef0114d5d27b44a`
-  - `Overseer (Solomorne)`: `f95e3d9a049345ec918926f092ec67e2` | `Exemplar (Tier 3)`: `bcefe9c41c7841c9a99b1dbac1793025`
-- **Attributes**: `WarhammerWeaponSkill`, `WarhammerBallisticSkill`, `WarhammerStrength`, `WarhammerToughness`, `WarhammerAgility`, `WarhammerIntelligence`, `WarhammerPerception`, `WarhammerWillpower`, `WarhammerFellowship`
-- **Skills**: `SkillAthletics`, `SkillAwareness`, `SkillCarouse`, `SkillPersuasion`, `SkillDemolition`, `SkillCoercion`, `SkillMedicae`, `SkillLoreXenos`, `SkillLoreWarp`, `SkillLoreImperium`, `SkillTechUse`, `SkillCommerce`, `SkillLogic`
-- **`PriorityFeatures` matching**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. After editing, click **Reload builds.json** in `Ctrl + F10` and verify the top status line reports `Loaded builds.json` with zero errors.
+#### 3. Stat Names, Feature Matching & Validation Tips
+- **9 Attributes (`Attributes`)**: `WarhammerWeaponSkill`, `WarhammerBallisticSkill`, `WarhammerStrength`, `WarhammerToughness`, `WarhammerAgility`, `WarhammerIntelligence`, `WarhammerPerception`, `WarhammerWillpower`, `WarhammerFellowship`.
+- **13 Skills (`Skills`)**: `SkillAthletics`, `SkillAwareness`, `SkillCarouse`, `SkillPersuasion`, `SkillDemolition`, `SkillCoercion`, `SkillMedicae`, `SkillLoreXenos`, `SkillLoreWarp`, `SkillLoreImperium`, `SkillTechUse`, `SkillCommerce`, `SkillLogic`.
+- **`PriorityFeatures` matching**: Supports plain English display names (`"Wildfire"`), localized names (`"野火燎原"`), Blueprint asset names (`"Veteran_Wildfire_Feature"`), or 32-char AssetGuids. Items are evaluated strictly in order; maxed or unavailable picks are skipped automatically.
+- **JSON syntax check**: Use standard double quotes (`"`) and avoid trailing commas after the last item in an array/object. After clicking **Reload builds.json** in-game, check the top status line for `Loaded builds.json (5 PC, 17 Companions, ...)` to confirm zero parse errors.
 
 ### Building from Source
 
