@@ -1,49 +1,90 @@
-# Auto Level-Up & Meta Builds (智能自动加点与强力配装)
+# Auto Level-Up & Meta Builds / 智能自动加点与强力配装
 
-A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with curated Hard/Unfair-viable meta builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
-
-> **Links / 相关链接**
-> - **GitHub Releases**: [Download Latest Release](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
-> - **Nexus Mods**: *(Coming soon — link will be added once published on Nexus Mods)*
-
----
-
-## Features / 核心功能
-
-1. **Dual Level-Up Modes / 双重触发方式**
-   - **One-Click Auto Level-Up (`一键自动升满`)**: Level up any individual character (`+Tier` / `Max`), all companions (skipping PC), or the entire party in one click from `Ctrl + F10`, plus a convenient per-character `Respec` (`洗点`) button.
-   - **Automatic Background Level-Up (`后台自动升级`)**: Automatically levels companions (and optionally the Rogue Trader / Pets) safely outside combat, cutscenes, and loading screens whenever XP unlocks a new level. Per-companion exclude checkboxes included.
-2. **Curated Top Meta Builds (DLC1–DLC4 Ready) / 内置版本顶级配装**
-   - **5 Selectable Rogue Trader (PC) Meta Builds**:
-     - Noble Sword & Bolter Arch-Militant (贵族枪剑首席战士)
-     - Executioner Room-Wiper (行刑者清屏战神)
-     - Noble Officer Grand Strategist (帝国贵族先手战略大师)
-     - Operative One-Shot Assassin (暗影特工一击必杀刺客)
-     - Sanctic & Pyro Psyker Nuker (神圣力量·炎术大师灵能核爆流)
-   - **All 14 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Stella the Miraculist (DLC4)**, Uralon, plus 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
-   - **Fully Editable JSON (`Builds/builds.json`)**: Supports matching by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
-3. **3-Layer Anti-Softlock Protection (ToyBox Friendly) / 三层改属性防卡死保护**
-   - Live `CanSelect()` validation skips maxed-out or already-owned attributes/skills/talents (such as Carouse / Medicae).
-   - Smart heuristic fallback picks the strongest remaining legal option while avoiding unlisted off-weapon proficiencies/experts.
-   - **Deadlock Breaker**: Safely bypasses completely greyed-out/unselectable skill or attribute slots (`Items.Count > 0 && !CanSelectAny`) in **both auto-leveling AND manual leveling**, preventing softlocks on edited saves.
-4. **Bilingual UI / 中英文双语界面**: Automatically follows the game's locale (`zhCN` / `enGB`) aligned with official in-game terminology, with instant manual toggle.
+> **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
+>
+> **Links / 相关链接**：
+> - **GitHub Releases 下载**：[点击前往下载最新版](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **Nexus Mods（N 网）**：*(即将上线，发布后立即补充链接 / Coming soon)*
 
 ---
 
-## Installation / 安装方法
+## 简体中文
 
-1. Download `AutoLevelUpPro_1.0.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
-2. Extract into your game's built-in Unity Mod Manager folder:
+一款专为 **《战锤40K：行商浪人》**（支持游戏 **v1.7.0**，完整覆盖本体 + DLC1《虚空之影》+ DLC2《帝国法典》+ DLC4《亡者行军》）打造的内置 Unity Mod Manager 模组。旨在彻底解决中后期十几名队友、55 级反复加点的繁琐疲劳，内置适配困难 / 不公（Hard / Unfair）难度的强力配装，并提供外置可编辑 JSON 配置与百宝袋（ToyBox）友好的三层防卡死保护。
+
+### 核心功能
+
+1. **双重触发模式（一键升满 + 后台自动）**
+   - **一键自动升满**：在游戏内按 **`Ctrl + F10`** 打开面板，可对单个角色点击「升本阶 / 升满 / 洗点」，也可点击「一键升满全部队友（跳过主角）」或「一键升满全队（含主角）」。
+   - **后台自动升级**：获取经验解锁新等级时，在非战斗、非对话过场、非读条状态下自动安全完成加点（支持分别开关队友、行商浪人主角与宠物/使魔，也支持单独排除任意队友）。
+2. **内置版本高强度配装（全本体 + DLC1 / DLC2 / DLC4）**
+   - **行商浪人（主角）内置 5 套顶级强力配装**（面板一键切换）：
+     1. **贵族枪剑首席战士**（士兵 / 战士 / 狂信徒 → 首席战士 → 典范）
+     2. **行刑者清屏战神**（刀锋舞者 / 战士 / 特工 → 行刑者 → 典范）
+     3. **帝国贵族先手战略大师**（军官 / 特工 → 战略大师 → 典范）
+     4. **暗影特工一击必杀刺客**（特工 / 战士 / 刀锋舞者 → 刺客 → 典范）
+     5. **神圣力量·炎术大师灵能核爆流**（适配任意一阶职业 → 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范）
+   - **全 14 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**斯特拉·圣迹士（DLC4）**、残暴者乌拉隆，以及 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
+   - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的二阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载 builds.json」即时生效，无需重启。
+3. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
+   - 每次选点均调用游戏原生 `CanSelect()` 校验，自动跳过已点满、已通过百宝袋提前获取或不满足前置条件的属性/技能/天赋。
+   - 智能兜底评分避免在通用天赋槽里浪费点数去选无关的武器专家/专精。
+   - **全灰死锁破除**：当使用百宝袋修改属性/技能（例如饮酒、医疗等）导致某个槽位所有选项全灰无法点击时，安全放行该死锁槽位，**无论自动升级还是手动升级都绝不会卡死**。
+4. **中英双语界面**：自动跟随游戏语言切换，并完全对齐游戏官方简中译名，也支持在面板右上角随时手动切换中文 / EN。
+
+### 安装方法
+
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.0.2.zip`。
+2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-3. Launch the game and press **`Ctrl + F10`** to open the mod menu.
+   确保 `Info.json`、`AutoLevelUpPro.dll` 与 `Builds\builds.json` 位于 `AutoLevelUpPro` 文件夹内。
+3. 启动游戏并读取存档，按 **`Ctrl + F10`** 即可配置和使用（与 ToyBox 完全兼容）。
 
-## Customizing Builds / 自定义配装
+### 从源码编译
 
-Edit `Builds/builds.json` to change any companion's Tier 2 career (`Tier2Careers`), attribute priority (`Attributes`), skill priority (`Skills`), or talent/ability priority (`PriorityFeatures`), then click **Reload builds.json** in-game.
+如游戏路径不同，请先修改 `build.ps1` 中的游戏目录，随后运行：
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
 
-## Building from Source / 从源码编译
+---
+
+## English
+
+A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with curated Hard/Unfair-viable meta builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
+
+### Key Features
+
+1. **Dual Level-Up Modes**
+   - **One-Click Auto Level-Up**: Level up any individual character (`+Tier` / `Max`), all companions (skipping PC), or the entire party in one click from **`Ctrl + F10`**, plus a convenient per-character **`Respec`** button.
+   - **Automatic Background Level-Up**: Safely levels companions (and optionally the Rogue Trader / Pets) automatically outside combat, cutscenes, and loading screens whenever XP unlocks a new level. Individual companions can be excluded via checkboxes.
+2. **Curated Hard / Unfair-Viable Meta Builds (Base + DLC1–DLC4)**
+   - **5 Selectable Rogue Trader (PC) Meta Builds**:
+     1. Noble Sword & Bolter Arch-Militant
+     2. Executioner Room-Wiper
+     3. Noble Officer Grand Strategist
+     4. Operative One-Shot Assassin
+     5. Sanctic & Pyro Psyker Nuker
+   - **All 14 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Stella the Miraculist (DLC4)**, Uralon — plus 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
+   - **100% Customizable JSON (`Builds/builds.json`)**: Matches by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
+3. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
+   - Live `CanSelect()` validation skips maxed-out or already-owned attributes, skills, and talents.
+   - Smart fallback scoring avoids wasting common talent slots on unlisted off-weapon experts/proficiencies.
+   - **Deadlock Breaker**: Safely bypasses completely greyed-out/unselectable skill or attribute slots (such as maxed Carouse / Medicae on edited saves) in **both auto-leveling AND manual leveling**.
+4. **Bilingual UI**: Automatically follows the game's locale (`enGB` / `zhCN`, aligned with official in-game terminology) with instant manual toggle.
+
+### Installation
+
+1. Download `AutoLevelUpPro_1.0.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
+   ```text
+   %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
+   ```
+3. Launch the game and press **`Ctrl + F10`** to open the mod menu. Fully compatible with ToyBox.
+
+### Building from Source
 
 Update the game path in `build.ps1` if needed and run:
 ```powershell
