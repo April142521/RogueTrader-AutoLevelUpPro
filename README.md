@@ -337,6 +337,12 @@ Update the game path in `build.ps1` if needed and run:
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
+## Credits & Acknowledgements / 致谢
+
+- **[AlterAsc](https://github.com/alterasc)** for creating the awesome online **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**. AutoLevelUpPro's build-code importer is an independent C# interoperability decoder written from scratch so players can easily use community build codes from `rt-planner.pages.dev` alongside our one-click/background auto-leveler and anti-softlock features; no third-party mod source code or binaries are reused.
+  - 特别致谢 **[AlterAsc](https://github.com/alterasc)** 制作了极为出色的在线配装器 **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**。本 Mod 的代码导入功能为独立从零编写的 C# 互操作解码器，未复用任何第三方 Mod 源码或二进制文件，方便玩家将 `rt-planner.pages.dev` 的社区分享代码直接配合本 Mod 使用。
+- **Community Contributors / 社区反馈致谢**：感谢 **AtWhim**、**sabergg4**、**Cavendicoo**、**iKoritsu**、**kangjiajinlong** 及所有在 Nexus Mods、贴吧和小黑盒提供测试与建议的玩家！
+
 ## License
 
 MIT License — see [LICENSE](LICENSE).
