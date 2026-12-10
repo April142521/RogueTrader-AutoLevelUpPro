@@ -1,5 +1,5 @@
 {
-  "Version": "1.0.0",
+  "Version": "1.2.0",
   "PcBuilds": [
     {
       "Id": "pc_noble_archmilitant",
@@ -7,7 +7,11 @@
       "NameZh": "贵族枪剑首席战士（全能多动清场·最契合动力剑+爆弹枪）",
       "DescriptionEn": "Soldier/Warrior/Zealot -> Arch-Militant -> Exemplar. Chains melee and ranged attacks to stack Versatility, Wildfire extra attacks, and guaranteed crits.",
       "DescriptionZh": "士兵/战士/狂信徒 → 首席战士 → 典范。近战动力剑与爆弹枪交替叠满全能层数，野火燎原多动+激流勇进满暴击强力清场。",
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d", "974496d72fbe4329b438ee15cf004bd2", "0c0b6f27111c43028e7d2a63da34cccd"],
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d",
+        "974496d72fbe4329b438ee15cf004bd2",
+        "0c0b6f27111c43028e7d2a63da34cccd"
+      ],
       "Tier2Careers": [
         "651684417def4c258c72ba91f481b817",
         "604fa184d7d944c8ae5965f9700782b5",
@@ -15,7 +19,9 @@
         "d6c0498a227040c891e4e2703eb55c13",
         "7b90955673a54136be9c11743943fdfe"
       ],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
       "Attributes": [
         "WarhammerWeaponSkill",
         "WarhammerBallisticSkill",
@@ -86,7 +92,9 @@
         "Soldier_RevelInSlaughter_Feature",
         "Fighter_RecklessStrike_Feature",
         "Fighter_BreakThroughLines_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Power Sword / Chainsword + Heavy Bolter or Bolt Pistol (alternate melee & burst to stack Versatility fast) | Armor: Medium or Heavy Power Armour | Accessories & Implants: Blessed Bolter Casing (auto-hit single shots), Pair Holster (free pistol attack on crit), Recoil Gloves, Commander's Chrono / Fencing Boots, Warrior/Tactician Ring or +WS/+BS Augmetics.",
+      "GearTipsZh": "武器：动力剑/链锯剑 + 爆弹枪或爆弹手枪（交替近战与连射快速叠满多面手）｜护甲：中甲或重型动力甲｜饰品与植入物：祝圣爆弹壳（单发必中）、双枪套（暴击白嫖手枪攻击）、防后坐力手套、指挥官怀表/击剑靴，优先堆武器技能/弹道技能与暴击类植入物。"
     },
     {
       "Id": "pc_pyro_executioner",
@@ -94,14 +102,20 @@
       "NameZh": "行刑者清屏战神（版本天花板单刷输出流）",
       "DescriptionEn": "Bladedancer/Warrior/Operative -> Executioner -> Exemplar. Stacks Bleeding, Burning, and Toxin with Carnival of Misery & Where It Hurts to delete entire encounters.",
       "DescriptionZh": "刀锋舞者/战士/特工 → 行刑者 → 典范。叠加流血/燃烧/毒素配合痛苦狂欢与攻击痛处，版本极限一回合清屏。",
-      "Tier1Careers": ["dd6948ee596346a69733d0bb107c2f42", "974496d72fbe4329b438ee15cf004bd2", "1529e5a0e7844bf3bb8d0cc0501264d4"],
+      "Tier1Careers": [
+        "dd6948ee596346a69733d0bb107c2f42",
+        "974496d72fbe4329b438ee15cf004bd2",
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
       "Tier2Careers": [
         "d6c0498a227040c891e4e2703eb55c13",
         "651684417def4c258c72ba91f481b817",
         "7b90955673a54136be9c11743943fdfe",
         "604fa184d7d944c8ae5965f9700782b5"
       ],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
       "Attributes": [
         "WarhammerAgility",
         "WarhammerWeaponSkill",
@@ -169,7 +183,9 @@
         "Executioner_Aggravate_Feature",
         "Executioner_Ensanguinate_Feature",
         "Executioner_PainAnticipation_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Dual Swords (Force Sword / Drukhari Blade / Sawtooth Sword) + Off-hand Pyro/Bio Staff | Armor: Light/Medium Dodge Armour or Psyker's Breastplate | Accessories & Implants: Starmist Scarf (+Psy Rating / Dodge), Eyes of Joyeuse (+Psy Rating), Ghost Helm, Fencing Boots / Daredevil Boot, Carnage/Bleed Cloak & +AGI/+WP/+Medicae Augmetics.",
+      "GearTipsZh": "武器：双持长剑（灵能力场剑/暗灵族利刃/锯齿剑）+ 副手炎术/生物灵能法杖｜护甲：高闪避轻中甲或灵能者胸甲｜饰品与植入物：星雾围巾、喜悦之眼（加灵能等级）、幽灵头盔、击剑靴/无畏战靴、流血/暴击披风，以及加敏捷/意志/医疗的植入物。"
     },
     {
       "Id": "pc_officer_strategist",
@@ -177,14 +193,19 @@
       "NameZh": "帝国贵族先手战略大师（绝对先手+无限再动增益核心）",
       "DescriptionEn": "Officer/Operative -> Grand Strategist -> Exemplar. Always acts first before all enemies, stacks massive Resolve and Momentum, and feeds endless extra turns.",
       "DescriptionZh": "军官/特工 → 战略大师 → 典范。战斗开局必定全场第一个行动，疯狂堆决心与气势并给核心输出无限再动。",
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250", "1529e5a0e7844bf3bb8d0cc0501264d4"],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250",
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
       "Tier2Careers": [
         "a31b390cabe7464fbfd0e1ba53c4112f",
         "604fa184d7d944c8ae5965f9700782b5",
         "21b0fc8cfbe940ecbef0114d5d27b44a",
         "651684417def4c258c72ba91f481b817"
       ],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
       "Attributes": [
         "WarhammerFellowship",
         "WarhammerIntelligence",
@@ -241,7 +262,9 @@
         "Leader_BreakTheirRanks_Feature",
         "Strategist_Talent_CommandingStrategy_Feature",
         "Strategist_Talent_PerfectStrategy_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Officer's Pistol / Sniper Rifle + Support Staff or Servo-Skull Swarms | Armor: Light/Medium Armour with Dodge or Resolve bonuses | Accessories & Implants: Commander's Chrono (guaranteed first turn), Focus Incense / Aquila Pendant (+Resolve), Halo Device or Noble Signet (+FEL), Tactical Backpack & +FEL/+INT Augmetics.",
+      "GearTipsZh": "武器：军官手枪/狙击枪 + 辅助法杖或伺服颅骨｜护甲：高闪避或加决心（Resolve）的轻中甲｜饰品与植入物：指挥官怀表（必抢先手）、专注熏香/双头鹰吊坠（堆决心）、贵族印戒（堆社交）、战术背包，以及加社交/智力的植入物。"
     },
     {
       "Id": "pc_operative_assassin",
@@ -249,13 +272,19 @@
       "NameZh": "暗影特工一击必杀刺客（杀戮利刃狙击秒杀流）",
       "DescriptionEn": "Operative/Warrior/Bladedancer -> Assassin -> Exemplar. Stacks Exploits and Lethality for massive Killing Edge single-target deletions.",
       "DescriptionZh": "特工/战士/刀锋舞者 → 刺客 → 典范。叠加破绽与致命属性，杀戮利刃瞬间蒸发高甲 Boss。",
-      "Tier1Careers": ["1529e5a0e7844bf3bb8d0cc0501264d4", "dd6948ee596346a69733d0bb107c2f42", "974496d72fbe4329b438ee15cf004bd2"],
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4",
+        "dd6948ee596346a69733d0bb107c2f42",
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
       "Tier2Careers": [
         "7b90955673a54136be9c11743943fdfe",
         "6f276e8a8e2c4a548504ae39d2a7f22a",
         "d6c0498a227040c891e4e2703eb55c13"
       ],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
       "Attributes": [
         "WarhammerPerception",
         "WarhammerAgility",
@@ -307,7 +336,9 @@
         "Assassin_ElusiveShadow_Feature",
         "Adept_TideOfExcellence_Talent",
         "Adept_TacticalKnowledge_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: High-Penetration Sniper Rifle (Longlas / Drukhari Splinter or Dark Lance) or Dual Assassin Blades | Armor: Light Dodge/Stealth Armour | Accessories & Implants: Deadshot Splinter / Sharpshooter Gloves, Camo Cloak (lower threat), Ghost Helm or PER Visor, Boots of Mobility & +PER/+AGI/+Crit Damage Augmetics.",
+      "GearTipsZh": "武器：高穿甲狙击步枪（长管激光枪/暗灵族毒针枪或黑暗光矛）或双持刺客短刃｜护甲：高闪避/降仇恨轻甲｜饰品与植入物：神射手手套、光学迷彩披风（降仇恨）、感知瞄准目镜/幽灵头盔、机动战靴，以及加感知/敏捷/暴击伤害的植入物。"
     },
     {
       "Id": "pc_psyker_nuker",
@@ -315,7 +346,13 @@
       "NameZh": "神圣力量·炎术大师灵能核爆流（全能法系灵能主角）",
       "DescriptionEn": "Works with ANY Tier 1 career (Soldier/Officer/Operative/Warrior/Bladedancer) -> Executioner / Master Tactician / Grand Strategist / Overseer -> Exemplar. Maxes Psy Rating, Pyromancy (Molten Beam / Firestorm / Backdraft), Sanctic (Resolve & Purge Soul), and Telepathy (Pain Channelling) for instant map-clearing psychic nukes.",
       "DescriptionZh": "适配任意一阶职业（士兵/军官/特工/战士/刀锋舞者）→ 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范。拉满灵能等级，结合炎术大师核爆、神圣力量决心增幅与心灵感应连锁传伤，轻松一回合清场。",
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d", "33725d84e95e4323ac46d8fbf899b250", "1529e5a0e7844bf3bb8d0cc0501264d4", "dd6948ee596346a69733d0bb107c2f42", "974496d72fbe4329b438ee15cf004bd2"],
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d",
+        "33725d84e95e4323ac46d8fbf899b250",
+        "1529e5a0e7844bf3bb8d0cc0501264d4",
+        "dd6948ee596346a69733d0bb107c2f42",
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
       "Tier2Careers": [
         "d6c0498a227040c891e4e2703eb55c13",
         "604fa184d7d944c8ae5965f9700782b5",
@@ -323,7 +360,9 @@
         "21b0fc8cfbe940ecbef0114d5d27b44a",
         "651684417def4c258c72ba91f481b817"
       ],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
       "Attributes": [
         "WarhammerWillpower",
         "WarhammerFellowship",
@@ -407,7 +446,9 @@
         "Extermination",
         "Deathdealer",
         "Destroyer"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Sanctified Staff (Sanctic AoE nuke) + Pyro/Telepathy Staff (swap as needed) | Armor: Psyker's Breastplate (scales Psy Rating on Perils) or Light Resolve Armour | Accessories & Implants: Eyes of Joyeuse (+Psy Rating), Starmist Scarf, Ghost Helm, Spirit Drape / Aquila Pendant (+Resolve), +WP/+FEL/+Psy Rating Augmetics.",
+      "GearTipsZh": "武器：祝圣法杖（神圣力量大范围核爆）+ 炎术/心灵感应法杖（按需切换）｜护甲：灵能者胸甲（触发灵能异象叠灵能等级）或高决心轻甲｜饰品与植入物：喜悦之眼（加灵能等级）、星雾围巾、幽灵头盔、灵能披风/双头鹰吊坠（堆决心），以及加意志/社交/灵能等级的植入物。"
     }
   ],
   "CompanionBuilds": {
@@ -415,245 +456,860 @@
       "Id": "abelard_vanguard",
       "NameEn": "Abelard — Unkillable Counter-Attack Vanguard",
       "NameZh": "阿贝拉德 — 铁壁反击先锋",
-      "UnitGuids": ["51604d37ac0e499da70e2c4a4f086066"],
-      "Tier1Careers": ["974496d72fbe4329b438ee15cf004bd2"],
-      "Tier2Careers": ["fec9cd09f11b4615b7a17f441350d2d4", "651684417def4c258c72ba91f481b817"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerToughness", "WarhammerWeaponSkill", "WarhammerStrength", "WarhammerAgility", "WarhammerFellowship", "WarhammerWillpower"],
-      "Skills": ["SkillAthletics", "SkillCarouse", "SkillCoercion", "SkillAwareness", "SkillLoreImperium"],
+      "UnitGuids": [
+        "51604d37ac0e499da70e2c4a4f086066"
+      ],
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "fec9cd09f11b4615b7a17f441350d2d4",
+        "651684417def4c258c72ba91f481b817"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerToughness",
+        "WarhammerWeaponSkill",
+        "WarhammerStrength",
+        "WarhammerAgility",
+        "WarhammerFellowship",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillCoercion",
+        "SkillAwareness",
+        "SkillLoreImperium"
+      ],
       "PriorityFeatures": [
-        "Endure", "Sworn Enemy", "Reckless Strike", "Taunting Scream",
-        "Defensive Stance", "Bulwark", "Follow My Lead", "Wall of Rockcrete", "Unyielding Beacon", "Beacon of Might",
-        "Heavy Armour Proficiency", "Power Armour Proficiency", "Thick Skin", "Hardened Scars", "Clenched Teeth",
-        "Rigorous Training", "Desolation", "Ramming Speed", "Daring Breach",
-        "Peak Condition", "It Will Not Die", "Degraded Defence", "Eager for Battle", "Destroyer",
-        "Vanguard_DefensiveStance_Feature", "Vanguard_Bulwark_Feature", "Vanguard_FollowMyLead_Feature", "Vanguard_ImmovableFortress_Feature"
-      ]
+        "Endure",
+        "Sworn Enemy",
+        "Reckless Strike",
+        "Taunting Scream",
+        "Defensive Stance",
+        "Bulwark",
+        "Follow My Lead",
+        "Wall of Rockcrete",
+        "Unyielding Beacon",
+        "Beacon of Might",
+        "Heavy Armour Proficiency",
+        "Power Armour Proficiency",
+        "Thick Skin",
+        "Hardened Scars",
+        "Clenched Teeth",
+        "Rigorous Training",
+        "Desolation",
+        "Ramming Speed",
+        "Daring Breach",
+        "Peak Condition",
+        "It Will Not Die",
+        "Degraded Defence",
+        "Eager for Battle",
+        "Destroyer",
+        "Vanguard_DefensiveStance_Feature",
+        "Vanguard_Bulwark_Feature",
+        "Vanguard_FollowMyLead_Feature",
+        "Vanguard_ImmovableFortress_Feature"
+      ],
+      "GearTipsEn": "Weapons: Two-Handed Thunder Hammer / Power Claymore (or Power Sword + Shield/Pistol) | Armor: Highest-Deflection Heavy Armour / Power Armour | Accessories & Implants: Malpian Shroud (huge melee damage from Temp HP), Swashbuckler Cloak, Fencing Boots (counter-attack on parry), Heavy Plate Gloves & +TGH/+STR/+WS Augmetics.",
+      "GearTipsZh": "武器：双手雷霆战锤/重型动力大剑（或动力剑+副手）｜护甲：最高偏斜值的重甲/动力甲｜饰品与植入物：马尔皮安裹尸布（临时生命转超高近战伤害）、剑客披风、击剑靴（招架反击）、重甲护手，以及加坚韧/力量/武器技能的植入物。"
     },
     "ArgentaCompanion": {
       "Id": "argenta_archmilitant",
       "NameEn": "Argenta — Heavy Bolter Burst Arch-Militant",
       "NameZh": "阿洁塔 — 重型爆弹清场首席战士",
-      "UnitGuids": ["ec7f34b2ef6d4624af3e5024f4fc8e6e"],
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817", "604fa184d7d944c8ae5965f9700782b5"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerBallisticSkill", "WarhammerAgility", "WarhammerPerception", "WarhammerToughness", "WarhammerStrength", "WarhammerWillpower"],
-      "Skills": ["SkillDemolition", "SkillAwareness", "SkillLoreImperium", "SkillAthletics", "SkillMedicae"],
+      "UnitGuids": [
+        "ec7f34b2ef6d4624af3e5024f4fc8e6e"
+      ],
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "604fa184d7d944c8ae5965f9700782b5"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerBallisticSkill",
+        "WarhammerAgility",
+        "WarhammerPerception",
+        "WarhammerToughness",
+        "WarhammerStrength",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillDemolition",
+        "SkillAwareness",
+        "SkillLoreImperium",
+        "SkillAthletics",
+        "SkillMedicae"
+      ],
       "PriorityFeatures": [
-        "Rapid Fire", "Concentrated Fire", "Revel in Slaughter", "Dash",
-        "Wildfire", "Confident Approach", "Reckless Rush", "Devastating Attack",
-        "Heavy Weapon Proficiency", "Power Armour Proficiency", "Bolter Weapon Proficiency", "Fired Up", "Unpredictable",
-        "Muzzle Velocity", "Point-Blank", "Rack and Ruin", "Swift Slaughter", "Second Skin",
-        "Critical Versatility", "Broad Expertise", "Calm and Steady", "Flashfire", "Always Ready",
-        "Extermination", "Deathdealer", "Pinpoint Accuracy", "Degraded Defence", "Peak Condition", "Destroyer",
-        "Soldier_RapidFire_Feature", "Soldier_RevelInSlaughter_Feature", "Veteran_Wildfire_Feature", "Veteran_ConfidentApproach_Feature", "Veteran_RecklessRush_Feature"
-      ]
+        "Rapid Fire",
+        "Concentrated Fire",
+        "Revel in Slaughter",
+        "Dash",
+        "Wildfire",
+        "Confident Approach",
+        "Reckless Rush",
+        "Devastating Attack",
+        "Heavy Weapon Proficiency",
+        "Power Armour Proficiency",
+        "Bolter Weapon Proficiency",
+        "Fired Up",
+        "Unpredictable",
+        "Muzzle Velocity",
+        "Point-Blank",
+        "Rack and Ruin",
+        "Swift Slaughter",
+        "Second Skin",
+        "Critical Versatility",
+        "Broad Expertise",
+        "Calm and Steady",
+        "Flashfire",
+        "Always Ready",
+        "Extermination",
+        "Deathdealer",
+        "Pinpoint Accuracy",
+        "Degraded Defence",
+        "Peak Condition",
+        "Destroyer",
+        "Soldier_RapidFire_Feature",
+        "Soldier_RevelInSlaughter_Feature",
+        "Veteran_Wildfire_Feature",
+        "Veteran_ConfidentApproach_Feature",
+        "Veteran_RecklessRush_Feature"
+      ],
+      "GearTipsEn": "Weapons: Heavy Bolter (Improved Heavy Bolter) + Flamer / Hand Flamer secondary | Armor: Sororitas Power Armour (or Heavy Armour with Str req met) | Accessories & Implants: Blessed Bolter Casing (auto-hit single bolts), Recoil Gloves, Tempestus Carapace Backpack / Ammo Backpack, Stabiliser Bracers & +BS/+AGI/+Crit Augmetics.",
+      "GearTipsZh": "武器：重型爆弹枪（改良重型爆弹枪）+ 副手火焰喷射器｜护甲：战斗修女动力甲（或高防重甲）｜饰品与植入物：祝圣爆弹壳（单发必中）、防后坐力手套、暴风兵弹药背包、稳定护腕，以及加弹道技能/敏捷/暴击率植入物。"
     },
     "CassiaCompanion": {
       "Id": "cassia_strategist",
       "NameEn": "Cassia — First-Turn Navigator Grand Strategist",
       "NameZh": "卡西娅 — 先手全屏导航者战略大师",
-      "UnitGuids": ["df918c2d635446e8ba6cba0123d2cb6e"],
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["a31b390cabe7464fbfd0e1ba53c4112f", "604fa184d7d944c8ae5965f9700782b5"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWillpower", "WarhammerPerception", "WarhammerFellowship", "WarhammerIntelligence", "WarhammerAgility", "WarhammerToughness"],
-      "Skills": ["SkillLoreWarp", "SkillPersuasion", "SkillAwareness", "SkillLoreImperium", "SkillCommerce"],
+      "UnitGuids": [
+        "df918c2d635446e8ba6cba0123d2cb6e"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "a31b390cabe7464fbfd0e1ba53c4112f",
+        "604fa184d7d944c8ae5965f9700782b5"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWillpower",
+        "WarhammerPerception",
+        "WarhammerFellowship",
+        "WarhammerIntelligence",
+        "WarhammerAgility",
+        "WarhammerToughness"
+      ],
+      "Skills": [
+        "SkillLoreWarp",
+        "SkillPersuasion",
+        "SkillAwareness",
+        "SkillLoreImperium",
+        "SkillCommerce"
+      ],
       "PriorityFeatures": [
-        "Lidless Stare", "Point of Curiosity", "Held in My Gaze", "Notch of Purpose", "Mend Reality", "Waking Nightmare", "Immolate the Soul",
-        "Air of Authority", "Take Aim!", "Break Their Ranks!",
-        "Open to the Warp", "Unnatural Allure", "Mastery of Time", "Mind Over Matter", "Strange Vitality", "Blood Augury", "Pass Unscathed", "Ebb and Flow", "Eye of Oblivion", "Veil of Protection",
-        "Seize the Initiative", "Lasting Impression", "Inspiring Speech",
-        "Combat Locus Stratagem", "Stronghold Stratagem", "Killzone Stratagem", "Blitz Stratagem",
-        "Eager Subordinates", "Peak Condition", "Degraded Defence", "Eager for Battle",
-        "Leader_AirOfAuthority_Feature", "Leader_TakeAim_Feature", "Strategist_Talent_CommandingStrategy_Feature"
-      ]
+        "Lidless Stare",
+        "Point of Curiosity",
+        "Held in My Gaze",
+        "Notch of Purpose",
+        "Mend Reality",
+        "Waking Nightmare",
+        "Immolate the Soul",
+        "Air of Authority",
+        "Take Aim!",
+        "Break Their Ranks!",
+        "Open to the Warp",
+        "Unnatural Allure",
+        "Mastery of Time",
+        "Mind Over Matter",
+        "Strange Vitality",
+        "Blood Augury",
+        "Pass Unscathed",
+        "Ebb and Flow",
+        "Eye of Oblivion",
+        "Veil of Protection",
+        "Seize the Initiative",
+        "Lasting Impression",
+        "Inspiring Speech",
+        "Combat Locus Stratagem",
+        "Stronghold Stratagem",
+        "Killzone Stratagem",
+        "Blitz Stratagem",
+        "Eager Subordinates",
+        "Peak Condition",
+        "Degraded Defence",
+        "Eager for Battle",
+        "Leader_AirOfAuthority_Feature",
+        "Leader_TakeAim_Feature",
+        "Strategist_Talent_CommandingStrategy_Feature"
+      ],
+      "GearTipsEn": "Weapons: Castigating Staff / Bloodhound Staff (double Navigator attack powers!) | Armor: Light Dodge Armour (scales with WP/PER) | Accessories & Implants: Commander's Chrono (act first every combat), Starmist Scarf, Infusing Staff / Warp Conductor Gloves, +WP/+PER/+FEL Navigator Amulets & Dodge Boots.",
+      "GearTipsZh": "武器：惩戒法杖 / 猎犬法杖（一回合放两次导航者攻击技能！）｜护甲：高闪避轻甲｜饰品与植入物：指挥官怀表（每战必抢先手）、星雾围巾、亚空间传导手套，优先堆意志/感知/社交的导航者护符与闪避战靴。"
     },
     "IdiraCompanion": {
       "Id": "idira_overseer",
       "NameEn": "Idira — Psyber-Raven Overseer / Psyker Controller",
       "NameZh": "伊迪拉 — 生化渡鸦监察官（群体增幅与灵能爆发）",
-      "UnitGuids": ["948abdeffc744794589d6b3f59a1cd0f"],
-      "Tier1Careers": ["1529e5a0e7844bf3bb8d0cc0501264d4"],
-      "Tier2Careers": ["21b0fc8cfbe940ecbef0114d5d27b44a", "6f276e8a8e2c4a548504ae39d2a7f22a", "a31b390cabe7464fbfd0e1ba53c4112f"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWillpower", "WarhammerIntelligence", "WarhammerPerception", "WarhammerToughness", "WarhammerAgility", "WarhammerFellowship"],
-      "Skills": ["SkillLoreWarp", "SkillAwareness", "SkillLoreXenos", "SkillLogic", "SkillMedicae"],
+      "UnitGuids": [
+        "948abdeffc744794589d6b3f59a1cd0f"
+      ],
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
+      "Tier2Careers": [
+        "21b0fc8cfbe940ecbef0114d5d27b44a",
+        "6f276e8a8e2c4a548504ae39d2a7f22a",
+        "a31b390cabe7464fbfd0e1ba53c4112f"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWillpower",
+        "WarhammerIntelligence",
+        "WarhammerPerception",
+        "WarhammerToughness",
+        "WarhammerAgility",
+        "WarhammerFellowship"
+      ],
+      "Skills": [
+        "SkillLoreWarp",
+        "SkillAwareness",
+        "SkillLoreXenos",
+        "SkillLogic",
+        "SkillMedicae"
+      ],
       "PriorityFeatures": [
-        "Psy Rating", "Tactical Knowledge", "Tide of Excellence", "Forewarning", "Prescience", "Sensory Deprivation", "Psychic Shriek", "Mind Rupture",
-        "Biomancy", "Iron Arm", "Warp Speed", "Pyromancy", "Inflame",
-        "Pain Channelling", "Aftershock", "Mind Siege", "Staggering Jolt", "Second Sight", "Stabilising Factor", "Psychic Barrage",
-        "Master_Raven_TechSupport_Feature", "Master_Reactivate_Feature", "Master_AdaptOvercome_Feature", "Master_IntenseTracking_Raven_Feature", "Master_Increase_Pet_Stat_Feature", "Master_Restore_Pet_Resources_Feature",
-        "Comprehensive Analysis", "Continuous Analysis", "Peak Condition", "Degraded Defence", "Eager for Battle"
-      ]
+        "Psy Rating",
+        "Tactical Knowledge",
+        "Tide of Excellence",
+        "Forewarning",
+        "Prescience",
+        "Sensory Deprivation",
+        "Psychic Shriek",
+        "Mind Rupture",
+        "Biomancy",
+        "Iron Arm",
+        "Warp Speed",
+        "Pyromancy",
+        "Inflame",
+        "Pain Channelling",
+        "Aftershock",
+        "Mind Siege",
+        "Staggering Jolt",
+        "Second Sight",
+        "Stabilising Factor",
+        "Psychic Barrage",
+        "Master_Raven_TechSupport_Feature",
+        "Master_Reactivate_Feature",
+        "Master_AdaptOvercome_Feature",
+        "Master_IntenseTracking_Raven_Feature",
+        "Master_Increase_Pet_Stat_Feature",
+        "Master_Restore_Pet_Resources_Feature",
+        "Comprehensive Analysis",
+        "Continuous Analysis",
+        "Peak Condition",
+        "Degraded Defence",
+        "Eager for Battle"
+      ],
+      "GearTipsEn": "Weapons: Telepathic Staff / Lightning Arc Staff + Psyber-Raven Familiar (Relays AoE buffs/debuffs!) | Armor: Psyker's Breastplate or Light Armour | Accessories & Implants: Warp Conductor Gloves (scales Psy Rating on phenomena), Ghost Helm, Eyes of Joyeuse / Starmist Scarf, +WP/+INT/+PER Psyker Relics.",
+      "GearTipsZh": "武器：心灵感应法杖/闪电法杖 + 生化渡鸦使魔（群发增益与减益！）｜护甲：灵能者胸甲或轻甲｜饰品与植入物：亚空间传导手套（异象叠灵能等级）、幽灵头盔、喜悦之眼/星雾围巾，以及加意志/智力/感知的灵能饰品与植入物。"
     },
     "PascalCompanion": {
       "Id": "pasqal_bountyhunter",
       "NameEn": "Pasqal — Plasma Overcharge Crit Bounty Hunter",
       "NameZh": "帕斯卡 — 等离子超载暴击赏金猎人",
-      "UnitGuids": ["e1cfcddc1dc447278762a0725753c394"],
-      "Tier1Careers": ["1529e5a0e7844bf3bb8d0cc0501264d4"],
-      "Tier2Careers": ["6f276e8a8e2c4a548504ae39d2a7f22a", "a31b390cabe7464fbfd0e1ba53c4112f", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerIntelligence", "WarhammerBallisticSkill", "WarhammerPerception", "WarhammerWeaponSkill", "WarhammerToughness", "WarhammerAgility"],
-      "Skills": ["SkillTechUse", "SkillLogic", "SkillLoreImperium", "SkillLoreXenos", "SkillMedicae", "SkillAwareness"],
+      "UnitGuids": [
+        "e1cfcddc1dc447278762a0725753c394"
+      ],
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
+      "Tier2Careers": [
+        "6f276e8a8e2c4a548504ae39d2a7f22a",
+        "a31b390cabe7464fbfd0e1ba53c4112f",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerIntelligence",
+        "WarhammerBallisticSkill",
+        "WarhammerPerception",
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillTechUse",
+        "SkillLogic",
+        "SkillLoreImperium",
+        "SkillLoreXenos",
+        "SkillMedicae",
+        "SkillAwareness"
+      ],
       "PriorityFeatures": [
-        "Tactical Knowledge", "Tide of Excellence", "Precise Attack", "Expose Weakness",
-        "Filtering Protocols", "Overcharge Protocols", "Aiming Protocols", "Acceleration Protocols",
-        "Claim the Bounty", "Cull the Bold", "Hot on the Trail", "Piercing Shot", "Raid",
-        "Savour the Kill", "Catch", "Pierce the Armour", "Trail and Shatter", "Retaliate", "Inspiring Trophy",
-        "Plasma Weapon Proficiency", "Melta Weapon Proficiency", "Heavy Armour Proficiency",
-        "Ballistics Calculation", "Comprehensive Analysis", "Passive Learning", "Informed Hit", "Sharpshooter",
-        "Extermination", "Deathdealer", "Degraded Defence", "Peak Condition", "Destroyer"
-      ]
+        "Tactical Knowledge",
+        "Tide of Excellence",
+        "Precise Attack",
+        "Expose Weakness",
+        "Filtering Protocols",
+        "Overcharge Protocols",
+        "Aiming Protocols",
+        "Acceleration Protocols",
+        "Claim the Bounty",
+        "Cull the Bold",
+        "Hot on the Trail",
+        "Piercing Shot",
+        "Raid",
+        "Savour the Kill",
+        "Catch",
+        "Pierce the Armour",
+        "Trail and Shatter",
+        "Retaliate",
+        "Inspiring Trophy",
+        "Plasma Weapon Proficiency",
+        "Melta Weapon Proficiency",
+        "Heavy Armour Proficiency",
+        "Ballistics Calculation",
+        "Comprehensive Analysis",
+        "Passive Learning",
+        "Informed Hit",
+        "Sharpshooter",
+        "Extermination",
+        "Deathdealer",
+        "Degraded Defence",
+        "Peak Condition",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Ancient Plasma Rifle / Overcharged Plasma Gun + Omnissian Axe (Mechanicus exclusive!) | Armor: Skitarii / Tech-Priest Medium-Heavy Armour | Accessories & Implants: Plasma Coils / Overcharge Gloves, Tactical / Logic Visor (+INT/+BS), Mechadendrite & Servo-Arm Implants, AP-refunding Ring/Cloak.",
+      "GearTipsZh": "武器：远古等离子步枪/过载等离子枪 + 万机神战斧（机械教专属）｜护甲：护教军/技术神甫中重甲｜饰品与植入物：等离子线圈/过载护手、战术逻辑目镜（堆智力/弹道技能）、机械触手与伺服臂植入物、回 AP 披风与戒指。"
     },
     "HeinrixCompanion": {
       "Id": "heinrix_executioner",
       "NameEn": "Heinrix — Sanctic/Pyro Psyker Executioner",
       "NameZh": "海因里希 — 神圣力量/炎术大师灵能行刑者",
-      "UnitGuids": ["70e4973d9cef400da93e0b5672dcd014"],
-      "Tier1Careers": ["974496d72fbe4329b438ee15cf004bd2"],
-      "Tier2Careers": ["d6c0498a227040c891e4e2703eb55c13", "651684417def4c258c72ba91f481b817", "7b90955673a54136be9c11743943fdfe"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWeaponSkill", "WarhammerWillpower", "WarhammerStrength", "WarhammerAgility", "WarhammerToughness", "WarhammerPerception"],
-      "Skills": ["SkillMedicae", "SkillLoreImperium", "SkillAthletics", "SkillCarouse", "SkillCoercion", "SkillLoreWarp"],
+      "UnitGuids": [
+        "70e4973d9cef400da93e0b5672dcd014"
+      ],
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "d6c0498a227040c891e4e2703eb55c13",
+        "651684417def4c258c72ba91f481b817",
+        "7b90955673a54136be9c11743943fdfe"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerWillpower",
+        "WarhammerStrength",
+        "WarhammerAgility",
+        "WarhammerToughness",
+        "WarhammerPerception"
+      ],
+      "Skills": [
+        "SkillMedicae",
+        "SkillLoreImperium",
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillCoercion",
+        "SkillLoreWarp"
+      ],
       "PriorityFeatures": [
-        "Psy Rating", "Iron Arm", "Warp Speed", "Word of the Emperor", "Hammer of the Emperor", "Purge Soul", "Sword of Faith",
-        "Pyromancy", "Inflame", "Orchestrate Flames", "Melting Armour", "Blazing Inferno",
-        "Where It Hurts", "Reckless Abandon", "Forced Repentance", "Carnival of Misery",
-        "Anatomy Expert", "All-Encompassing Agony", "Maddening Flames", "Facing the End", "Master of Torture",
-        "Sworn Enemy", "Reckless Strike", "Endure", "Hymns of Hatred", "Sanctified Slayer", "Psalms of Heroes",
-        "Heavy Armour Proficiency", "Power Armour Proficiency", "Peak Condition", "Deathdealer", "Extermination", "Degraded Defence", "Destroyer",
-        "Executioner_RecklessAbandon_Feature", "Executioner_Aggravate_Feature", "Executioner_Ensanguinate_Feature"
-      ]
+        "Psy Rating",
+        "Iron Arm",
+        "Warp Speed",
+        "Word of the Emperor",
+        "Hammer of the Emperor",
+        "Purge Soul",
+        "Sword of Faith",
+        "Pyromancy",
+        "Inflame",
+        "Orchestrate Flames",
+        "Melting Armour",
+        "Blazing Inferno",
+        "Where It Hurts",
+        "Reckless Abandon",
+        "Forced Repentance",
+        "Carnival of Misery",
+        "Anatomy Expert",
+        "All-Encompassing Agony",
+        "Maddening Flames",
+        "Facing the End",
+        "Master of Torture",
+        "Sworn Enemy",
+        "Reckless Strike",
+        "Endure",
+        "Hymns of Hatred",
+        "Sanctified Slayer",
+        "Psalms of Heroes",
+        "Heavy Armour Proficiency",
+        "Power Armour Proficiency",
+        "Peak Condition",
+        "Deathdealer",
+        "Extermination",
+        "Degraded Defence",
+        "Destroyer",
+        "Executioner_RecklessAbandon_Feature",
+        "Executioner_Aggravate_Feature",
+        "Executioner_Ensanguinate_Feature"
+      ],
+      "GearTipsEn": "Weapons: Force Sword (Ancient Force Sword) + Bio/Sanctic Staff in off-set | Armor: Psyker's Breastplate or Medium Dodge/Parry Armour | Accessories & Implants: Eyes of Joyeuse (+Psy Rating), Fencing Boots, Malpian Shroud or Carnage Cloak, Sanctified / Biomancy Rings & +WS/+WP/+STR Augmetics.",
+      "GearTipsZh": "武器：灵能力场剑（远古力场剑）+ 副手生物/神圣法杖｜护甲：灵能者胸甲或高闪避/招架中甲｜饰品与植入物：喜悦之眼（加灵能等级）、击剑靴、马尔皮安裹尸布或杀戮披风、神圣/生物系戒指，以及加武器技能/意志/力量的植入物。"
     },
     "JaeCompanion": {
       "Id": "jae_tactician",
       "NameEn": "Jae — Dual-Pistol Resolve Master Tactician",
       "NameZh": "婕伊 — 双枪决心战术专家",
-      "UnitGuids": ["768a816a8b734882af399f8258ffcada"],
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["604fa184d7d944c8ae5965f9700782b5", "a31b390cabe7464fbfd0e1ba53c4112f"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerFellowship", "WarhammerBallisticSkill", "WarhammerAgility", "WarhammerPerception", "WarhammerWillpower", "WarhammerIntelligence"],
-      "Skills": ["SkillCommerce", "SkillPersuasion", "SkillLoreXenos", "SkillAwareness", "SkillTechUse", "SkillCoercion"],
+      "UnitGuids": [
+        "768a816a8b734882af399f8258ffcada"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "604fa184d7d944c8ae5965f9700782b5",
+        "a31b390cabe7464fbfd0e1ba53c4112f"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerFellowship",
+        "WarhammerBallisticSkill",
+        "WarhammerAgility",
+        "WarhammerPerception",
+        "WarhammerWillpower",
+        "WarhammerIntelligence"
+      ],
+      "Skills": [
+        "SkillCommerce",
+        "SkillPersuasion",
+        "SkillLoreXenos",
+        "SkillAwareness",
+        "SkillTechUse",
+        "SkillCoercion"
+      ],
       "PriorityFeatures": [
-        "Air of Authority", "Take Aim!", "Break Their Ranks!",
-        "Inspire", "Press the Advantage", "Fervour", "Linchpin", "Assign Objective", "Finish the Job",
-        "Undisputed Advantage", "Comfort in Conformity", "Joint Offensive", "Stacking the Deck", "Primary Objective", "Support the Advance",
-        "Dual-Weapon Combat", "Aeldari Weapon Proficiency", "Drukhari Weapon Proficiency",
-        "Seize the Initiative", "Lasting Impression", "Inspiring Speech", "Focus!",
-        "Eager Subordinates", "Peak Condition", "Degraded Defence", "Eager for Battle"
-      ]
+        "Air of Authority",
+        "Take Aim!",
+        "Break Their Ranks!",
+        "Inspire",
+        "Press the Advantage",
+        "Fervour",
+        "Linchpin",
+        "Assign Objective",
+        "Finish the Job",
+        "Undisputed Advantage",
+        "Comfort in Conformity",
+        "Joint Offensive",
+        "Stacking the Deck",
+        "Primary Objective",
+        "Support the Advance",
+        "Dual-Weapon Combat",
+        "Aeldari Weapon Proficiency",
+        "Drukhari Weapon Proficiency",
+        "Seize the Initiative",
+        "Lasting Impression",
+        "Inspiring Speech",
+        "Focus!",
+        "Eager Subordinates",
+        "Peak Condition",
+        "Degraded Defence",
+        "Eager for Battle"
+      ],
+      "GearTipsEn": "Weapons: Dual Drukhari / Aeldari Pistols or Blast Pistols (Cold Trader Lore scales with Skills!) | Armor: Light Dodge Armour | Accessories & Implants: Pair Holster (free off-hand pistol shot on crit), Commander's Chrono / Resolve Amulet, Skill-boosting Rings/Gloves (+FEL/+Commerce/+Lore) & Mobility Boots.",
+      "GearTipsZh": "武器：双持暗灵族/灵族手枪或爆能手枪（冷贸易专长吃高技能加成）｜护甲：高闪避轻甲｜饰品与植入物：双枪套（暴击白嫖副手射击）、指挥官怀表/决心护符、加社交/商业/学识等技能型饰品与机动战靴。"
     },
     "YrlietCompanion": {
       "Id": "yrliet_assassin",
       "NameEn": "Yrliet — One-Shot Lethality Sniper Assassin",
       "NameZh": "伊莉耶特 — 破甲致命狙击刺客",
-      "UnitGuids": ["20c5ce9f1e2bcf9448a7a0fd0850f5d2"],
-      "Tier1Careers": ["1529e5a0e7844bf3bb8d0cc0501264d4"],
-      "Tier2Careers": ["7b90955673a54136be9c11743943fdfe", "6f276e8a8e2c4a548504ae39d2a7f22a"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerPerception", "WarhammerBallisticSkill", "WarhammerAgility", "WarhammerIntelligence", "WarhammerToughness", "WarhammerWillpower"],
-      "Skills": ["SkillAwareness", "SkillLoreXenos", "SkillAthletics", "SkillLoreWarp", "SkillMedicae"],
+      "UnitGuids": [
+        "20c5ce9f1e2bcf9448a7a0fd0850f5d2"
+      ],
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
+      "Tier2Careers": [
+        "7b90955673a54136be9c11743943fdfe",
+        "6f276e8a8e2c4a548504ae39d2a7f22a"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerPerception",
+        "WarhammerBallisticSkill",
+        "WarhammerAgility",
+        "WarhammerIntelligence",
+        "WarhammerToughness",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillAwareness",
+        "SkillLoreXenos",
+        "SkillAthletics",
+        "SkillLoreWarp",
+        "SkillMedicae"
+      ],
       "PriorityFeatures": [
-        "Tide of Excellence", "Tactical Knowledge", "Precise Attack", "Expose Weakness",
-        "Killing Edge", "Death Whisper", "Elusive Shadow", "Deadly Calculation", "Lethality Heightens",
-        "Create an Opening", "Aim for the Opening", "Imminent Demise", "Lone Killer", "Seize the Advantage", "Leave No Witness",
-        "Sharpshooter", "Ballistics Calculation", "Sniper Expertise", "Comprehensive Analysis", "Continuous Analysis", "Uncanny Sight",
-        "Extermination", "Deathdealer", "Pinpoint Accuracy", "Degraded Defence", "Peak Condition",
-        "Assassin_KillingEdge_Feature", "Assassin_DeathWhisper_Feature", "Assassin_ElusiveShadow_Feature"
-      ]
+        "Tide of Excellence",
+        "Tactical Knowledge",
+        "Precise Attack",
+        "Expose Weakness",
+        "Killing Edge",
+        "Death Whisper",
+        "Elusive Shadow",
+        "Deadly Calculation",
+        "Lethality Heightens",
+        "Create an Opening",
+        "Aim for the Opening",
+        "Imminent Demise",
+        "Lone Killer",
+        "Seize the Advantage",
+        "Leave No Witness",
+        "Sharpshooter",
+        "Ballistics Calculation",
+        "Sniper Expertise",
+        "Comprehensive Analysis",
+        "Continuous Analysis",
+        "Uncanny Sight",
+        "Extermination",
+        "Deathdealer",
+        "Pinpoint Accuracy",
+        "Degraded Defence",
+        "Peak Condition",
+        "Assassin_KillingEdge_Feature",
+        "Assassin_DeathWhisper_Feature",
+        "Assassin_ElusiveShadow_Feature"
+      ],
+      "GearTipsEn": "Weapons: Aeldari Long Rifle / Eye of Hecaton / Deadshot Sniper Rifle | Armor: Aeldari Mesh / Light Stealth Armour | Accessories & Implants: Camo Cloak (stay untargeted), Sharpshooter / Crit-Damage Gloves, PER/Ballistic Visor, +AGI/+PER Boots & Aeldari Spirit Stone Trinkets.",
+      "GearTipsZh": "武器：灵族长步枪/赫卡同之眼/高穿甲狙击步枪｜护甲：灵族网甲/隐匿轻甲｜饰品与植入物：光学迷彩披风（降仇恨）、神射手/暴伤手套、感知/弹道瞄准目镜、加敏捷/感知战靴与灵族魂石饰品。"
     },
     "UlfarCompanion": {
       "Id": "ulfar_archmilitant",
       "NameEn": "Ulfar — Space Wolf Melee & Bolter Arch-Militant",
       "NameZh": "乌尔法 — 太空野狼枪剑首席战士",
-      "UnitGuids": ["daaf3d6bae644af8a9128ea09044bb99"],
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerStrength", "WarhammerWeaponSkill", "WarhammerBallisticSkill", "WarhammerToughness", "WarhammerAgility", "WarhammerPerception"],
-      "Skills": ["SkillAthletics", "SkillCarouse", "SkillDemolition", "SkillAwareness", "SkillCoercion"],
+      "UnitGuids": [
+        "daaf3d6bae644af8a9128ea09044bb99"
+      ],
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerStrength",
+        "WarhammerWeaponSkill",
+        "WarhammerBallisticSkill",
+        "WarhammerToughness",
+        "WarhammerAgility",
+        "WarhammerPerception"
+      ],
+      "Skills": [
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillDemolition",
+        "SkillAwareness",
+        "SkillCoercion"
+      ],
       "PriorityFeatures": [
-        "Wildfire", "Confident Approach", "Reckless Rush", "Devastating Attack",
-        "Rapid Fire", "Revel in Slaughter", "Concentrated Fire",
-        "Heavy Weapon Proficiency", "Bolter Weapon Proficiency", "Fired Up", "Unpredictable", "Muzzle Velocity",
-        "Critical Versatility", "Broad Expertise", "Calm and Steady", "Flashfire", "Always Ready", "Dependable",
-        "Peak Condition", "It Will Not Die", "Extermination", "Deathdealer", "Degraded Defence", "Destroyer",
-        "Veteran_Wildfire_Feature", "Veteran_ConfidentApproach_Feature", "Veteran_RecklessRush_Feature"
-      ]
+        "Wildfire",
+        "Confident Approach",
+        "Reckless Rush",
+        "Devastating Attack",
+        "Rapid Fire",
+        "Revel in Slaughter",
+        "Concentrated Fire",
+        "Heavy Weapon Proficiency",
+        "Bolter Weapon Proficiency",
+        "Fired Up",
+        "Unpredictable",
+        "Muzzle Velocity",
+        "Critical Versatility",
+        "Broad Expertise",
+        "Calm and Steady",
+        "Flashfire",
+        "Always Ready",
+        "Dependable",
+        "Peak Condition",
+        "It Will Not Die",
+        "Extermination",
+        "Deathdealer",
+        "Degraded Defence",
+        "Destroyer",
+        "Veteran_Wildfire_Feature",
+        "Veteran_ConfidentApproach_Feature",
+        "Veteran_RecklessRush_Feature"
+      ],
+      "GearTipsEn": "Weapons: Astartes Heavy Bolter / Bolt Pistol + Astartes Chainsword / Power Axe (Astartes-only gear!) | Armor: Space Wolf Astartes Power Armour | Accessories & Implants: Astartes Recoil/Melee Gloves, Iron Cape / Wolf Pelt Cloak, Heavy Charge Boots, +STR/+BS/+TGH Astartes Relics.",
+      "GearTipsZh": "武器：阿斯塔特重型爆弹枪/爆弹手枪 + 阿斯塔特链锯剑/动力斧（星际战士专属装备）｜护甲：太空野狼阿斯塔特动力甲｜饰品与植入物：阿斯塔特近战/防后坐力护手、铁披风/狼皮披风、冲锋战靴，以及加力量/弹道/坚韧的阿斯塔特圣物。"
     },
     "MarazhaiCompanion": {
       "Id": "marazhai_assassin",
       "NameEn": "Marazhai — High-Dodge Bleed Assassin",
       "NameZh": "玛拉斋 — 极限闪避流血刺客",
-      "UnitGuids": ["d2b74abcac1d497992e4cacd2fae1467"],
-      "Tier1Careers": ["974496d72fbe4329b438ee15cf004bd2"],
-      "Tier2Careers": ["7b90955673a54136be9c11743943fdfe", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerAgility", "WarhammerWeaponSkill", "WarhammerPerception", "WarhammerStrength", "WarhammerToughness", "WarhammerWillpower"],
-      "Skills": ["SkillAwareness", "SkillLoreXenos", "SkillAthletics", "SkillCoercion", "SkillCarouse"],
+      "UnitGuids": [
+        "d2b74abcac1d497992e4cacd2fae1467"
+      ],
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "7b90955673a54136be9c11743943fdfe",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerAgility",
+        "WarhammerWeaponSkill",
+        "WarhammerPerception",
+        "WarhammerStrength",
+        "WarhammerToughness",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillAwareness",
+        "SkillLoreXenos",
+        "SkillAthletics",
+        "SkillCoercion",
+        "SkillCarouse"
+      ],
       "PriorityFeatures": [
-        "Killing Edge", "Death Whisper", "Elusive Shadow", "Danse Macabre",
-        "Sworn Enemy", "Reckless Strike", "Endure",
-        "Deadly Calculation", "Lethality Heightens", "Create an Opening", "Aim for the Opening", "Imminent Demise", "Seize the Advantage", "Morbid Pirouette",
-        "Dual-Weapon Combat", "Nimble", "Clenched Teeth", "Desolation", "Rigorous Training",
-        "Deathdealer", "Extermination", "Degraded Defence", "Eager for Battle", "Peak Condition", "Destroyer",
-        "Assassin_KillingEdge_Feature", "Assassin_DeathWhisper_Feature", "Assassin_ElusiveShadow_Feature"
-      ]
+        "Killing Edge",
+        "Death Whisper",
+        "Elusive Shadow",
+        "Danse Macabre",
+        "Sworn Enemy",
+        "Reckless Strike",
+        "Endure",
+        "Deadly Calculation",
+        "Lethality Heightens",
+        "Create an Opening",
+        "Aim for the Opening",
+        "Imminent Demise",
+        "Seize the Advantage",
+        "Morbid Pirouette",
+        "Dual-Weapon Combat",
+        "Nimble",
+        "Clenched Teeth",
+        "Desolation",
+        "Rigorous Training",
+        "Deathdealer",
+        "Extermination",
+        "Degraded Defence",
+        "Eager for Battle",
+        "Peak Condition",
+        "Destroyer",
+        "Assassin_KillingEdge_Feature",
+        "Assassin_DeathWhisper_Feature",
+        "Assassin_ElusiveShadow_Feature"
+      ],
+      "GearTipsEn": "Weapons: Dual Drukhari Klaives / Venom Blades / Djinn Blade (high bleed & crit!) | Armor: Drukhari Kabalite / Wych Light Dodge Armour | Accessories & Implants: Camo / Assassin Cloak, Fencing or Acrobat Boots (ultra-high dodge), Crit/Bleed Gloves & +AGI/+WS Drukhari Trinkets.",
+      "GearTipsZh": "武器：双持暗灵族利刃/毒液剑/巨灵之刃（高流血与暴击）｜护甲：暗灵族高闪避轻甲｜饰品与植入物：刺客/迷彩披风、击剑靴或特技战靴（极限闪避）、暴击/流血手套，以及加敏捷/武器技能的暗灵族饰品。"
     },
     "KibellahCompanion": {
       "Id": "kibellah_executioner",
       "NameEn": "Kibellah — Bladedancer Executioner (S+ Room Wiper)",
       "NameZh": "绮贝菈 — 刀锋舞者行刑者（版本 S+ 清屏战神）",
-      "UnitGuids": ["88d4190122cd4b6c9c91d7fef4066651"],
-      "Tier1Careers": ["dd6948ee596346a69733d0bb107c2f42"],
-      "Tier2Careers": ["d6c0498a227040c891e4e2703eb55c13", "7b90955673a54136be9c11743943fdfe"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerAgility", "WarhammerWeaponSkill", "WarhammerToughness", "WarhammerStrength", "WarhammerPerception", "WarhammerWillpower"],
-      "Skills": ["SkillMedicae", "SkillAthletics", "SkillAwareness", "SkillCarouse", "SkillLoreImperium"],
+      "UnitGuids": [
+        "88d4190122cd4b6c9c91d7fef4066651"
+      ],
+      "Tier1Careers": [
+        "dd6948ee596346a69733d0bb107c2f42"
+      ],
+      "Tier2Careers": [
+        "d6c0498a227040c891e4e2703eb55c13",
+        "7b90955673a54136be9c11743943fdfe"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerAgility",
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerStrength",
+        "WarhammerPerception",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillMedicae",
+        "SkillAthletics",
+        "SkillAwareness",
+        "SkillCarouse",
+        "SkillLoreImperium"
+      ],
       "PriorityFeatures": [
-        "Blade Dance", "Death From Above", "Blood Oath", "Acrobatic Artistry", "Captive Audience", "Oath of Vengeance",
-        "Where It Hurts", "Reckless Abandon", "Forced Repentance", "Carnival of Misery", "Carnival of Misery (Upgrade I)", "Carnival of Misery (Upgrade II)",
-        "Anatomy Expert", "All-Encompassing Agony", "Maddening Flames", "Facing the End", "Master of Torture", "Sickening Pain", "Pain Resonance",
-        "Blood Rush", "Facing the End", "Duellist", "Dual-Weapon Combat", "Nimble", "It Will Not Die",
-        "Peak Condition", "Deathdealer", "Extermination", "Degraded Defence", "Eager for Battle", "Destroyer",
-        "Executioner_RecklessAbandon_Feature", "Executioner_Aggravate_Feature", "Executioner_Ensanguinate_Feature", "Executioner_PainAnticipation_Feature"
-      ]
+        "Blade Dance",
+        "Death From Above",
+        "Blood Oath",
+        "Acrobatic Artistry",
+        "Captive Audience",
+        "Oath of Vengeance",
+        "Where It Hurts",
+        "Reckless Abandon",
+        "Forced Repentance",
+        "Carnival of Misery",
+        "Carnival of Misery (Upgrade I)",
+        "Carnival of Misery (Upgrade II)",
+        "Anatomy Expert",
+        "All-Encompassing Agony",
+        "Maddening Flames",
+        "Facing the End",
+        "Master of Torture",
+        "Sickening Pain",
+        "Pain Resonance",
+        "Blood Rush",
+        "Facing the End",
+        "Duellist",
+        "Dual-Weapon Combat",
+        "Nimble",
+        "It Will Not Die",
+        "Peak Condition",
+        "Deathdealer",
+        "Extermination",
+        "Degraded Defence",
+        "Eager for Battle",
+        "Destroyer",
+        "Executioner_RecklessAbandon_Feature",
+        "Executioner_Aggravate_Feature",
+        "Executioner_Ensanguinate_Feature",
+        "Executioner_PainAnticipation_Feature"
+      ],
+      "GearTipsEn": "Weapons: Dual Two-Handed/One-Handed Swords (Bloodspinner / Sawtooth / Drukhari Blades for massive Bleed stacks!) | Armor: Death Cult Light Dodge Armour | Accessories & Implants: Carnage / Bleed Cloak, Fencing Boots / Daredevil Boots, Medicae & Bleed Gloves (Executioner scales HP & DoT off Medicae!), +AGI/+WS/+Medicae Augmetics.",
+      "GearTipsZh": "武器：双持长剑或死神教双刃（织血剑/锯齿剑/暗灵族利刃，疯狂叠流血）｜护甲：拜死教高闪避轻甲｜饰品与植入物：流血/杀戮披风、击剑靴/无畏战靴、医疗与流血护手（行刑者吃医疗加成血量与持续伤害），以及加敏捷/武器技能/医疗植入物。"
     },
     "SolomorneCompanion": {
       "Id": "solomorne_overseer",
       "NameEn": "Solomorne — Arbites Shotgun & Cyber-Mastiff Overseer",
       "NameZh": "索罗蒙 — 仲裁官霰弹与生化獒犬监察官",
-      "UnitGuids": ["a699795d21f74159abb00f9a217fa97d"],
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d"],
-      "Tier2Careers": ["f95e3d9a049345ec918926f092ec67e2", "21b0fc8cfbe940ecbef0114d5d27b44a", "651684417def4c258c72ba91f481b817"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerBallisticSkill", "WarhammerToughness", "WarhammerPerception", "WarhammerAgility", "WarhammerStrength", "WarhammerFellowship"],
-      "Skills": ["SkillCoercion", "SkillAwareness", "SkillDemolition", "SkillAthletics", "SkillCarouse", "SkillLoreImperium"],
+      "UnitGuids": [
+        "a699795d21f74159abb00f9a217fa97d"
+      ],
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d"
+      ],
+      "Tier2Careers": [
+        "f95e3d9a049345ec918926f092ec67e2",
+        "21b0fc8cfbe940ecbef0114d5d27b44a",
+        "651684417def4c258c72ba91f481b817"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerBallisticSkill",
+        "WarhammerToughness",
+        "WarhammerPerception",
+        "WarhammerAgility",
+        "WarhammerStrength",
+        "WarhammerFellowship"
+      ],
+      "Skills": [
+        "SkillCoercion",
+        "SkillAwareness",
+        "SkillDemolition",
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillLoreImperium"
+      ],
       "PriorityFeatures": [
-        "Rapid Fire", "Concentrated Fire", "Revel in Slaughter", "Dash",
-        "Master_Mastiff_TechSupport_Feature", "Master_Reactivate_Feature", "Master_AdaptOvercome_Feature",
-        "Master_IntenseTracking_Feature", "Master_Increase_Pet_Stat_Feature", "Master_Restore_Pet_Resources_Feature",
-        "Master_ServitudePet_Feature", "Master_IgnoreTraumasPet_Feature",
-        "Master_Talent_01_Feature", "Master_Talent_02_Feature", "Master_Talent_03_Feature", "Master_Talent_04_Feature",
-        "Master_Talent_05_Feature", "Master_Talent_06_Feature", "Master_Talent_07_Feature", "Master_Talent_08_Feature",
-        "Fired Up", "Point-Blank", "Unpredictable", "Muzzle Velocity", "Heavy Armour Proficiency",
-        "Extermination", "Deathdealer", "Degraded Defence", "Peak Condition", "Destroyer"
-      ]
+        "Rapid Fire",
+        "Concentrated Fire",
+        "Revel in Slaughter",
+        "Dash",
+        "Master_Mastiff_TechSupport_Feature",
+        "Master_Reactivate_Feature",
+        "Master_AdaptOvercome_Feature",
+        "Master_IntenseTracking_Feature",
+        "Master_Increase_Pet_Stat_Feature",
+        "Master_Restore_Pet_Resources_Feature",
+        "Master_ServitudePet_Feature",
+        "Master_IgnoreTraumasPet_Feature",
+        "Master_Talent_01_Feature",
+        "Master_Talent_02_Feature",
+        "Master_Talent_03_Feature",
+        "Master_Talent_04_Feature",
+        "Master_Talent_05_Feature",
+        "Master_Talent_06_Feature",
+        "Master_Talent_07_Feature",
+        "Master_Talent_08_Feature",
+        "Fired Up",
+        "Point-Blank",
+        "Unpredictable",
+        "Muzzle Velocity",
+        "Heavy Armour Proficiency",
+        "Extermination",
+        "Deathdealer",
+        "Degraded Defence",
+        "Peak Condition",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Arbites Combat Shotgun / Foehammer + Shield or Shock Maul, paired with Cyber-Mastiff Familiar! | Armor: Arbites Carapace / Heavy Armour | Accessories & Implants: Shotgun Recoil/Knockback Gloves, Familiar-buffing Arbites Relics, Heavy Deflection Cloak & +BS/+STR/+TGH Augmetics.",
+      "GearTipsZh": "武器：法务部战斗霰弹枪/破敌霰弹手枪 + 盾牌或电击权杖，配合生化獒犬使魔联动！｜护甲：法务部甲壳甲/重甲｜饰品与植入物：霰弹枪防后坐力/击退护手、使魔强化法务部圣物、高偏斜披风，以及加弹道/力量/坚韧的植入物。"
     },
     "StellaCompanion": {
       "Id": "stella_miraculist_archmilitant",
       "NameEn": "Stella (DLC4) — Miraculist Zealot Arch-Militant (Halo Flare & Sweep Carry)",
       "NameZh": "斯特拉（DLC4 圣迹士）— 狂信徒首席战士（圣环耀斑+狂热投掷爆发）",
-      "UnitGuids": ["749a845097f94b0186c2a30db8ce620f", "f5d87d71d2b34598bb5b3381741ae34b"],
-      "Tier1Careers": ["0c0b6f27111c43028e7d2a63da34cccd"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817", "fec9cd09f11b4615b7a17f441350d2d4", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWeaponSkill", "WarhammerToughness", "WarhammerWillpower", "WarhammerStrength", "WarhammerAgility", "WarhammerBallisticSkill", "WarhammerPerception"],
-      "Skills": ["SkillCarouse", "SkillLoreImperium", "SkillMedicae", "SkillAthletics", "SkillAwareness", "SkillLoreWarp"],
+      "UnitGuids": [
+        "749a845097f94b0186c2a30db8ce620f",
+        "f5d87d71d2b34598bb5b3381741ae34b"
+      ],
+      "Tier1Careers": [
+        "0c0b6f27111c43028e7d2a63da34cccd"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "fec9cd09f11b4615b7a17f441350d2d4",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerWillpower",
+        "WarhammerStrength",
+        "WarhammerAgility",
+        "WarhammerBallisticSkill",
+        "WarhammerPerception"
+      ],
+      "Skills": [
+        "SkillCarouse",
+        "SkillLoreImperium",
+        "SkillMedicae",
+        "SkillAthletics",
+        "SkillAwareness",
+        "SkillLoreWarp"
+      ],
       "PriorityFeatures": [
         "Miraculist_Talent_01_Feature",
         "Miraculist_Talent_02_Feature",
@@ -711,18 +1367,45 @@
         "Veteran_ConfidentApproach_Feature",
         "Veteran_RecklessRush_Feature",
         "Veteran_DevastatingAttack_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Flamer / Heavy Flamer / Melta or Chainsword + Bolt Pistol (Zealot Faith + Arch-Militant Versatility!) | Armor: Ecclesiarchy Medium/Heavy Armour | Accessories & Implants: Resolve/Faith Amulets (scales Miraculist miracles!), Blessed Bolter Casing or Burn-boosting Gloves, +WP/+BS/+WS/+TGH Augmetics.",
+      "GearTipsZh": "武器：火焰喷射器/热熔枪或链锯剑 + 爆弹手枪（狂信徒信仰+首席战士多面手）｜护甲：国教中甲/重甲｜饰品与植入物：加决心/信仰护符（强化圣迹士奇迹效果）、祝圣爆弹壳或燃烧增伤护手，以及加意志/弹道/武器技能/坚韧植入物。"
     },
     "EogannCompanion": {
       "Id": "eogunn_manipulus_strategist",
       "NameEn": "Eogunn (DLC3) — Manipulus Grand Strategist / Overseer (Augment & Galvanic Commander)",
       "NameZh": "伊奥贡（DLC3 操纵者）— 军官战略大师/监察官（电镀力场+磁轨长矛指挥官）",
-      "UnitGuids": ["2e5e746cc6d043ab8d395c67d07ac56b"],
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["a31b390cabe7464fbfd0e1ba53c4112f", "21b0fc8cfbe940ecbef0114d5d27b44a", "604fa184d7d944c8ae5965f9700782b5"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerIntelligence", "WarhammerFellowship", "WarhammerBallisticSkill", "WarhammerToughness", "WarhammerWillpower", "WarhammerPerception", "WarhammerAgility"],
-      "Skills": ["SkillTechUse", "SkillLogic", "SkillLoreImperium", "SkillPersuasion", "SkillAwareness", "SkillMedicae"],
+      "UnitGuids": [
+        "2e5e746cc6d043ab8d395c67d07ac56b"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "a31b390cabe7464fbfd0e1ba53c4112f",
+        "21b0fc8cfbe940ecbef0114d5d27b44a",
+        "604fa184d7d944c8ae5965f9700782b5"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerIntelligence",
+        "WarhammerFellowship",
+        "WarhammerBallisticSkill",
+        "WarhammerToughness",
+        "WarhammerWillpower",
+        "WarhammerPerception",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillTechUse",
+        "SkillLogic",
+        "SkillLoreImperium",
+        "SkillPersuasion",
+        "SkillAwareness",
+        "SkillMedicae"
+      ],
       "PriorityFeatures": [
         "Manipulus_Talent01_Feature",
         "Manipulus_Talent02_Feature",
@@ -764,43 +1447,150 @@
         "Leader_TakeAim_Feature",
         "Strategist_Talent_CommandingStrategy_Feature",
         "Strategist_Talent_PerfectStrategy_Feature"
-      ]
+      ],
+      "GearTipsEn": "Weapons: Galvanic / Arc / Plasma Rifle + Manipulus Support Staff / Mechadendrites | Armor: Mechanicus Tech-Priest Medium/Heavy Armour | Accessories & Implants: Commander's Chrono (instant Grand Strategist zones), Galvanic/Overcharge Gloves, +INT/+FEL Mechanicus Visor & Servo-Augmetics.",
+      "GearTipsZh": "武器：电弧步枪/伽伐尼步枪/等离子枪 + 操纵者辅助法杖/机械触手｜护甲：机械教技术神甫中重甲｜饰品与植入物：指挥官怀表（战略大师开局秒铺战术区）、电弧/过载护手、加智力/社交的机械教目镜与伺服植入物。"
     },
     "Chorda_Companion": {
       "Id": "chorda_tactician",
       "NameEn": "Incendia Chorda — Dogmatic Officer Master Tactician",
       "NameZh": "因森蒂娅·库尔达 — 教条军官战术专家",
-      "UnitGuids": ["884b70bd817640dda143966166587b98"],
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["604fa184d7d944c8ae5965f9700782b5", "a31b390cabe7464fbfd0e1ba53c4112f"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerFellowship", "WarhammerWillpower", "WarhammerBallisticSkill", "WarhammerToughness", "WarhammerAgility"],
-      "Skills": ["SkillCoercion", "SkillPersuasion", "SkillLoreImperium", "SkillAwareness"],
-      "PriorityFeatures": ["Air of Authority", "Take Aim!", "Break Their Ranks!", "Inspire", "Press the Advantage", "Fervour", "Linchpin", "Seize the Initiative", "Lasting Impression", "Eager Subordinates", "Peak Condition", "Degraded Defence"]
+      "UnitGuids": [
+        "884b70bd817640dda143966166587b98"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "604fa184d7d944c8ae5965f9700782b5",
+        "a31b390cabe7464fbfd0e1ba53c4112f"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerFellowship",
+        "WarhammerWillpower",
+        "WarhammerBallisticSkill",
+        "WarhammerToughness",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillCoercion",
+        "SkillPersuasion",
+        "SkillLoreImperium",
+        "SkillAwareness"
+      ],
+      "PriorityFeatures": [
+        "Air of Authority",
+        "Take Aim!",
+        "Break Their Ranks!",
+        "Inspire",
+        "Press the Advantage",
+        "Fervour",
+        "Linchpin",
+        "Seize the Initiative",
+        "Lasting Impression",
+        "Eager Subordinates",
+        "Peak Condition",
+        "Degraded Defence"
+      ],
+      "GearTipsEn": "Weapons: Holy Bolter / Bolt Pistol + Power Sword (Master Tactician burst + Officer buffs) | Armor: High-Resolve Heavy/Medium Armour | Accessories & Implants: Aquila Pendant / Resolve Amulet, Blessed Bolter Casing, Commander's Chrono & +FEL/+BS/+WP Augmetics.",
+      "GearTipsZh": "武器：神圣爆弹枪/爆弹手枪 + 动力剑（战术专家爆发+军官辅助）｜护甲：高决心重甲/中甲｜饰品与植入物：双头鹰吊坠/决心护符、祝圣爆弹壳、指挥官怀表，以及加社交/弹道/意志的植入物。"
     },
     "Winterscale_Companion": {
       "Id": "winterscale_archmilitant",
       "NameEn": "Calligos Winterscale — Berserker Warrior Arch-Militant",
       "NameZh": "卡里戈斯·温特斯凯尔 — 狂暴战士首席战士",
-      "UnitGuids": ["73c59c9ec5bd4c929be80e15d7f88c73"],
-      "Tier1Careers": ["974496d72fbe4329b438ee15cf004bd2"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817", "fec9cd09f11b4615b7a17f441350d2d4", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWeaponSkill", "WarhammerStrength", "WarhammerToughness", "WarhammerAgility", "WarhammerBallisticSkill"],
-      "Skills": ["SkillAthletics", "SkillCarouse", "SkillCoercion", "SkillAwareness"],
-      "PriorityFeatures": ["Sworn Enemy", "Reckless Strike", "Endure", "Wildfire", "Confident Approach", "Reckless Rush", "Devastating Attack", "Heavy Armour Proficiency", "Peak Condition", "It Will Not Die", "Deathdealer", "Degraded Defence", "Destroyer"]
+      "UnitGuids": [
+        "73c59c9ec5bd4c929be80e15d7f88c73"
+      ],
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "fec9cd09f11b4615b7a17f441350d2d4",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerStrength",
+        "WarhammerToughness",
+        "WarhammerAgility",
+        "WarhammerBallisticSkill"
+      ],
+      "Skills": [
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillCoercion",
+        "SkillAwareness"
+      ],
+      "PriorityFeatures": [
+        "Sworn Enemy",
+        "Reckless Strike",
+        "Endure",
+        "Wildfire",
+        "Confident Approach",
+        "Reckless Rush",
+        "Devastating Attack",
+        "Heavy Armour Proficiency",
+        "Peak Condition",
+        "It Will Not Die",
+        "Deathdealer",
+        "Degraded Defence",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Heavy Two-Handed Power Axe / Chainsword + Heavy Bolter or Plasma Pistol | Armor: Heavy Power Armour | Accessories & Implants: Malpian Shroud, Swashbuckler Cloak, Fencing Boots, Heavy Melee Gloves & +STR/+WS/+TGH Augmetics.",
+      "GearTipsZh": "武器：双手重型动力斧/链锯剑 + 副手重爆弹或等离子手枪｜护甲：重型动力甲｜饰品与植入物：马尔皮安裹尸布、剑客披风、击剑靴、重型近战护手，以及加力量/武器技能/坚韧的植入物。"
     },
     "UralonCompanion": {
       "Id": "uralon_tactician",
       "NameEn": "Uralon — Chaos Apostle Master Tactician",
       "NameZh": "残暴者乌拉隆 — 混沌使徒战术专家",
-      "UnitGuids": ["a202cb7f987e43829842bd7f659c1462", "c222cb0668ea49f4a9ac04de2a3e25ba"],
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["604fa184d7d944c8ae5965f9700782b5", "a31b390cabe7464fbfd0e1ba53c4112f"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerFellowship", "WarhammerStrength", "WarhammerWeaponSkill", "WarhammerToughness", "WarhammerWillpower"],
-      "Skills": ["SkillCoercion", "SkillLoreWarp", "SkillAthletics", "SkillCarouse"],
-      "PriorityFeatures": ["Air of Authority", "Take Aim!", "Inspire", "Press the Advantage", "Fervour", "Peak Condition", "Eager Subordinates", "Degraded Defence", "Destroyer"]
+      "UnitGuids": [
+        "a202cb7f987e43829842bd7f659c1462",
+        "c222cb0668ea49f4a9ac04de2a3e25ba"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "604fa184d7d944c8ae5965f9700782b5",
+        "a31b390cabe7464fbfd0e1ba53c4112f"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerFellowship",
+        "WarhammerStrength",
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillCoercion",
+        "SkillLoreWarp",
+        "SkillAthletics",
+        "SkillCarouse"
+      ],
+      "PriorityFeatures": [
+        "Air of Authority",
+        "Take Aim!",
+        "Inspire",
+        "Press the Advantage",
+        "Fervour",
+        "Peak Condition",
+        "Eager Subordinates",
+        "Degraded Defence",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Chaos Crozius / Power Maul + Chaos Bolt Pistol (Word Bearer Officer + Master Tactician) | Armor: Chaos Astartes Power Armour | Accessories & Implants: Resolve/Momentum Amulets, Chaos Officer Trinkets & +FEL/+STR/+WP Relics.",
+      "GearTipsZh": "武器：混沌牧师权杖/动力锤 + 混沌爆弹手枪（怀言者军官+战术专家）｜护甲：混沌阿斯塔特动力甲｜饰品与植入物：决心/士气护符、混沌指挥饰品，以及加社交/力量/意志的圣物。"
     }
   },
   "UniversalArchetypeFallbacks": {
@@ -808,67 +1598,260 @@
       "Id": "fallback_warrior",
       "NameEn": "Warrior Universal Meta (Executioner / Arch-Militant)",
       "NameZh": "通用战士强力模板",
-      "Tier1Careers": ["974496d72fbe4329b438ee15cf004bd2"],
-      "Tier2Careers": ["d6c0498a227040c891e4e2703eb55c13", "651684417def4c258c72ba91f481b817", "fec9cd09f11b4615b7a17f441350d2d4"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWeaponSkill", "WarhammerStrength", "WarhammerToughness", "WarhammerAgility"],
-      "Skills": ["SkillAthletics", "SkillCarouse", "SkillMedicae", "SkillAwareness"],
-      "PriorityFeatures": ["Sworn Enemy", "Reckless Strike", "Endure", "Where It Hurts", "Wildfire", "Confident Approach", "Heavy Armour Proficiency", "Peak Condition", "Deathdealer", "Degraded Defence", "Destroyer"]
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "d6c0498a227040c891e4e2703eb55c13",
+        "651684417def4c258c72ba91f481b817",
+        "fec9cd09f11b4615b7a17f441350d2d4"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerStrength",
+        "WarhammerToughness",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillMedicae",
+        "SkillAwareness"
+      ],
+      "PriorityFeatures": [
+        "Sworn Enemy",
+        "Reckless Strike",
+        "Endure",
+        "Where It Hurts",
+        "Wildfire",
+        "Confident Approach",
+        "Heavy Armour Proficiency",
+        "Peak Condition",
+        "Deathdealer",
+        "Degraded Defence",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Two-Handed Power/Chain Weapon or Dual Melee | Armor: Heavy/Medium Armour | Accessories: Fencing Boots, Malpian Shroud, +WS/+STR/+TGH Augmetics.",
+      "GearTipsZh": "武器：双手动力/链锯武器或双持近战｜护甲：重甲/中甲｜饰品与植入物：击剑靴、马尔皮安裹尸布、加武器技能/力量/坚韧植入物。"
     },
     "SoldierCareerPath": {
       "Id": "fallback_soldier",
       "NameEn": "Soldier Universal Meta (Arch-Militant)",
       "NameZh": "通用士兵强力模板",
-      "Tier1Careers": ["06f4f78a9c1a472b85cd79a9a142153d"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817", "6f276e8a8e2c4a548504ae39d2a7f22a", "604fa184d7d944c8ae5965f9700782b5"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerBallisticSkill", "WarhammerAgility", "WarhammerPerception", "WarhammerToughness"],
-      "Skills": ["SkillDemolition", "SkillAwareness", "SkillAthletics", "SkillMedicae"],
-      "PriorityFeatures": ["Rapid Fire", "Concentrated Fire", "Revel in Slaughter", "Wildfire", "Confident Approach", "Reckless Rush", "Fired Up", "Unpredictable", "Extermination", "Deathdealer", "Peak Condition"]
+      "Tier1Careers": [
+        "06f4f78a9c1a472b85cd79a9a142153d"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "6f276e8a8e2c4a548504ae39d2a7f22a",
+        "604fa184d7d944c8ae5965f9700782b5"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerBallisticSkill",
+        "WarhammerAgility",
+        "WarhammerPerception",
+        "WarhammerToughness"
+      ],
+      "Skills": [
+        "SkillDemolition",
+        "SkillAwareness",
+        "SkillAthletics",
+        "SkillMedicae"
+      ],
+      "PriorityFeatures": [
+        "Rapid Fire",
+        "Concentrated Fire",
+        "Revel in Slaughter",
+        "Wildfire",
+        "Confident Approach",
+        "Reckless Rush",
+        "Fired Up",
+        "Unpredictable",
+        "Extermination",
+        "Deathdealer",
+        "Peak Condition"
+      ],
+      "GearTipsEn": "Weapons: Heavy Bolter / Autogun / Shotgun + Sidearm | Armor: Medium/Heavy Armour | Accessories: Blessed Bolter Casing, Recoil Gloves, +BS/+AGI/+Crit Augmetics.",
+      "GearTipsZh": "武器：重型爆弹枪/自动枪/霰弹枪 + 副手｜护甲：中甲/重甲｜饰品与植入物：祝圣爆弹壳、防后坐力手套、加弹道/敏捷/暴击植入物。"
     },
     "LeaderCareerPath": {
       "Id": "fallback_officer",
       "NameEn": "Officer Universal Meta (Grand Strategist / Master Tactician)",
       "NameZh": "通用军官强力模板",
-      "Tier1Careers": ["33725d84e95e4323ac46d8fbf899b250"],
-      "Tier2Careers": ["a31b390cabe7464fbfd0e1ba53c4112f", "604fa184d7d944c8ae5965f9700782b5", "21b0fc8cfbe940ecbef0114d5d27b44a"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerFellowship", "WarhammerWillpower", "WarhammerIntelligence", "WarhammerAgility"],
-      "Skills": ["SkillPersuasion", "SkillCommerce", "SkillCoercion", "SkillLoreImperium"],
-      "PriorityFeatures": ["Air of Authority", "Take Aim!", "Break Their Ranks!", "Seize the Initiative", "Lasting Impression", "Inspiring Speech", "Inspire", "Press the Advantage", "Combat Locus Stratagem", "Eager Subordinates", "Peak Condition"]
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "a31b390cabe7464fbfd0e1ba53c4112f",
+        "604fa184d7d944c8ae5965f9700782b5",
+        "21b0fc8cfbe940ecbef0114d5d27b44a"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerFellowship",
+        "WarhammerWillpower",
+        "WarhammerIntelligence",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillPersuasion",
+        "SkillCommerce",
+        "SkillCoercion",
+        "SkillLoreImperium"
+      ],
+      "PriorityFeatures": [
+        "Air of Authority",
+        "Take Aim!",
+        "Break Their Ranks!",
+        "Seize the Initiative",
+        "Lasting Impression",
+        "Inspiring Speech",
+        "Inspire",
+        "Press the Advantage",
+        "Combat Locus Stratagem",
+        "Eager Subordinates",
+        "Peak Condition"
+      ],
+      "GearTipsEn": "Weapons: Officer Pistol / Sniper + Support Staff | Armor: Light/Medium Resolve Armour | Accessories: Commander's Chrono, Resolve Amulet, +FEL/+WP Augmetics.",
+      "GearTipsZh": "武器：军官手枪/狙击枪 + 辅助法杖｜护甲：高决心轻中甲｜饰品与植入物：指挥官怀表、决心护符、加社交/意志植入物。"
     },
     "AdeptCareerPath": {
       "Id": "fallback_operative",
       "NameEn": "Operative Universal Meta (Assassin / Bounty Hunter)",
       "NameZh": "通用特工强力模板",
-      "Tier1Careers": ["1529e5a0e7844bf3bb8d0cc0501264d4"],
-      "Tier2Careers": ["7b90955673a54136be9c11743943fdfe", "6f276e8a8e2c4a548504ae39d2a7f22a", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerIntelligence", "WarhammerPerception", "WarhammerBallisticSkill", "WarhammerAgility"],
-      "Skills": ["SkillAwareness", "SkillTechUse", "SkillLogic", "SkillLoreXenos"],
-      "PriorityFeatures": ["Tactical Knowledge", "Tide of Excellence", "Precise Attack", "Killing Edge", "Death Whisper", "Claim the Bounty", "Cull the Bold", "Ballistics Calculation", "Comprehensive Analysis", "Extermination", "Deathdealer", "Peak Condition"]
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
+      "Tier2Careers": [
+        "7b90955673a54136be9c11743943fdfe",
+        "6f276e8a8e2c4a548504ae39d2a7f22a",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerIntelligence",
+        "WarhammerPerception",
+        "WarhammerBallisticSkill",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillAwareness",
+        "SkillTechUse",
+        "SkillLogic",
+        "SkillLoreXenos"
+      ],
+      "PriorityFeatures": [
+        "Tactical Knowledge",
+        "Tide of Excellence",
+        "Precise Attack",
+        "Killing Edge",
+        "Death Whisper",
+        "Claim the Bounty",
+        "Cull the Bold",
+        "Ballistics Calculation",
+        "Comprehensive Analysis",
+        "Extermination",
+        "Deathdealer",
+        "Peak Condition"
+      ],
+      "GearTipsEn": "Weapons: Sniper Rifle / Plasma Gun / Arc Rifle | Armor: Light Stealth/Dodge Armour | Accessories: Camo Cloak, Sharpshooter Gloves, +INT/+PER/+BS Augmetics.",
+      "GearTipsZh": "武器：狙击步枪/等离子枪/电弧枪｜护甲：隐匿/闪避轻甲｜饰品与植入物：光学迷彩披风、神射手手套、加智力/感知/弹道植入物。"
     },
     "ReaperCareerPath": {
       "Id": "fallback_bladedancer",
       "NameEn": "Bladedancer Universal Meta (Executioner)",
       "NameZh": "通用刀锋舞者强力模板",
-      "Tier1Careers": ["dd6948ee596346a69733d0bb107c2f42"],
-      "Tier2Careers": ["d6c0498a227040c891e4e2703eb55c13", "7b90955673a54136be9c11743943fdfe"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerAgility", "WarhammerWeaponSkill", "WarhammerToughness", "WarhammerStrength"],
-      "Skills": ["SkillMedicae", "SkillAthletics", "SkillAwareness", "SkillCarouse"],
-      "PriorityFeatures": ["Blade Dance", "Death From Above", "Blood Oath", "Where It Hurts", "Reckless Abandon", "Carnival of Misery", "Anatomy Expert", "Peak Condition", "Deathdealer", "Extermination", "Destroyer"]
+      "Tier1Careers": [
+        "dd6948ee596346a69733d0bb107c2f42"
+      ],
+      "Tier2Careers": [
+        "d6c0498a227040c891e4e2703eb55c13",
+        "7b90955673a54136be9c11743943fdfe"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerAgility",
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerStrength"
+      ],
+      "Skills": [
+        "SkillMedicae",
+        "SkillAthletics",
+        "SkillAwareness",
+        "SkillCarouse"
+      ],
+      "PriorityFeatures": [
+        "Blade Dance",
+        "Death From Above",
+        "Blood Oath",
+        "Where It Hurts",
+        "Reckless Abandon",
+        "Carnival of Misery",
+        "Anatomy Expert",
+        "Peak Condition",
+        "Deathdealer",
+        "Extermination",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Dual Swords / Drukhari Blades | Armor: Light Dodge Armour | Accessories: Bleed/Crit Cloak, Fencing/Daredevil Boots, +AGI/+WS/+Medicae Augmetics.",
+      "GearTipsZh": "武器：双持长剑/暗灵族利刃｜护甲：高闪避轻甲｜饰品与植入物：流血/暴击披风、击剑靴/无畏战靴、加敏捷/武器技能/医疗植入物。"
     },
     "Zealot_CareerPath": {
       "Id": "fallback_zealot",
       "NameEn": "Zealot Universal Meta (Arch-Militant)",
       "NameZh": "通用狂信徒强力模板",
-      "Tier1Careers": ["0c0b6f27111c43028e7d2a63da34cccd"],
-      "Tier2Careers": ["651684417def4c258c72ba91f481b817", "fec9cd09f11b4615b7a17f441350d2d4", "d6c0498a227040c891e4e2703eb55c13"],
-      "Tier3Careers": ["bcefe9c41c7841c9a99b1dbac1793025"],
-      "Attributes": ["WarhammerWeaponSkill", "WarhammerToughness", "WarhammerWillpower", "WarhammerStrength", "WarhammerAgility"],
-      "Skills": ["SkillCarouse", "SkillLoreImperium", "SkillMedicae", "SkillAthletics"],
-      "PriorityFeatures": ["Zealot_ChainingSweep_Feature", "Zealot_Shattering_Feature", "Zealot_StrikingWave_Feature", "Zealot_FocusedThrow_Feature", "Wildfire", "Confident Approach", "Reckless Rush", "Peak Condition", "Deathdealer", "Extermination", "Destroyer"]
+      "Tier1Careers": [
+        "0c0b6f27111c43028e7d2a63da34cccd"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "fec9cd09f11b4615b7a17f441350d2d4",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerWillpower",
+        "WarhammerStrength",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillCarouse",
+        "SkillLoreImperium",
+        "SkillMedicae",
+        "SkillAthletics"
+      ],
+      "PriorityFeatures": [
+        "Zealot_ChainingSweep_Feature",
+        "Zealot_Shattering_Feature",
+        "Zealot_StrikingWave_Feature",
+        "Zealot_FocusedThrow_Feature",
+        "Wildfire",
+        "Confident Approach",
+        "Reckless Rush",
+        "Peak Condition",
+        "Deathdealer",
+        "Extermination",
+        "Destroyer"
+      ],
+      "GearTipsEn": "Weapons: Flamer / Melta / Chainsword + Bolt Pistol | Armor: Medium/Heavy Faith Armour | Accessories: Resolve Amulets, Burn/Melee Gloves, +WP/+BS/+WS Augmetics.",
+      "GearTipsZh": "武器：火焰喷射器/热熔枪/链锯剑 + 爆弹手枪｜护甲：中重甲｜饰品与植入物：决心/信仰护符、燃烧/近战护手、加意志/弹道/武器技能植入物。"
     }
   },
   "GlobalMetaFallbackFeatures": [

@@ -1,9 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Kingmaker;
+using Kingmaker.Code.UI.MVVM;
+using Kingmaker.Code.UI.MVVM.VM.Party;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.EntitySystem.Persistence;
 using Kingmaker.GameModes;
+using Kingmaker.PubSubSystem;
+using Kingmaker.PubSubSystem.Core;
 using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Levelup;
 using Kingmaker.UnitLogic.Levelup.Selections;
@@ -20,6 +25,8 @@ namespace AutoLevelUpPro
         private static bool _backgroundSweepRequested;
         private static float _nextAllowedSweepTime;
         private static bool _isLevelingNow;
+        private static MethodInfo _updateLevelUpFieldMethod;
+        private static bool _updateLevelUpFieldSearched;
 
         public static List<string> RecentLogs
         {
@@ -66,6 +73,10 @@ namespace AutoLevelUpPro
             {
                 if (LoadingProcess.Instance != null &&
                     (LoadingProcess.Instance.IsLoadingInProcess || LoadingProcess.Instance.IsAnyLoadingScreenActive))
+                {
+                    return false;
+                }
+                if (game.RootUiContext != null && game.RootUiContext.IsCharInfoLevelProgression)
                 {
                     return false;
                 }
@@ -242,6 +253,7 @@ namespace AutoLevelUpPro
                 int before = unit.Progression.CharacterLevel;
                 unit.Progression.Respec();
                 int after = unit.Progression.CharacterLevel;
+                RefreshPartyHudAfterLevelChange(unit);
                 // Give player 5 seconds after manual Respec to switch PC Build before background sweep runs
                 _nextAllowedSweepTime = Time.unscaledTime + 5.0f;
                 AddLog(string.Format("{0}: Respec complete (Lv.{1} -> Lv.{2}).", unit.CharacterName, before, after));
@@ -376,6 +388,7 @@ namespace AutoLevelUpPro
                 }
 
                 manager.Commit();
+                RefreshPartyHudAfterLevelChange(unit);
 
                 int afterLevel = unit.Progression.CharacterLevel;
                 if (afterLevel <= currentLevel)
@@ -421,6 +434,93 @@ namespace AutoLevelUpPro
                     }
                 }
                 _isLevelingNow = false;
+            }
+        }
+
+        private static void RefreshPartyHudAfterLevelChange(BaseUnitEntity unit)
+        {
+            if (unit == null || !Game.HasInstance) return;
+
+            try
+            {
+                // 1. Directly update PartyCharacterVM level-up arrow badges in both Surface & Space HUDs
+                //    (avoids raising global ILevelUpCompleteUIHandler which would call ServiceWindowsVM.HandleCloseAll!)
+                RootUIContext rootUi = Game.Instance.RootUiContext;
+                if (rootUi != null)
+                {
+                    if (rootUi.SurfaceVM != null &&
+                        rootUi.SurfaceVM.StaticPartVM != null &&
+                        rootUi.SurfaceVM.StaticPartVM.SurfaceHUDVM != null)
+                    {
+                        RefreshPartyVmBadges(rootUi.SurfaceVM.StaticPartVM.SurfaceHUDVM.PartyVM, unit);
+                        if (rootUi.SurfaceVM.StaticPartVM.SurfaceHUDVM.ActionBarVM != null)
+                        {
+                            try
+                            {
+                                rootUi.SurfaceVM.StaticPartVM.SurfaceHUDVM.ActionBarVM.HandleLevelUpComplete(false);
+                            }
+                            catch
+                            {
+                            }
+                        }
+                    }
+
+                    if (rootUi.SpaceVM != null &&
+                        rootUi.SpaceVM.StaticPartVM != null)
+                    {
+                        RefreshPartyVmBadges(rootUi.SpaceVM.StaticPartVM.PartyVM, unit);
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                // 2. Notify PartyFormationManager safely (only implementer of IUnitCompleteLevelUpHandler)
+                EventBus.RaiseEvent<IUnitCompleteLevelUpHandler>(
+                    (IBaseUnitEntity)unit,
+                    delegate(IUnitCompleteLevelUpHandler h) { h.HandleUnitCompleteLevelup(); },
+                    true);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void RefreshPartyVmBadges(PartyVM partyVm, BaseUnitEntity unit)
+        {
+            if (partyVm == null || unit == null) return;
+
+            if (!_updateLevelUpFieldSearched)
+            {
+                _updateLevelUpFieldSearched = true;
+                _updateLevelUpFieldMethod = typeof(PartyCharacterVM).GetMethod(
+                    "UpdateLevelUpField",
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            }
+            if (_updateLevelUpFieldMethod == null) return;
+
+            InvokeBadgeRefreshOnList(partyVm.CharactersVM, unit);
+            InvokeBadgeRefreshOnList(partyVm.SelectorCharactersVM, unit);
+        }
+
+        private static void InvokeBadgeRefreshOnList(List<PartyCharacterVM> list, BaseUnitEntity unit)
+        {
+            if (list == null) return;
+            object[] args = new object[] { unit, false };
+            for (int i = 0; i < list.Count; i++)
+            {
+                PartyCharacterVM vm = list[i];
+                if (vm == null) continue;
+                try
+                {
+                    _updateLevelUpFieldMethod.Invoke(vm, args);
+                }
+                catch
+                {
+                }
             }
         }
     }

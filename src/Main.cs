@@ -29,6 +29,7 @@ namespace AutoLevelUpPro
         private static string _plannerStatusEn = "";
         private static string _plannerStatusZh = "";
         private static bool _plannerStatusError;
+        private static string _expandedGearUnitGuid = "";
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -153,8 +154,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.1.0</b> (Base + DLC1-DLC4 + rt-planner Import)",
-                "<b>智能自动加点与强力配装 v1.1.0</b>（本体 + DLC1–DLC4 + 支持导入 rt-planner 配装代码）"));
+                "<b>Auto Level-Up & Meta Builds v1.2.0</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
+                "<b>智能自动加点与强力配装 v1.2.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.Width(50f))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -252,6 +253,11 @@ namespace AutoLevelUpPro
                     GUIStyle descStyle = new GUIStyle(GUI.skin.label);
                     descStyle.wordWrap = true;
                     GUILayout.Label("    " + pcBuild.GetDescription(zh), descStyle);
+                    string gear = pcBuild.GetGearTips(zh);
+                    if (!string.IsNullOrEmpty(gear))
+                    {
+                        GUILayout.Label("    <color=#ffd27d>" + UiText.T("Gear & Implants: ", "推荐装备与植入物：") + "</color>" + gear, descStyle);
+                    }
                 }
             }
             GUILayout.EndVertical();
@@ -412,8 +418,20 @@ namespace AutoLevelUpPro
                         ? string.Format("Lv.{0}/{1} (+{2})", curLv, maxLv, pending)
                         : string.Format("Lv.{0}", curLv);
 
-                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.Width(210f));
+                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.Width(205f));
                     GUILayout.Label(buildLabel, GUILayout.ExpandWidth(true));
+
+                    string unitGear = prof != null ? prof.GetGearTips(zh) : "";
+                    bool hasGearInfo = !string.IsNullOrEmpty(unitGear);
+                    bool isGearOpen = hasGearInfo && string.Equals(_expandedGearUnitGuid, unitGuid, StringComparison.OrdinalIgnoreCase);
+
+                    if (hasGearInfo)
+                    {
+                        if (GUILayout.Button(isGearOpen ? UiText.T("Hide", "收起") : UiText.T("Gear", "装备"), GUILayout.Width(48f)))
+                        {
+                            _expandedGearUnitGuid = isGearOpen ? "" : unitGuid;
+                        }
+                    }
 
                     if (hasOverride)
                     {
@@ -440,6 +458,20 @@ namespace AutoLevelUpPro
                     GUI.enabled = true;
 
                     GUILayout.EndHorizontal();
+
+                    if (isGearOpen)
+                    {
+                        GUILayout.BeginVertical(GUI.skin.box);
+                        GUIStyle gearStyle = new GUIStyle(GUI.skin.label);
+                        gearStyle.wordWrap = true;
+                        string desc = prof != null ? prof.GetDescription(zh) : "";
+                        if (!string.IsNullOrEmpty(desc))
+                        {
+                            GUILayout.Label("<color=#a8d8ff>" + UiText.T("Build Role: ", "定位说明：") + "</color>" + desc, gearStyle);
+                        }
+                        GUILayout.Label("<color=#ffd27d>" + UiText.T("Recommended Gear & Implants: ", "推荐装备与植入物：") + "</color>" + unitGear, gearStyle);
+                        GUILayout.EndVertical();
+                    }
                 }
             }
             GUILayout.EndVertical();

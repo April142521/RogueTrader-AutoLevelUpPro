@@ -1,12 +1,15 @@
 # Auto Level-Up & Meta Builds / 智能自动加点与强力配装
 
-> **v1.1.0 重磅新功能 / NEW in v1.1.0**：现已原生支持直接粘贴导入 **[rt-planner.pages.dev](https://rt-planner.pages.dev/)（WH40K Rogue Trader Character Planner）** 配装代码与分享链接！纯离线解码、1–55 级逐槽精准复刻、自动识别主角/队友或套用任意雇佣兵，并保留一键升满 + 后台自动 + 百宝袋防卡死保护！
+> **v1.2.0 新功能 / NEW in v1.2.0**：
+> - 新增 **全角色推荐装备/武器/植入物指引**（全部 5 套主角 + 17 名队友 + 6 套兜底模板，在 `Ctrl + F10` 面板一键展开查看，中英双语）！
+> - 修复后台自动升级后队友头像仍残留升级箭头的 HUD 刷新问题，同步即时刷新快捷栏新技能！
+> - 完整支持 **[rt-planner.pages.dev](https://rt-planner.pages.dev/)** 配装代码与分享链接纯离线导入（1–55 级逐槽精准复刻）！
 >
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.1.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.2.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -40,7 +43,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.1.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.2.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -175,7 +178,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-> **NEW in v1.1.0 — Direct `rt-planner.pages.dev` Build Code Import!** Paste any share code or `?buildCode=...` URL from **[WH40K Rogue Trader Character Planner](https://rt-planner.pages.dev/)** right inside `Ctrl + F10` for 100% offline, exact Lv.1–55 slot-by-slot auto-leveling — complete with one-click max-level, background auto-leveling, and ToyBox anti-softlock protection!
+> **NEW in v1.2.0**: Built-in **Recommended Weapons, Armor & Implants** guide inside `Ctrl + F10` for all 5 PC builds + all 17 companions, instant party-portrait level-up arrow HUD refresh after background auto-leveling, AND direct **[rt-planner.pages.dev](https://rt-planner.pages.dev/)** build code import!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
 
@@ -205,7 +208,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.1.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.2.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\

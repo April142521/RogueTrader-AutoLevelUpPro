@@ -34,6 +34,7 @@ $refs = @(
     "$gameManaged\Kingmaker.ElementsSystem.Interfaces.dll",
     "$gameManaged\Kingmaker.Controllers.Interfaces.dll",
     "$gameManaged\Owlcat.Runtime.Core.dll",
+    "$gameManaged\Owlcat.Runtime.UI.dll",
     "$gameManaged\Newtonsoft.Json.dll",
     "$gameManaged\UnityEngine.CoreModule.dll",
     "$gameManaged\UnityEngine.IMGUIModule.dll",
@@ -101,7 +102,7 @@ if ($null -ne $savedImported) {
 }
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.1.0.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_1.2.0.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null

@@ -62,6 +62,8 @@ namespace AutoLevelUpPro
         public string NameZh;
         public string DescriptionEn;
         public string DescriptionZh;
+        public string GearTipsEn;
+        public string GearTipsZh;
         public string SourceTag;
         public string PlannerCode;
         public List<string> UnitGuids = new List<string>();
@@ -85,6 +87,12 @@ namespace AutoLevelUpPro
         {
             if (isZh && !string.IsNullOrEmpty(DescriptionZh)) return DescriptionZh;
             return DescriptionEn ?? "";
+        }
+
+        public string GetGearTips(bool isZh)
+        {
+            if (isZh && !string.IsNullOrEmpty(GearTipsZh)) return GearTipsZh;
+            return GearTipsEn ?? "";
         }
     }
 
