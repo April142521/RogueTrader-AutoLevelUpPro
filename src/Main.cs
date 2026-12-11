@@ -154,13 +154,13 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.2.0</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
-                "<b>智能自动加点与强力配装 v1.2.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
+                "<b>Auto Level-Up & Meta Builds v1.2.1</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
+                "<b>智能自动加点与强力配装 v1.2.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
-            if (GUILayout.Button("Auto", GUILayout.Width(50f))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
-            if (GUILayout.Button("中文", GUILayout.Width(50f))) { Settings.LanguageOverride = "zhCN"; SaveSettings(); }
-            if (GUILayout.Button("EN", GUILayout.Width(45f))) { Settings.LanguageOverride = "enGB"; SaveSettings(); }
+            if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
+            if (GUILayout.Button("中文", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "zhCN"; SaveSettings(); }
+            if (GUILayout.Button("EN", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "enGB"; SaveSettings(); }
             GUILayout.EndHorizontal();
 
             GUILayout.Label(string.Format(
@@ -232,14 +232,14 @@ namespace AutoLevelUpPro
                 string prefix = isSelected ? "[●] " : "[  ] ";
 
                 GUILayout.BeginHorizontal();
-                if (GUILayout.Button(prefix + pcBuild.GetDisplayName(zh), GUILayout.Height(24f)))
+                if (GUILayout.Button(prefix + pcBuild.GetDisplayName(zh), GUILayout.ExpandWidth(true)))
                 {
                     Settings.SelectedPcBuildId = pcBuild.Id;
                     SaveSettings();
                 }
                 if (isImported)
                 {
-                    if (GUILayout.Button("×", GUILayout.Width(28f), GUILayout.Height(24f)))
+                    if (GUILayout.Button(" × ", GUILayout.ExpandWidth(false)))
                     {
                         BuildMatcher.RemovePcImportedBuild(pcBuild.Id);
                         GUILayout.EndHorizontal();
@@ -274,9 +274,9 @@ namespace AutoLevelUpPro
                 "<b>3. 导入 rt-planner.pages.dev 配装代码</b>（支持直接粘贴代码或完整 ?buildCode= 分享链接）"));
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label(UiText.T("Code / URL:", "代码/链接:"), GUILayout.Width(76f));
-            _plannerCodeInput = GUILayout.TextField(_plannerCodeInput ?? "", GUILayout.ExpandWidth(true));
-            if (GUILayout.Button(UiText.T("Paste", "粘贴"), GUILayout.Width(58f)))
+            GUILayout.Label(UiText.T("Code / URL:", "代码/链接:"), GUILayout.ExpandWidth(false));
+            _plannerCodeInput = GUILayout.TextField(_plannerCodeInput ?? "", GUILayout.MinWidth(140f), GUILayout.ExpandWidth(true));
+            if (GUILayout.Button(UiText.T("Paste", "粘贴"), GUILayout.ExpandWidth(false)))
             {
                 string clip = GUIUtility.systemCopyBuffer;
                 if (!string.IsNullOrEmpty(clip))
@@ -284,7 +284,7 @@ namespace AutoLevelUpPro
                     _plannerCodeInput = clip.Trim();
                 }
             }
-            if (GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.Width(54f)))
+            if (GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.ExpandWidth(false)))
             {
                 _plannerCodeInput = "";
                 _plannerCustomName = "";
@@ -294,7 +294,7 @@ namespace AutoLevelUpPro
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label(UiText.T("Target:", "套用目标:"), GUILayout.Width(76f));
+            GUILayout.Label(UiText.T("Target:", "套用目标:"), GUILayout.ExpandWidth(false));
             string targetDisplay;
             if (string.Equals(_plannerTargetKey, "AUTO", StringComparison.OrdinalIgnoreCase))
                 targetDisplay = UiText.T("Auto-detect from code", "自动识别代码所属角色");
@@ -303,23 +303,23 @@ namespace AutoLevelUpPro
             else
                 targetDisplay = !string.IsNullOrEmpty(_plannerTargetLabel) ? _plannerTargetLabel : _plannerTargetKey;
 
-            if (GUILayout.Button(targetDisplay + " ▸", GUILayout.Width(190f)))
+            if (GUILayout.Button(targetDisplay + " ▸", GUILayout.ExpandWidth(false)))
             {
                 CyclePlannerTarget(rosterUnits);
             }
             if (!string.Equals(_plannerTargetKey, "AUTO", StringComparison.OrdinalIgnoreCase))
             {
-                if (GUILayout.Button(UiText.T("Auto", "自动"), GUILayout.Width(48f)))
+                if (GUILayout.Button(UiText.T("Auto", "自动"), GUILayout.ExpandWidth(false)))
                 {
                     _plannerTargetKey = "AUTO";
                     _plannerTargetLabel = "";
                 }
             }
 
-            GUILayout.Label(UiText.T("Name (opt):", "备注名(选填):"), GUILayout.Width(82f));
-            _plannerCustomName = GUILayout.TextField(_plannerCustomName ?? "", GUILayout.ExpandWidth(true));
+            GUILayout.Label(UiText.T("Name (opt):", "备注名(选填):"), GUILayout.ExpandWidth(false));
+            _plannerCustomName = GUILayout.TextField(_plannerCustomName ?? "", GUILayout.MinWidth(100f), GUILayout.ExpandWidth(true));
 
-            if (GUILayout.Button(UiText.T("Import & Apply", "导入并应用"), GUILayout.Width(118f)))
+            if (GUILayout.Button(UiText.T("Import & Apply", "导入并应用"), GUILayout.ExpandWidth(false)))
             {
                 string sEn;
                 string sZh;
@@ -366,15 +366,15 @@ namespace AutoLevelUpPro
             else
             {
                 GUILayout.BeginHorizontal();
-                if (GUILayout.Button(UiText.T("Level Up ALL Companions (Skip PC)", "一键升满全部队友（跳过主角）"), GUILayout.Height(28f)))
+                if (GUILayout.Button(UiText.T("Level Up ALL Companions (Skip PC)", "一键升满全部队友（跳过主角）"), GUILayout.ExpandWidth(true)))
                 {
                     LevelUpEngine.LevelUpAllEligibleUnits(false, Settings.AutoLevelPetsInBackground);
                 }
-                if (GUILayout.Button(UiText.T("Level Up ENTIRE Party (Incl. PC)", "一键升满全队（含主角）"), GUILayout.Height(28f)))
+                if (GUILayout.Button(UiText.T("Level Up ENTIRE Party (Incl. PC)", "一键升满全队（含主角）"), GUILayout.ExpandWidth(true)))
                 {
                     LevelUpEngine.LevelUpAllEligibleUnits(true, Settings.AutoLevelPetsInBackground);
                 }
-                if (GUILayout.Button(UiText.T("Reload Builds", "重新加载配装"), GUILayout.Height(28f), GUILayout.Width(140f)))
+                if (GUILayout.Button(UiText.T("Reload Builds", "重新加载配装"), GUILayout.ExpandWidth(false)))
                 {
                     BuildMatcher.ReloadDatabase();
                 }
@@ -401,7 +401,7 @@ namespace AutoLevelUpPro
                     if (!u.IsMainCharacter)
                     {
                         bool excluded = Settings.IsUnitExcluded(unitGuid);
-                        bool include = GUILayout.Toggle(!excluded, "", GUILayout.Width(20f));
+                        bool include = GUILayout.Toggle(!excluded, "", GUILayout.ExpandWidth(false));
                         if (include == excluded)
                         {
                             Settings.SetUnitExcluded(unitGuid, !include);
@@ -410,7 +410,7 @@ namespace AutoLevelUpPro
                     }
                     else
                     {
-                        GUILayout.Label("★", GUILayout.Width(20f));
+                        GUILayout.Label("★", GUILayout.ExpandWidth(false));
                     }
 
                     string roleTag = u.IsMainCharacter ? UiText.T("[PC] ", "[主角] ") : (u.IsPet ? UiText.T("[Pet] ", "[宠物] ") : "");
@@ -418,7 +418,7 @@ namespace AutoLevelUpPro
                         ? string.Format("Lv.{0}/{1} (+{2})", curLv, maxLv, pending)
                         : string.Format("Lv.{0}", curLv);
 
-                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.Width(205f));
+                    GUILayout.Label(string.Format("{0}{1}  ({2})", roleTag, u.CharacterName, lvText), GUILayout.MinWidth(180f), GUILayout.ExpandWidth(false));
                     GUILayout.Label(buildLabel, GUILayout.ExpandWidth(true));
 
                     string unitGear = prof != null ? prof.GetGearTips(zh) : "";
@@ -427,7 +427,7 @@ namespace AutoLevelUpPro
 
                     if (hasGearInfo)
                     {
-                        if (GUILayout.Button(isGearOpen ? UiText.T("Hide", "收起") : UiText.T("Gear", "装备"), GUILayout.Width(48f)))
+                        if (GUILayout.Button(isGearOpen ? UiText.T("Hide", "收起") : UiText.T("Gear", "装备"), GUILayout.ExpandWidth(false)))
                         {
                             _expandedGearUnitGuid = isGearOpen ? "" : unitGuid;
                         }
@@ -435,23 +435,23 @@ namespace AutoLevelUpPro
 
                     if (hasOverride)
                     {
-                        if (GUILayout.Button(UiText.T("Reset", "还原"), GUILayout.Width(52f)))
+                        if (GUILayout.Button(UiText.T("Reset", "还原"), GUILayout.ExpandWidth(false)))
                         {
                             BuildMatcher.RemoveCompanionOverride(u);
                         }
                     }
 
                     GUI.enabled = pending > 0;
-                    if (GUILayout.Button(UiText.T("+Tier", "升本阶"), GUILayout.Width(56f)))
+                    if (GUILayout.Button(UiText.T("+Tier", "升本阶"), GUILayout.ExpandWidth(false)))
                     {
                         LevelUpEngine.LevelUpSingleStep(u, true);
                     }
-                    if (GUILayout.Button(UiText.T("Max", "升满"), GUILayout.Width(50f)))
+                    if (GUILayout.Button(UiText.T("Max", "升满"), GUILayout.ExpandWidth(false)))
                     {
                         LevelUpEngine.LevelUpUnitFully(u, true);
                     }
                     GUI.enabled = curLv > 1;
-                    if (GUILayout.Button(UiText.T("Respec", "洗点"), GUILayout.Width(56f)))
+                    if (GUILayout.Button(UiText.T("Respec", "洗点"), GUILayout.ExpandWidth(false)))
                     {
                         LevelUpEngine.RespecUnit(u);
                     }
@@ -483,7 +483,7 @@ namespace AutoLevelUpPro
             _showLogs = GUILayout.Toggle(_showLogs, UiText.T(
                 string.Format(" Show Auto-Level Log ({0})", LevelUpEngine.RecentLogs.Count),
                 string.Format(" 查看自动加点记录 ({0})", LevelUpEngine.RecentLogs.Count)));
-            if (_showLogs && GUILayout.Button(UiText.T("Clear Log", "清空日志"), GUILayout.Width(90f)))
+            if (_showLogs && GUILayout.Button(UiText.T("Clear Log", "清空日志"), GUILayout.ExpandWidth(false)))
             {
                 LevelUpEngine.ClearLogs();
             }
@@ -509,9 +509,11 @@ namespace AutoLevelUpPro
                 GUILayout.EndVertical();
             }
 
+            GUIStyle pathStyle = new GUIStyle(GUI.skin.label);
+            pathStyle.wordWrap = true;
             GUILayout.Label(UiText.T(
                 "Custom builds: " + BuildMatcher.GetBuildsJsonPath() + " | Imported: " + BuildMatcher.GetImportedJsonPath(),
-                "内置配装路径: " + BuildMatcher.GetBuildsJsonPath() + " | 已导入配装: " + BuildMatcher.GetImportedJsonPath()));
+                "内置配装路径: " + BuildMatcher.GetBuildsJsonPath() + " | 已导入配装: " + BuildMatcher.GetImportedJsonPath()), pathStyle);
 
             GUILayout.EndVertical();
         }

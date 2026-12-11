@@ -9,7 +9,7 @@
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.2.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.2.1)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -43,7 +43,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.2.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.2.1.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -208,7 +208,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.2.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.2.1.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
