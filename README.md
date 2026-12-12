@@ -9,7 +9,7 @@
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.2.1)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.2.2)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -43,7 +43,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.2.1.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.2.2.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -208,7 +208,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.2.1.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_1.2.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -341,7 +341,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 - **[AlterAsc](https://github.com/alterasc)** for creating the awesome online **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**. AutoLevelUpPro's build-code importer is an independent C# interoperability decoder written from scratch so players can easily use community build codes from `rt-planner.pages.dev` alongside our one-click/background auto-leveler and anti-softlock features; no third-party mod source code or binaries are reused.
   - 特别致谢 **[AlterAsc](https://github.com/alterasc)** 制作了极为出色的在线配装器 **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**。本 Mod 的代码导入功能为独立从零编写的 C# 互操作解码器，未复用任何第三方 Mod 源码或二进制文件，方便玩家将 `rt-planner.pages.dev` 的社区分享代码直接配合本 Mod 使用。
-- **Community Contributors / 社区反馈致谢**：感谢 **AtWhim**、**sabergg4**、**Cavendicoo**、**iKoritsu**、**kangjiajinlong** 及所有在 Nexus Mods、贴吧和小黑盒提供测试与建议的玩家！
+- **Community Contributors / 社区反馈致谢**：感谢 **AtWhim**、**sabergg4**、**Cavendicoo**、**iKoritsu**、**kangjiajinlong**、**youngstove** 及所有在 Nexus Mods、贴吧和小黑盒提供测试与建议的玩家！
 
 ## License
 

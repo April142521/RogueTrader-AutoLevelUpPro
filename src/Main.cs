@@ -154,8 +154,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.2.1</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
-                "<b>智能自动加点与强力配装 v1.2.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
+                "<b>Auto Level-Up & Meta Builds v1.2.2</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
+                "<b>智能自动加点与强力配装 v1.2.2</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -374,13 +374,27 @@ namespace AutoLevelUpPro
                 {
                     LevelUpEngine.LevelUpAllEligibleUnits(true, Settings.AutoLevelPetsInBackground);
                 }
+                if (GUILayout.Button(UiText.T("Select All", "全选"), GUILayout.ExpandWidth(false)))
+                {
+                    SetAllCompanionsExcluded(rosterUnits, false);
+                }
+                if (GUILayout.Button(UiText.T("Select None", "全不选"), GUILayout.ExpandWidth(false)))
+                {
+                    SetAllCompanionsExcluded(rosterUnits, true);
+                }
                 if (GUILayout.Button(UiText.T("Reload Builds", "重新加载配装"), GUILayout.ExpandWidth(false)))
                 {
                     BuildMatcher.ReloadDatabase();
                 }
                 GUILayout.EndHorizontal();
 
-                GUILayout.Space(6f);
+                GUIStyle hintStyle = new GUIStyle(GUI.skin.label);
+                hintStyle.wordWrap = true;
+                GUILayout.Label("<color=#bbbbbb>" + UiText.T(
+                    "Tip: Uncheck any companion's box on the left to exclude them from background & one-click all auto-leveling (keep them manual).",
+                    "提示：取消勾选队友左侧复选框 = 排除该角色（后台自动升级与一键升满全队均跳过，留给自己手动加点）。") + "</color>", hintStyle);
+
+                GUILayout.Space(4f);
 
                 for (int i = 0; i < rosterUnits.Count; i++)
                 {
@@ -516,6 +530,22 @@ namespace AutoLevelUpPro
                 "内置配装路径: " + BuildMatcher.GetBuildsJsonPath() + " | 已导入配装: " + BuildMatcher.GetImportedJsonPath()), pathStyle);
 
             GUILayout.EndVertical();
+        }
+
+        private static void SetAllCompanionsExcluded(List<BaseUnitEntity> rosterUnits, bool excluded)
+        {
+            if (rosterUnits == null || Settings == null) return;
+            for (int i = 0; i < rosterUnits.Count; i++)
+            {
+                BaseUnitEntity u = rosterUnits[i];
+                if (u == null || u.IsMainCharacter) continue;
+                string g = LevelUpEngine.GetUnitIdentifierGuid(u);
+                if (!string.IsNullOrEmpty(g))
+                {
+                    Settings.SetUnitExcluded(g, excluded);
+                }
+            }
+            SaveSettings();
         }
 
         private static void CyclePlannerTarget(List<BaseUnitEntity> rosterUnits)

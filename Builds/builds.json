@@ -1,5 +1,5 @@
 {
-  "Version": "1.2.0",
+  "Version": "1.2.2",
   "PcBuilds": [
     {
       "Id": "pc_noble_archmilitant",
@@ -138,6 +138,10 @@
         "SkillCoercion"
       ],
       "PriorityFeatures": [
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
         "Where It Hurts",
         "Reckless Abandon",
         "Forced Repentance",
@@ -149,7 +153,6 @@
         "Blood Oath",
         "Acrobatic Artistry",
         "Captive Audience",
-        "Psy Rating",
         "Pyromancy",
         "Inflame",
         "Orchestrate Flames",
@@ -237,7 +240,6 @@
         "Inspiring Speech",
         "Lead by Example",
         "Focus!",
-        "Inspiring Speech",
         "Decisive Response",
         "Combat Locus Stratagem",
         "Stronghold Stratagem",
@@ -248,7 +250,10 @@
         "Personal Combat Zone",
         "Daunting Zone",
         "Improvised Strategy",
-        "Psy Rating",
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
         "Sanctic Powers",
         "Word of the Emperor",
         "Hammer of the Emperor",
@@ -316,7 +321,7 @@
         "Deadly Calculation",
         "Lethality Heightens",
         "Create an Opening",
-        "Aim for the Opening",
+        "Seek the Opening",
         "Imminent Demise",
         "Lone Killer",
         "Seize the Advantage",
@@ -384,7 +389,10 @@
         "SkillCoercion"
       ],
       "PriorityFeatures": [
-        "Psy Rating",
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
         "Pyromancy",
         "Sanctic Powers",
         "Ignite",
@@ -693,7 +701,10 @@
         "SkillMedicae"
       ],
       "PriorityFeatures": [
-        "Psy Rating",
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
         "Tactical Knowledge",
         "Tide of Excellence",
         "Forewarning",
@@ -834,7 +845,10 @@
         "SkillLoreWarp"
       ],
       "PriorityFeatures": [
-        "Psy Rating",
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
         "Iron Arm",
         "Warp Speed",
         "Word of the Emperor",
@@ -982,7 +996,7 @@
         "Deadly Calculation",
         "Lethality Heightens",
         "Create an Opening",
-        "Aim for the Opening",
+        "Seek the Opening",
         "Imminent Demise",
         "Lone Killer",
         "Seize the Advantage",
@@ -1111,7 +1125,7 @@
         "Deadly Calculation",
         "Lethality Heightens",
         "Create an Opening",
-        "Aim for the Opening",
+        "Seek the Opening",
         "Imminent Demise",
         "Seize the Advantage",
         "Morbid Pirouette",
@@ -1186,7 +1200,6 @@
         "Sickening Pain",
         "Pain Resonance",
         "Blood Rush",
-        "Facing the End",
         "Duellist",
         "Dual-Weapon Combat",
         "Nimble",
@@ -1328,7 +1341,7 @@
         "Zealot_FocusedThrow_Feature",
         "Zealot_SacrificeThyself_Feature",
         "Shattering",
-        "Striking Wave",
+        "Shockwave",
         "Focused Throw",
         "Zealot_Talent_01_Feature",
         "Zealot_Talent_02_Feature",
@@ -1855,7 +1868,10 @@
     }
   },
   "GlobalMetaFallbackFeatures": [
-    "Psy Rating",
+    "Psyker Minoris",
+    "Psyker Majoris",
+    "Psyker Terminus",
+    "Psyker Extremis",
     "Peak Condition",
     "Degraded Defence",
     "Eager for Battle",

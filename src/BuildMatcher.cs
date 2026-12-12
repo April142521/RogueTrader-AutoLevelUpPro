@@ -402,7 +402,7 @@ namespace AutoLevelUpPro
                 Tier3Careers = new List<string> { "bcefe9c41c7841c9a99b1dbac1793025" },
                 Attributes = new List<string> { "WarhammerWeaponSkill", "WarhammerBallisticSkill", "WarhammerAgility", "WarhammerToughness", "WarhammerWillpower" },
                 Skills = new List<string> { "SkillAwareness", "SkillAthletics", "SkillMedicae", "SkillPersuasion" },
-                PriorityFeatures = new List<string> { "Wildfire", "Confident Approach", "Where It Hurts", "Peak Condition", "Degrade Defense", "Psy Rating" }
+                PriorityFeatures = new List<string> { "Wildfire", "Confident Approach", "Where It Hurts", "Peak Condition", "Degrade Defense", "Psyker Minoris", "Psyker Majoris", "Psyker Terminus", "Psyker Extremis" }
             };
             db.PcBuilds.Add(generic);
             return db;
@@ -948,7 +948,11 @@ namespace AutoLevelUpPro
             if (n.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0) score += 40;
             if (n.IndexOf("Manipulus", StringComparison.OrdinalIgnoreCase) >= 0) score += 40;
             if (n.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0) score += 35;
-            if (n.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 || en.IndexOf("Psy Rating", StringComparison.OrdinalIgnoreCase) >= 0) score += 35;
+            if (n.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Psyker Minoris", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Psyker Majoris", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Psyker Terminus", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Psyker Extremis", StringComparison.OrdinalIgnoreCase) >= 0) score += 45;
             if (n.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0) score += 30;
             if (n.IndexOf("Veteran", StringComparison.OrdinalIgnoreCase) >= 0) score += 28;
             if (n.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0) score += 28;
