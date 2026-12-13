@@ -33,12 +33,16 @@
      4. **暗影特工一击必杀刺客**（特工 / 战士 / 刀锋舞者 → 刺客 → 典范）
      5. **神圣力量·炎术大师灵能核爆流**（适配任意一阶职业 → 行刑者 / 战术专家 / 战略大师 / 监察官 → 典范）
    - **全 17 名队友完整预设**：阿贝拉德、阿洁塔、卡西娅、伊迪拉、帕斯卡、海因里希、婕伊、伊莉耶特、乌尔法、玛拉斋、**绮贝菈（DLC1）**、**索罗蒙（DLC2）**、**伊奥贡·操纵者（DLC3）**、**斯特拉·圣迹士（DLC4）**，以及隐藏队友因森蒂娅·库尔达、卡里戈斯·温特斯凯尔、残暴者乌拉隆，外加 6 套通用一阶职业模板（兼容雇佣兵与其他角色）。
+   - **游戏内「推荐装备/武器/植入物」指引（v1.2.0 新增）**：全部 5 套主角、17 名队友与 6 套兜底模板均附带中英双语武器/护甲/饰品植入物推荐，主角方案下方直显，队伍列表点击右侧「装备」一键展开。
+   - **全语言 100% 精准蓝图 GUID 匹配（v1.3.0 重大修复）**：内置全游戏 1,208 条精准蓝图 GUID 索引表（`Builds/en_feature_guids.json`），彻底摆脱对游戏英文回退包的依赖，简体中文/俄/德/法/日等任意语言客户端 100% 精准按构筑点出核心技能。
    - **外置 JSON 热重载**：打开 `Builds/builds.json` 即可自由修改任意角色的一/二/三阶职业路线、属性/技能/天赋优先级（支持英文名、中文名、蓝图名或 GUID），改完后在游戏内点击「重新加载配装」即时生效，无需重启。
 4. **三层改属性防卡死保护（完美兼容 ToyBox 百宝袋）**
    - 每次选点均调用游戏原生 `CanSelect()` 校验，自动跳过已点满、已通过百宝袋提前获取或不满足前置条件的属性/技能/天赋。
    - 智能兜底评分避免在通用天赋槽里浪费点数去选无关的武器专家/专精。
    - **全灰死锁破除**：当使用百宝袋修改属性/技能（例如饮酒、医疗等）导致某个槽位所有选项全灰无法点击时，安全放行该死锁槽位，**无论自动升级还是手动升级都绝不会卡死**。
-5. **中英双语界面**：自动跟随游戏语言切换，并完全对齐游戏官方简中译名，也支持在面板右上角随时手动切换中文 / EN。
+5. **高分屏自适应中英双语界面 & 细节打磨**
+   - 自动跟随游戏语言切换，完全对齐游戏官方简中译名，支持面板右上角随时手动切换中文 / EN；全面自适应 1080p / 2K / 4K 与任意 UMM 缩放。
+   - 后台自动升级或洗点后即时刷新地表与星图双 HUD 队友头像升级标及快捷栏新技能（绝不误关背包/角色面板）；队伍列表支持「全选 / 全不选」与单人勾选排除。
 
 ### 安装方法
 
@@ -198,12 +202,14 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
      4. Operative One-Shot Assassin
      5. Sanctic & Pyro Psyker Nuker
    - **All 17 Companions Included**: Abelard, Argenta, Cassia, Idira, Pasqal, Heinrix, Jae, Yrliet, Ulfar, Marazhai, **Kibellah (DLC1)**, **Solomorne (DLC2)**, **Eogunn the Manipulus (DLC3)**, **Stella the Miraculist (DLC4)**, plus secret companions Incendia Chorda, Calligos Winterscale, and Uralon — along with 6 Universal Tier-1 Archetype Fallbacks for custom mercenaries.
+   - **In-Game Recommended Gear & Implants Guide**: Curated bilingual weapon, armor, accessory, and implant recommendations for all 28 builds — shown under your selected PC build and via an expandable **Gear** button on every companion row.
+   - **100% Language-Independent Exact GUID Matching**: Bundles a complete 1,208-feature exact AssetGuid index (`Builds/en_feature_guids.json`) so all builds work identically across English, Chinese, Russian, German, French, Spanish, Japanese, and Turkish game clients.
    - **100% Customizable JSON (`Builds/builds.json`)**: Matches by English display name, localized name, Blueprint asset name, or AssetGuid — reload live in-game without restarting!
 4. **3-Layer Anti-Softlock Protection (ToyBox Friendly)**
    - Live `CanSelect()` validation skips maxed-out or already-owned attributes, skills, and talents.
    - Smart fallback scoring avoids wasting common talent slots on unlisted off-weapon experts/proficiencies.
    - **Deadlock Breaker**: Safely bypasses completely greyed-out/unselectable skill or attribute slots (such as maxed Carouse / Medicae on edited saves) in **both auto-leveling AND manual leveling**.
-5. **Bilingual UI**: Automatically follows the game's locale (`enGB` / `zhCN`, aligned with official in-game terminology) with instant manual toggle.
+5. **HiDPI-Adaptive Bilingual UI & HUD Polish**: Automatically matches your game's locale (`enGB` / `zhCN`) with instant manual toggle, scales cleanly on 1080p/2K/4K displays, immediately clears stale companion level-up portrait icons after background leveling without closing open menus, and includes **Select All / Select None** per-companion toggles.
 
 ### Installation
 
