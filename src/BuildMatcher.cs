@@ -21,6 +21,11 @@ namespace AutoLevelUpPro
         public static string LastLoadMessage { get; private set; }
         private static string _buildsJsonPath;
         private static string _importedJsonPath;
+        private static string _enFeatureGuidsPath;
+        private static Dictionary<string, List<string>> _enNameToGuids =
+            new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        private static Dictionary<string, string> _guidToEnName =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, string> _rememberedTier1CareerGuid =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, string> _rememberedTier1CareerName =
@@ -54,6 +59,7 @@ namespace AutoLevelUpPro
         {
             _buildsJsonPath = Path.Combine(modPath, "Builds", "builds.json");
             _importedJsonPath = Path.Combine(modPath, "Builds", "imported_builds.json");
+            _enFeatureGuidsPath = Path.Combine(modPath, "Builds", "en_feature_guids.json");
             PlannerCodeDecoder.Initialize(modPath);
             ReloadDatabase();
         }
@@ -70,6 +76,7 @@ namespace AutoLevelUpPro
 
         public static void ReloadDatabase()
         {
+            LoadEnglishFeatureGuids();
             LoadImportedStore();
             PlannerCodeDecoder.ReloadMap();
             try
@@ -108,6 +115,45 @@ namespace AutoLevelUpPro
             }
 
             Database = CreateMinimalFallbackDatabase();
+        }
+
+        private static void LoadEnglishFeatureGuids()
+        {
+            Dictionary<string, List<string>> nameMap = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, string> guidMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (!string.IsNullOrEmpty(_enFeatureGuidsPath) && File.Exists(_enFeatureGuidsPath))
+                {
+                    string json = File.ReadAllText(_enFeatureGuidsPath, Encoding.UTF8);
+                    Dictionary<string, List<string>> parsed = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(json);
+                    if (parsed != null)
+                    {
+                        foreach (KeyValuePair<string, List<string>> kv in parsed)
+                        {
+                            if (string.IsNullOrEmpty(kv.Key) || kv.Value == null || kv.Value.Count == 0) continue;
+                            nameMap[kv.Key] = kv.Value;
+                            for (int i = 0; i < kv.Value.Count; i++)
+                            {
+                                string g = kv.Value[i];
+                                if (!string.IsNullOrEmpty(g) && !guidMap.ContainsKey(g))
+                                {
+                                    guidMap[g] = kv.Key;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                if (Main.ModEntry != null)
+                {
+                    Main.ModEntry.Logger.Warning("Failed to load en_feature_guids.json: " + ex.Message);
+                }
+            }
+            _enNameToGuids = nameMap;
+            _guidToEnName = guidMap;
         }
 
         private static void LoadImportedStore()
@@ -852,6 +898,7 @@ namespace AutoLevelUpPro
             // Precompute identifiers for legal items once
             string[] guids = new string[legalItems.Count];
             string[] bpNames = new string[legalItems.Count];
+            string[] normBpNames = new string[legalItems.Count];
             string[] enNames = new string[legalItems.Count];
             string[] curNames = new string[legalItems.Count];
 
@@ -860,17 +907,36 @@ namespace AutoLevelUpPro
                 BlueprintFeature f = legalItems[i].Feature;
                 guids[i] = f.AssetGuid ?? "";
                 bpNames[i] = f.name ?? "";
+                normBpNames[i] = NormalizeAlnum(bpNames[i]);
                 enNames[i] = GetEnglishFeatureName(f);
                 curNames[i] = f.Name ?? "";
             }
 
+            // Pass 1: Exact match (including language-independent English name -> AssetGuid lookup!)
             for (int p = 0; p < priorities.Count; p++)
             {
                 string target = priorities[p];
                 if (string.IsNullOrEmpty(target)) continue;
 
+                List<string> mappedGuids = null;
+                if (_enNameToGuids != null)
+                {
+                    _enNameToGuids.TryGetValue(target, out mappedGuids);
+                }
+
                 for (int i = 0; i < legalItems.Count; i++)
                 {
+                    if (mappedGuids != null && !string.IsNullOrEmpty(guids[i]))
+                    {
+                        for (int g = 0; g < mappedGuids.Count; g++)
+                        {
+                            if (string.Equals(guids[i], mappedGuids[g], StringComparison.OrdinalIgnoreCase))
+                            {
+                                return legalItems[i];
+                            }
+                        }
+                    }
+
                     if (string.Equals(guids[i], target, StringComparison.OrdinalIgnoreCase) ||
                         string.Equals(bpNames[i], target, StringComparison.OrdinalIgnoreCase) ||
                         string.Equals(enNames[i], target, StringComparison.OrdinalIgnoreCase) ||
@@ -881,16 +947,18 @@ namespace AutoLevelUpPro
                 }
             }
 
-            // Secondary partial match (for entries like "Psy Rating" matching "Psy Rating 1" or "Carnival of Misery")
+            // Pass 2: Partial English name & space/punctuation-insensitive Blueprint name match
             for (int p = 0; p < priorities.Count; p++)
             {
                 string target = priorities[p];
                 if (string.IsNullOrEmpty(target) || target.Length < 4) continue;
+                string normTarget = NormalizeAlnum(target);
 
                 for (int i = 0; i < legalItems.Count; i++)
                 {
                     if (enNames[i].IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        bpNames[i].IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0)
+                        bpNames[i].IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (normTarget.Length >= 5 && normBpNames[i].IndexOf(normTarget, StringComparison.Ordinal) >= 0))
                     {
                         return legalItems[i];
                     }
@@ -900,9 +968,41 @@ namespace AutoLevelUpPro
             return null;
         }
 
+        private static string NormalizeAlnum(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            StringBuilder sb = new StringBuilder(text.Length);
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+                {
+                    sb.Append(c);
+                }
+                else if (c >= 'A' && c <= 'Z')
+                {
+                    sb.Append((char)(c + 32));
+                }
+            }
+            return sb.ToString();
+        }
+
         private static string GetEnglishFeatureName(BlueprintFeature feature)
         {
             if (feature == null) return "";
+
+            // 1. O(1) language-independent GUID -> English Display Name index (works on zhCN/ruRU/deDE/frFR/jaJP/esES/trTR/enGB!)
+            string guid = feature.AssetGuid;
+            if (!string.IsNullOrEmpty(guid) && _guidToEnName != null)
+            {
+                string mapped;
+                if (_guidToEnName.TryGetValue(guid, out mapped) && !string.IsNullOrEmpty(mapped))
+                {
+                    return mapped;
+                }
+            }
+
+            // 2. Fallback to BackupPack if populated
             try
             {
                 if (feature.LocalizedName != null && !string.IsNullOrEmpty(feature.LocalizedName.Key))
