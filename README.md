@@ -1,14 +1,15 @@
 # Auto Level-Up & Meta Builds / 智能自动加点与强力配装
 
-> **v1.3.0 重大修复（非英文/中文玩家必更！）/ CRITICAL FIX in v1.3.0 (All Non-English Clients!)**：
-> - 修复简体中文/俄/德/法/日等非英文客户端下因游戏不加载英文 `BackupPack`，导致 `builds.json` 中多词英文天赋/能力名（如卡西娅「好奇之所」、行刑者「攻击痛处」、灵能等级等）未能精准命中的底层 Bug！现已内置全量 **1,208 条精准蓝图 GUID 映射表（`Builds/en_feature_guids.json`）** + 去空格蓝图名匹配，全语言客户端 100% 精准按构筑选点！
-> - 内置全 28 套配装的 **推荐武器/护甲/植入物指引**，修复后台升级头像黄标残留，并原生支持 **[rt-planner.pages.dev](https://rt-planner.pages.dev/)** 配装代码离线导入！
+> **v2.0.0 重磅大版本新功能 / MAJOR UPDATE v2.0.0 — 一键智能分装上线！**
+> - **全新「一键智能分装（Smart Auto-Equip）」**：在 `Ctrl + F10` 面板第 5 区一键根据角色流派与仓库存货自动分配主/副武器栏、护甲与全部饰品（**绝不碰植入物、消耗品、货舱与光环装置等诅咒件**）！
+> - **首发 6 人组优先 + 冲突按最强契合度分配 + 替补席顺延**：内置 281 件经游戏校验的论坛毕业神器清单（`Builds/gear_profiles.json`），撞神器时谁收益最高先给谁，第二轮自动用剩余库存武装替补席；支持「跳过主角 / 含主角」、「仅补空槽」以及 **一键撤回上次分装（Undo）**！
+> - 完整保留全部 `v1.3.x` 核心能力：全语言 1,208 条精准蓝图 GUID 匹配、`rt-planner.pages.dev` 代码离线导入、全 28 套配装推荐与百宝袋防卡死保护！
 >
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v1.3.1)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.0.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -46,12 +47,12 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_1.3.1.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.0.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-   确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json`、`Builds\en_feature_guids.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
+   确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json`、`Builds\gear_profiles.json`、`Builds\en_feature_guids.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
 3. 启动游戏并读取存档，按 **`Ctrl + F10`** 即可配置和使用（与 ToyBox 完全兼容）。
 
 ### 导入 `rt-planner.pages.dev` 配装代码教程（v1.1.0）
@@ -181,7 +182,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-> **CRITICAL FIX in v1.3.0 (All Non-English Clients!)**: Fixed a major localization bug where non-English game clients (`zhCN`, `ruRU`, `deDE`, `frFR`, `jaJP`, `esES`, `trTR`) had `LocalizationManager.BackupPack == null`, causing multi-word English talent/ability names in `builds.json` (like Cassia's *Point of Curiosity*, *Where It Hurts*, *Psyker Minoris*, etc.) to fall through! Now bundles a complete **1,208-feature exact GUID index (`Builds/en_feature_guids.json`)** + space-insensitive Blueprint matching for 100% identical build accuracy across every language!
+> **MAJOR UPDATE v2.0.0 — Smart One-Click Auto-Equip!** Equip your **Active 6 starting party first** (resolving BiS unique conflicts by meta synergy across 281 verified BiS items in `Builds/gear_profiles.json`) and automatically arm your **Bench** with leftover stash gear — covers Primary & Secondary weapon sets, armor, and all accessories while **strictly excluding Implants, QuickSlots, Cargo, and cursed items like the Halo Device**, complete with one-click **Undo**! Plus all-language 1,208-feature exact GUID matching and direct **[rt-planner.pages.dev](https://rt-planner.pages.dev/)** build code import!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod that eliminates late-game level-up fatigue with **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, customizable JSON profiles, and ToyBox-safe anti-softlock protection.
 
@@ -213,12 +214,12 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0 / Base Game + DLC1 *Void Shadows* +
 
 ### Installation
 
-1. Download `AutoLevelUpPro_1.3.1.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.0.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-   Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, `Builds\en_feature_guids.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
+   Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, `Builds\gear_profiles.json`, `Builds\en_feature_guids.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
 3. Launch the game and press **`Ctrl + F10`** to open the mod menu. Fully compatible with ToyBox.
 
 ### Importing `rt-planner.pages.dev` Build Codes (v1.1.0)

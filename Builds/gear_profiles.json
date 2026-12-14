@@ -1,0 +1,806 @@
+{
+  "Version": "2.0.0",
+  "ForbiddenItemSubstrings": [
+    "HaloDevice",
+    "Unlootable",
+    "Cutscene",
+    "Test_"
+  ],
+  "Profiles": {
+    "pc_noble_archmilitant": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "SwordAndPistol",
+      "SecondaryWeaponStyle": "HeavyBolter",
+      "RolePriority": 95,
+      "StatKeywords": [
+        "Bolter",
+        "Power",
+        "Sword",
+        "Pistol",
+        "Parry",
+        "Crit",
+        "Ballistic",
+        "Recoil",
+        "Tactician",
+        "Noble",
+        "Chrono",
+        "Armour"
+      ],
+      "BisItems": [
+        "BlessedBolterCasing_Item",
+        "PairHolster_Item",
+        "RecoilGloves_Item",
+        "DragonScalePowerArmour_Item",
+        "PowerClaymoreCH04Unique_Item",
+        "PowerClaymoreFaith_Item",
+        "FencingBoots_Item",
+        "TempestusCarapaceEliteBackPack_Item",
+        "TacticalBackpack_Item",
+        "SwashbucklerCloak_Item",
+        "LeadingAquilaPendant_Item",
+        "SoldiersAquilaPendant_Item"
+      ]
+    },
+    "pc_pyro_executioner": {
+      "ArmorPreference": "Psyker",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "PsykerStaff",
+      "RolePriority": 100,
+      "StatKeywords": [
+        "Psyker",
+        "Pyro",
+        "Warp",
+        "Bleed",
+        "DeathCult",
+        "ForceSword",
+        "Dodge",
+        "Medicae",
+        "Crit",
+        "Fencing",
+        "Parry"
+      ],
+      "BisItems": [
+        "PsykerTempestusCarapace_Item",
+        "GhostHelm_Item",
+        "StarmistScarf_Item",
+        "PyromancersStaff_Item",
+        "ForceSwordCH4Unique1_Item",
+        "ForceSwordCH4Unique2_Item",
+        "AncientForceSword_Item",
+        "DeathCultSwordCH4Unique1_Item",
+        "DeathCultPowerBladeUnique_Item",
+        "FencingBoots_Item",
+        "BattlePsykerBoots_Item",
+        "PsykerBoots_Item",
+        "SpiritDrape_Item",
+        "WarpConductorGloves_Item"
+      ]
+    },
+    "pc_officer_strategist": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "PistolOrSniper",
+      "SecondaryWeaponStyle": "PsykerStaff",
+      "RolePriority": 98,
+      "StatKeywords": [
+        "Chrono",
+        "Officer",
+        "Resolve",
+        "Aquila",
+        "Focus",
+        "Noble",
+        "Tactical",
+        "Dodge",
+        "Fellowship",
+        "Strategist"
+      ],
+      "BisItems": [
+        "CommandersChrono_Item",
+        "ArcheotechChrono_Item",
+        "JewelEncrustedChrono_Item",
+        "FocusIncense_Item",
+        "LeadingAquilaPendant_Item",
+        "BurntAquilaPendant_Item",
+        "TacticalBackpack_Item",
+        "StarmistScarf_Item",
+        "SpiritDrape_Item",
+        "EliteBlastPistol_Item",
+        "DesolationBlastPistol_Item"
+      ]
+    },
+    "pc_operative_assassin": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "DualMelee",
+      "RolePriority": 95,
+      "StatKeywords": [
+        "Sniper",
+        "Marksman",
+        "Camo",
+        "Assassin",
+        "Dodge",
+        "Crit",
+        "Deadshot",
+        "Perception",
+        "Rifle"
+      ],
+      "BisItems": [
+        "CamoCloak_Item",
+        "SniperGloves_Item",
+        "EliteMarksmanGloves_Item",
+        "DeadshotSplinterRifle_Item",
+        "MarksmanRifle_Item",
+        "FencingBodyglove_Item",
+        "InertiaBoots_Item",
+        "GhostHelm_Item"
+      ]
+    },
+    "pc_psyker_nuker": {
+      "ArmorPreference": "Psyker",
+      "PrimaryWeaponStyle": "PsykerStaff",
+      "SecondaryWeaponStyle": "ForceSword",
+      "RolePriority": 100,
+      "StatKeywords": [
+        "Psyker",
+        "Sanctic",
+        "Pyro",
+        "Telepath",
+        "Warp",
+        "Resolve",
+        "Willpower",
+        "Spirit",
+        "Staff"
+      ],
+      "BisItems": [
+        "SanctifiedStaff_Item",
+        "PyromancersStaff_Item",
+        "TelepathsStaff_Item",
+        "PsykerTempestusCarapace_Item",
+        "GhostHelm_Item",
+        "StarmistScarf_Item",
+        "WarpConductorGloves_Item",
+        "SpiritDrape_Item",
+        "BattlePsykerBoots_Item",
+        "PsykerBoots_Item",
+        "LeadingAquilaPendant_Item",
+        "FocusIncense_Item",
+        "Miraculist_Sanctic_Amulet_Item",
+        "Miraculist_Pyromancy_Amulet_Item"
+      ]
+    },
+    "AbelardCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "TwoHandedMelee",
+      "SecondaryWeaponStyle": "SwordAndShield",
+      "RolePriority": 96,
+      "StatKeywords": [
+        "Malpian",
+        "Fencing",
+        "Parry",
+        "Heavy",
+        "Power",
+        "Thunder",
+        "Hammer",
+        "Swashbuckler",
+        "Iron",
+        "Vanguard",
+        "Armour"
+      ],
+      "BisItems": [
+        "MalpianShroud_Item",
+        "FencingBoots_Item",
+        "DragonScalePowerArmour_Item",
+        "RoaringThunder_ThunderHammer_Item",
+        "ThunderHammerCognatius_Item",
+        "ThunderHammerT2CH4_Item",
+        "PowerClaymoreCH04Unique_Item",
+        "PowerClaymoreFaith_Item",
+        "SwashbucklerCloak_Item",
+        "IronCape_Item",
+        "ParryingGloves_Item",
+        "TempestusCarapace4_Item"
+      ]
+    },
+    "ArgentaCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "HeavyBolter",
+      "SecondaryWeaponStyle": "FlamerOrMelta",
+      "RolePriority": 98,
+      "StatKeywords": [
+        "Bolter",
+        "Heavy",
+        "Recoil",
+        "Sororitas",
+        "Flamer",
+        "Tempestus",
+        "Ammo",
+        "Soldier",
+        "Ballistic"
+      ],
+      "BisItems": [
+        "BlessedBolterCasing_Item",
+        "DLC3_DL_Sororitas_HeavyBolter_Item",
+        "SarragusHeavyBolter_Item",
+        "HeavyBolter_Item",
+        "SororitasPowerArmourFury_Item",
+        "SororitasPowerArmourFire_Item",
+        "DLC3_DL_Sororitas_Armor_Item",
+        "RecoilGloves_Item",
+        "TempestusCarapaceEliteBackPack_Item",
+        "TempestusCarapaceEliteGloves_Item",
+        "JudexHeavyFlamer_Item",
+        "FlamerCH05Unique_Item",
+        "SoldiersAquilaPendant_Item"
+      ]
+    },
+    "CassiaCompanion": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "NavigatorStaff",
+      "SecondaryWeaponStyle": "NavigatorStaff",
+      "RolePriority": 100,
+      "StatKeywords": [
+        "Chrono",
+        "Navigator",
+        "Starmist",
+        "Willpower",
+        "Perception",
+        "Dodge",
+        "Spirit",
+        "Focus",
+        "Warp",
+        "Staff"
+      ],
+      "BisItems": [
+        "CommandersChrono_Item",
+        "StarmistScarf_Item",
+        "FocusIncense_Item",
+        "SpiritDrape_Item",
+        "LeadingAquilaPendant_Item",
+        "ArcheotechChrono_Item",
+        "FencingBodyglove_Item",
+        "InertiaBoots_Item"
+      ]
+    },
+    "IdiraCompanion": {
+      "ArmorPreference": "Psyker",
+      "PrimaryWeaponStyle": "PsykerStaff",
+      "SecondaryWeaponStyle": "Sniper",
+      "RolePriority": 94,
+      "StatKeywords": [
+        "Warp",
+        "Psyker",
+        "Telepath",
+        "Divin",
+        "Ghost",
+        "Spirit",
+        "Willpower",
+        "Intelligence",
+        "Staff"
+      ],
+      "BisItems": [
+        "WarpConductorGloves_Item",
+        "TelepathsStaff_Item",
+        "DivinersStaff_Item",
+        "GhostHelm_Item",
+        "PsykerTempestusCarapace_Item",
+        "SpiritDrape_Item",
+        "PsykerBoots_Item",
+        "BattlePsykerBoots_Item",
+        "StarmistScarf_Item",
+        "Miraculist_Warp_Amulet_Item",
+        "Miraculist_Divination_Amulet_Item"
+      ]
+    },
+    "PascalCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "Plasma",
+      "SecondaryWeaponStyle": "ArcOrPlasma",
+      "RolePriority": 92,
+      "StatKeywords": [
+        "Plasma",
+        "Overcharge",
+        "Arc",
+        "Omnissian",
+        "Mechanicus",
+        "Intelligence",
+        "Ballistic",
+        "Tactical"
+      ],
+      "BisItems": [
+        "PlasmaRifleCH05Unique_Item",
+        "PlasmaRifleDLC3Unique_Item",
+        "PlasmaRifleCH4Unique_Item",
+        "PlasmaRifleCH4Unique2_Item",
+        "PlasmaRifleUniqueCh3_Item",
+        "OverchargeGloves_Item",
+        "OmnissianHolySymbol_Item",
+        "ArcRifleCH4Unique_Item",
+        "ArcRifleUniqueCh4V1_Item",
+        "TacticalBackpack_Item"
+      ]
+    },
+    "HeinrixCompanion": {
+      "ArmorPreference": "Psyker",
+      "PrimaryWeaponStyle": "ForceSword",
+      "SecondaryWeaponStyle": "PsykerStaff",
+      "RolePriority": 96,
+      "StatKeywords": [
+        "ForceSword",
+        "Psyker",
+        "Sanctic",
+        "Biomancer",
+        "Fencing",
+        "Parry",
+        "Melee",
+        "Malpian",
+        "BattlePsyker"
+      ],
+      "BisItems": [
+        "AncientForceSword_Item",
+        "ForceSwordCH4Unique1_Item",
+        "ForceSwordCH4Unique2_Item",
+        "ForceSwordCH4Unique3_Item",
+        "ForceSwordCH4Unique4_Item",
+        "ForceSwordCH3Unique1_Item",
+        "ForceSwordCH2Unique1_Item",
+        "BiomancersStaff_Item",
+        "SanctifiedStaff_Item",
+        "PsykerTempestusCarapace_Item",
+        "BattlePsykerBoots_Item",
+        "FencingBoots_Item",
+        "ParryingGloves_Item",
+        "SwashbucklerCloak_Item",
+        "Miraculist_Sanctic_Amulet_Item"
+      ]
+    },
+    "JaeCompanion": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "DualPistol",
+      "SecondaryWeaponStyle": "PistolOrSniper",
+      "RolePriority": 93,
+      "StatKeywords": [
+        "Holster",
+        "Pistol",
+        "BlastPistol",
+        "Dodge",
+        "Fellowship",
+        "Resolve",
+        "Officer",
+        "Chrono",
+        "Aquila"
+      ],
+      "BisItems": [
+        "PairHolster_Item",
+        "EliteBlastPistol_Item",
+        "DesolationBlastPistol_Item",
+        "BlastPistolT2CH03_Item",
+        "BlastPistol_Item",
+        "DeadShotStubRevolver_Item",
+        "DaredevilAutopistol_Item",
+        "JewelEncrustedChrono_Item",
+        "LeadingAquilaPendant_Item",
+        "InertiaBoots_Item",
+        "FencingBodyglove_Item"
+      ]
+    },
+    "YrlietCompanion": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "Sniper",
+      "RolePriority": 95,
+      "StatKeywords": [
+        "Aeldari",
+        "Sniper",
+        "Camo",
+        "Marksman",
+        "LongRifle",
+        "Dodge",
+        "Perception",
+        "Crit"
+      ],
+      "BisItems": [
+        "CamoCloak_Item",
+        "SniperGloves_Item",
+        "EliteMarksmanGloves_Item",
+        "AeldariScout_LongRifle_Item",
+        "DeadshotSplinterRifle_Item",
+        "MarksmanRifle_Item",
+        "InertiaBoots_Item"
+      ]
+    },
+    "UlfarCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "AstartesBolterAndMelee",
+      "SecondaryWeaponStyle": "HeavyBolter",
+      "RolePriority": 94,
+      "StatKeywords": [
+        "Astartes",
+        "Bolter",
+        "Chainsword",
+        "ChainAxe",
+        "Iron",
+        "Heavy",
+        "Recoil",
+        "Strength"
+      ],
+      "BisItems": [
+        "ThroatseekerAstartesPowerArmour_Item",
+        "AnnihilatorAstartesBolter_Item",
+        "OneAndDoneAstartesBolter_Item",
+        "AstartesStormBolter_Item",
+        "AstartesBolter_Item",
+        "DLC4_BloodAngels_AstartesChainsword_Item",
+        "NullifyingAstartesChainsword_Item",
+        "AstartesXenophaseSword_Item",
+        "AstartesPowerSword_Item",
+        "AstartesChainAxeT2_Item",
+        "AstartesChainswordT2_Item",
+        "IronCape_Item",
+        "RecoilGloves_Item"
+      ]
+    },
+    "MarazhaiCompanion": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "DualMelee",
+      "RolePriority": 93,
+      "StatKeywords": [
+        "Drukhari",
+        "Klaive",
+        "Venom",
+        "Bleed",
+        "Dodge",
+        "Fencing",
+        "Assassin",
+        "Crit",
+        "Camo"
+      ],
+      "BisItems": [
+        "DrukhariKlaiveUniqueCh5_Item",
+        "DrukhariKlaiveUniqueCH04_Item",
+        "DrukhariKlaiveUniqueCh4V2_Item",
+        "DrukhariVenomBladeUniqueCh5_Item",
+        "DrukhariVenomBladeUniqueCh4V1_Item",
+        "DrukhariVenomBladeUniqueCh4V2_Item",
+        "Bloodletter_DrukhariKlaive_Item",
+        "DrukhariPowerSword_Item",
+        "FencingBoots_Item",
+        "CamoCloak_Item",
+        "InertiaBoots_Item"
+      ]
+    },
+    "KibellahCompanion": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 99,
+      "StatKeywords": [
+        "DeathCult",
+        "Kibellah",
+        "Bleed",
+        "Fencing",
+        "Dodge",
+        "Sword",
+        "Blade",
+        "Medicae",
+        "Parry",
+        "Crit"
+      ],
+      "BisItems": [
+        "DLC4_Kibellah_Insanity_Boots_Item",
+        "ArmorOfDeathCultChampion_Item",
+        "ReapersDeathCultArmour_Item",
+        "SanctifiedDeathCultArmour_Item",
+        "EliteDeathCultArmour_Item",
+        "ImpovedDeathCultBreastplate_Item",
+        "DeathCultBreastplate_Item",
+        "DeathCultArmour_Item",
+        "DeathCultSwordCH4Unique1_Item",
+        "DeathCultSwordCH4Unique2_Item",
+        "DeathCultPowerBladeUnique_Item",
+        "DeathCultPowerBladeUnique1_Item",
+        "DeathCultSwordCH2Unique_Item",
+        "DeathCultBladeUnique1_Item",
+        "DeathCultKnifeUnique_Item",
+        "FencingBoots_Item",
+        "ParryingGloves_Item",
+        "SwashbucklerCloak_Item",
+        "FencingBodyglove_Item"
+      ]
+    },
+    "SolomorneCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "ShotgunAndShield",
+      "SecondaryWeaponStyle": "ShotgunAndShield",
+      "RolePriority": 94,
+      "StatKeywords": [
+        "Arbites",
+        "Shotgun",
+        "Foehammer",
+        "Shield",
+        "Heavy",
+        "Recoil",
+        "Iron",
+        "Armour"
+      ],
+      "BisItems": [
+        "Solomorne_Shotgun_Item",
+        "Solomorne_Foehammer_Item",
+        "ArbitesFoehammer_Item",
+        "BloodyVigilFoehammer_Item",
+        "RuinFoehammer_Item",
+        "ShotgunCH04Unique_Item",
+        "ShotgunDLC2CH4T2_Item",
+        "FinalChordShotgun_Item",
+        "CrescendoShotgun_Item",
+        "FullAutoShotgun_Item",
+        "Krieg_ShotgunCh4_Item",
+        "DLC3_DL_Arbites_Shield_Item",
+        "ArbitesMarshallHelmet_Item",
+        "ArbitesHelmet_Item",
+        "ArbitesArmour_Item",
+        "ArbitesHeavyArmourCommon_Item",
+        "DLC3_DL_Arbites_StandartArmour_Item",
+        "RecoilGloves_Item",
+        "IronCape_Item"
+      ]
+    },
+    "StellaCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "FlamerOrMelta",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 96,
+      "StatKeywords": [
+        "Zealot",
+        "Miraculist",
+        "Flamer",
+        "Melta",
+        "Faith",
+        "Power",
+        "Heavy",
+        "Sororitas",
+        "Resolve"
+      ],
+      "BisItems": [
+        "DLC4_Zealot_Back_Ch4_Item",
+        "DLC4_Zealot_Boots_Ch4_Item",
+        "DLC4_Zealot_Gloves_Ch4_Item",
+        "DLC4_Zealot_Neck_Ch4_Item",
+        "DLC4_Zealot_Hat_Ch2_Item",
+        "DLC4_Zealot_Ring_Ch2_Item",
+        "DLC4_Zealot_Back_Ch2_Item",
+        "DLC4_Zealot_Boots_Ch2_Item",
+        "DLC4_Zealot_Gloves_Ch2_Item",
+        "DLC4_Zealot_Neck_Ch2_Item",
+        "ZealotCloak_Item",
+        "JudexHeavyFlamer_Item",
+        "FlamerCH05Unique_Item",
+        "MeltaCH4Unique_Item",
+        "PowerClaymoreFaith_Item",
+        "Miraculist_Sanctic_Amulet_Item",
+        "Miraculist_Sanctic_Ring_Ch4_Item",
+        "Miraculist_Pyromancy_Amulet_Item",
+        "Miraculist_Pyromancy_Ring_Ch4_Item",
+        "SororitasPowerArmourFire_Item",
+        "DragonScalePowerArmour_Item"
+      ]
+    },
+    "EogannCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "ArcOrPlasma",
+      "SecondaryWeaponStyle": "Plasma",
+      "RolePriority": 94,
+      "StatKeywords": [
+        "Manipulus",
+        "Arc",
+        "Plasma",
+        "ServoSkull",
+        "Omnissian",
+        "Mechanicus",
+        "Overcharge",
+        "Intelligence",
+        "Fellowship"
+      ],
+      "BisItems": [
+        "ManipulusHeadCh4_Item",
+        "ManipulusGlovesCh4_Item",
+        "ManipulusNeckCh4_Item",
+        "ManipulusRingCh4P1_Item",
+        "ManipulusRingCh4P2_Item",
+        "ManipulusHeadCh2_Item",
+        "ManipulusGlovesCh2_Item",
+        "ManipulusNeckCh2_Item",
+        "ManipulusRingCh2P1_Item",
+        "ManipulusRingCh2P2_Item",
+        "ArcRifleCH4Unique_Item",
+        "ArcRifleUniqueCh4V1_Item",
+        "DLC3_DL_Exalt117_ArcRifle_Item",
+        "DLC3_OP_Dogmatic_Technomat_ArcRifle_Item",
+        "PlasmaRifleDLC3Unique_Item",
+        "ServoSkullAntigraviticImpeller_Item",
+        "OverchargeGloves_Item",
+        "OmnissianHolySymbol_Item",
+        "TacticalBackpack_Item"
+      ]
+    },
+    "Chorda_Companion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "SwordAndPistol",
+      "SecondaryWeaponStyle": "Bolter",
+      "RolePriority": 88,
+      "StatKeywords": [
+        "Bolter",
+        "Power",
+        "Resolve",
+        "Aquila",
+        "Officer",
+        "Heavy",
+        "Faith"
+      ],
+      "BisItems": [
+        "LeadingAquilaPendant_Item",
+        "SoldiersAquilaPendant_Item",
+        "PowerClaymoreFaith_Item",
+        "BlessedBolterCasing_Item",
+        "DragonScalePowerArmour_Item"
+      ]
+    },
+    "Winterscale_Companion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "TwoHandedMelee",
+      "SecondaryWeaponStyle": "HeavyBolter",
+      "RolePriority": 88,
+      "StatKeywords": [
+        "Heavy",
+        "Power",
+        "Hammer",
+        "Axe",
+        "Malpian",
+        "Swashbuckler",
+        "Fencing",
+        "Iron"
+      ],
+      "BisItems": [
+        "DragonScalePowerArmour_Item",
+        "RoaringThunder_ThunderHammer_Item",
+        "PowerClaymoreCH04Unique_Item",
+        "MalpianShroud_Item",
+        "SwashbucklerCloak_Item",
+        "IronCape_Item",
+        "FencingBoots_Item"
+      ]
+    },
+    "UralonCompanion": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "AstartesBolterAndMelee",
+      "SecondaryWeaponStyle": "HeavyBolter",
+      "RolePriority": 88,
+      "StatKeywords": [
+        "Astartes",
+        "Chaos",
+        "Bolter",
+        "Resolve",
+        "Officer",
+        "Heavy"
+      ],
+      "BisItems": [
+        "DLC4_HeavyBolterChaos_Item",
+        "HeavyBolterChaos_Item",
+        "AstartesPowerSword_Item",
+        "AstartesChainAxeT2_Item",
+        "IronCape_Item"
+      ]
+    },
+    "FighterCareerPath": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "TwoHandedMelee",
+      "SecondaryWeaponStyle": "SwordAndShield",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "Power",
+        "Hammer",
+        "Sword",
+        "Parry",
+        "Fencing",
+        "Heavy",
+        "Iron"
+      ],
+      "BisItems": [
+        "FencingBoots_Item",
+        "SwashbucklerCloak_Item",
+        "IronCape_Item"
+      ]
+    },
+    "SoldierCareerPath": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "HeavyBolter",
+      "SecondaryWeaponStyle": "Bolter",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "Bolter",
+        "Heavy",
+        "Recoil",
+        "Ballistic",
+        "Tempestus"
+      ],
+      "BisItems": [
+        "RecoilGloves_Item",
+        "TempestusCarapaceEliteBackPack_Item"
+      ]
+    },
+    "LeaderCareerPath": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "PistolOrSniper",
+      "SecondaryWeaponStyle": "DualPistol",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "Officer",
+        "Resolve",
+        "Aquila",
+        "Chrono",
+        "Fellowship",
+        "Tactical"
+      ],
+      "BisItems": [
+        "LeadingAquilaPendant_Item",
+        "FocusIncense_Item",
+        "TacticalBackpack_Item"
+      ]
+    },
+    "AdeptCareerPath": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "Plasma",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "Sniper",
+        "Plasma",
+        "Marksman",
+        "Camo",
+        "Intelligence",
+        "Perception"
+      ],
+      "BisItems": [
+        "CamoCloak_Item",
+        "SniperGloves_Item",
+        "OverchargeGloves_Item"
+      ]
+    },
+    "ReaperCareerPath": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "DeathCult",
+        "Bleed",
+        "Dodge",
+        "Fencing",
+        "Sword",
+        "Blade"
+      ],
+      "BisItems": [
+        "FencingBoots_Item",
+        "FencingBodyglove_Item",
+        "ParryingGloves_Item"
+      ]
+    },
+    "Zealot_CareerPath": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "FlamerOrMelta",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 80,
+      "StatKeywords": [
+        "Zealot",
+        "Flamer",
+        "Melta",
+        "Faith",
+        "Heavy",
+        "Power"
+      ],
+      "BisItems": [
+        "ZealotCloak_Item",
+        "JudexHeavyFlamer_Item"
+      ]
+    }
+  }
+}

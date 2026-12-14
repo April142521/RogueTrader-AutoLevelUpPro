@@ -30,6 +30,12 @@ namespace AutoLevelUpPro
         private static string _plannerStatusZh = "";
         private static bool _plannerStatusError;
         private static string _expandedGearUnitGuid = "";
+        private static bool _equipIncludeBench = true;
+        private static bool _equipFillEmptyOnly = false;
+        private static bool _showEquipLogs = false;
+        private static string _equipStatusEn = "";
+        private static string _equipStatusZh = "";
+        private static bool _equipStatusError = false;
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -39,6 +45,7 @@ namespace AutoLevelUpPro
 
             LoadSettings();
             BuildMatcher.Initialize(modEntry.Path);
+            AutoEquipEngine.Initialize(modEntry.Path);
 
             modEntry.OnToggle = OnToggle;
             modEntry.OnUnload = OnUnload;
@@ -154,8 +161,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Meta Builds v1.3.1</b> (Base + DLC1-DLC4 + rt-planner + Gear Tips)",
-                "<b>智能自动加点与强力配装 v1.3.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 装备/植入物推荐）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v2.0.0</b> (DLC1-DLC4 + rt-planner + Auto-Equip)",
+                "<b>智能自动加点与一键分装 v2.0.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 一键分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -385,6 +392,7 @@ namespace AutoLevelUpPro
                 if (GUILayout.Button(UiText.T("Reload Builds", "重新加载配装"), GUILayout.ExpandWidth(false)))
                 {
                     BuildMatcher.ReloadDatabase();
+                    AutoEquipEngine.ReloadGearDatabase();
                 }
                 GUILayout.EndHorizontal();
 
@@ -455,6 +463,19 @@ namespace AutoLevelUpPro
                         }
                     }
 
+                    if (!u.IsPet || (u.Body != null && u.Body.PetProtocol != null))
+                    {
+                        if (GUILayout.Button(UiText.T("Equip", "分装"), GUILayout.ExpandWidth(false)))
+                        {
+                            string eEn;
+                            string eZh;
+                            bool ok = AutoEquipEngine.AutoEquipSingleUnit(u, _equipFillEmptyOnly, out eEn, out eZh);
+                            _equipStatusEn = eEn;
+                            _equipStatusZh = eZh;
+                            _equipStatusError = !ok;
+                        }
+                    }
+
                     GUI.enabled = pending > 0;
                     if (GUILayout.Button(UiText.T("+Tier", "升本阶"), GUILayout.ExpandWidth(false)))
                     {
@@ -490,9 +511,116 @@ namespace AutoLevelUpPro
             }
             GUILayout.EndVertical();
 
+            GUILayout.Space(8f);
+
+            // Section 5: Smart One-Click Auto-Equip (Active 6 Priority + Bench + Undo, Excludes Implants!)
+            GUILayout.BeginVertical(GUI.skin.box);
+            GUILayout.Label(UiText.T(
+                "<b>5. Smart Auto-Equip (Active 6 Priority + Bench, Excludes Implants)</b>",
+                "<b>5. 一键智能分装（首发 6 人组优先 + 替补顺延，绝不碰植入物）</b>"));
+
+            if (!inGame)
+            {
+                GUILayout.Label(UiText.T(
+                    "Load a save game to auto-equip gear from your shared stash.",
+                    "请先读取存档以从共享仓库自动分配装备。"));
+            }
+            else
+            {
+                GUIStyle eqHintStyle = new GUIStyle(GUI.skin.label);
+                eqHintStyle.wordWrap = true;
+                GUILayout.Label("<color=#bbbbbb>" + UiText.T(
+                    "Resolves BiS conflicts by meta synergy (Active 6 + Pets first, then Bench). Supports Familiar PetProtocols; strictly skips Implants/QuickSlots/Cargo/Halo Device.",
+                    "按论坛最强契合度解决神器冲突（首发 6 人组+使魔优先，第二轮替补席分剩余装备）；支持给生化獒犬/渡鸦/伺服颅骨/猎鹰自动装协议芯片，绝不碰植入物/消耗品/货舱/光环装置。") + "</color>", eqHintStyle);
+
+                GUILayout.BeginHorizontal();
+                _equipIncludeBench = GUILayout.Toggle(
+                    _equipIncludeBench,
+                    UiText.T(" Also equip Bench with remaining stash gear", " 替补席顺延分配仓库剩余装备"),
+                    GUILayout.ExpandWidth(false));
+                GUILayout.Space(12f);
+                _equipFillEmptyOnly = GUILayout.Toggle(
+                    _equipFillEmptyOnly,
+                    UiText.T(" Fill empty slots only (keep current gear)", " 仅补空槽（不替换身上现有装备）"),
+                    GUILayout.ExpandWidth(false));
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button(UiText.T("Auto-Equip Companions (Skip PC)", "一键分装队友（跳过主角）"), GUILayout.ExpandWidth(true)))
+                {
+                    string eEn;
+                    string eZh;
+                    bool ok = AutoEquipEngine.AutoEquipParty(false, _equipIncludeBench, _equipFillEmptyOnly, out eEn, out eZh);
+                    _equipStatusEn = eEn;
+                    _equipStatusZh = eZh;
+                    _equipStatusError = !ok;
+                }
+                if (GUILayout.Button(UiText.T("Auto-Equip ENTIRE Party (Incl. PC)", "一键分装全队（含主角）"), GUILayout.ExpandWidth(true)))
+                {
+                    string eEn;
+                    string eZh;
+                    bool ok = AutoEquipEngine.AutoEquipParty(true, _equipIncludeBench, _equipFillEmptyOnly, out eEn, out eZh);
+                    _equipStatusEn = eEn;
+                    _equipStatusZh = eZh;
+                    _equipStatusError = !ok;
+                }
+                GUI.enabled = AutoEquipEngine.CanUndo;
+                if (GUILayout.Button(UiText.T("Undo Last Equip", "撤回上次分装"), GUILayout.ExpandWidth(false)))
+                {
+                    string uEn;
+                    string uZh;
+                    bool ok = AutoEquipEngine.UndoLastAutoEquip(out uEn, out uZh);
+                    _equipStatusEn = uEn;
+                    _equipStatusZh = uZh;
+                    _equipStatusError = !ok;
+                }
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+
+                if (!string.IsNullOrEmpty(_equipStatusEn) || !string.IsNullOrEmpty(_equipStatusZh))
+                {
+                    GUIStyle eqStatusStyle = new GUIStyle(GUI.skin.label);
+                    eqStatusStyle.wordWrap = true;
+                    string msg = zh ? _equipStatusZh : _equipStatusEn;
+                    string colorTag = _equipStatusError ? "<color=#ff6666>" : "<color=#66ee88>";
+                    GUILayout.Label(colorTag + msg + "</color>", eqStatusStyle);
+                }
+
+                GUILayout.BeginHorizontal();
+                _showEquipLogs = GUILayout.Toggle(_showEquipLogs, UiText.T(
+                    string.Format(" Show Auto-Equip Swap Log ({0})", AutoEquipEngine.RecentLogs.Count),
+                    string.Format(" 查看换装明细日志 ({0})", AutoEquipEngine.RecentLogs.Count)));
+                if (_showEquipLogs && GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.ExpandWidth(false)))
+                {
+                    AutoEquipEngine.ClearLogs();
+                }
+                GUILayout.EndHorizontal();
+
+                if (_showEquipLogs)
+                {
+                    GUILayout.BeginVertical(GUI.skin.box);
+                    if (AutoEquipEngine.RecentLogs.Count == 0)
+                    {
+                        GUILayout.Label(UiText.T("(No gear swaps logged yet)", "（暂无换装记录）"));
+                    }
+                    else
+                    {
+                        GUIStyle eqLogStyle = new GUIStyle(GUI.skin.label);
+                        eqLogStyle.wordWrap = true;
+                        int maxShow = Math.Min(25, AutoEquipEngine.RecentLogs.Count);
+                        for (int i = 0; i < maxShow; i++)
+                        {
+                            GUILayout.Label(AutoEquipEngine.RecentLogs[i], eqLogStyle);
+                        }
+                    }
+                    GUILayout.EndVertical();
+                }
+            }
+            GUILayout.EndVertical();
+
             GUILayout.Space(6f);
 
-            // Section 4: Recent Auto-Level Logs
+            // Section 6: Recent Auto-Level Logs
             GUILayout.BeginHorizontal();
             _showLogs = GUILayout.Toggle(_showLogs, UiText.T(
                 string.Format(" Show Auto-Level Log ({0})", LevelUpEngine.RecentLogs.Count),
@@ -526,8 +654,8 @@ namespace AutoLevelUpPro
             GUIStyle pathStyle = new GUIStyle(GUI.skin.label);
             pathStyle.wordWrap = true;
             GUILayout.Label(UiText.T(
-                "Custom builds: " + BuildMatcher.GetBuildsJsonPath() + " | Imported: " + BuildMatcher.GetImportedJsonPath(),
-                "内置配装路径: " + BuildMatcher.GetBuildsJsonPath() + " | 已导入配装: " + BuildMatcher.GetImportedJsonPath()), pathStyle);
+                "Builds: " + BuildMatcher.GetBuildsJsonPath() + " | Gear: " + AutoEquipEngine.GetGearJsonPath() + " | Imported: " + BuildMatcher.GetImportedJsonPath(),
+                "加点配装: " + BuildMatcher.GetBuildsJsonPath() + " | 分装配置: " + AutoEquipEngine.GetGearJsonPath() + " | 已导入: " + BuildMatcher.GetImportedJsonPath()), pathStyle);
 
             GUILayout.EndVertical();
         }

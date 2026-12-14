@@ -22,6 +22,7 @@ $refs = @(
     "$gameManaged\RogueTrader.SharedTypes.dll",
     "$gameManaged\LocalizationShared.dll",
     "$gameManaged\Kingmaker.Localization.Enums.dll",
+    "$gameManaged\Kingmaker.Enums.dll",
     "$gameManaged\Kingmaker.Blueprints.Base.dll",
     "$gameManaged\Kingmaker.Blueprints.JsonSystem.Hepers.dll",
     "$gameManaged\Kingmaker.UI.Models.Tooltip.Base.dll",
@@ -78,6 +79,9 @@ if (Test-Path (Join-Path $projectDir "Builds\rt_planner_map.json")) {
 if (Test-Path (Join-Path $projectDir "Builds\en_feature_guids.json")) {
     Copy-Item (Join-Path $projectDir "Builds\en_feature_guids.json") (Join-Path $distDir "Builds\en_feature_guids.json") -Force
 }
+if (Test-Path (Join-Path $projectDir "Builds\gear_profiles.json")) {
+    Copy-Item (Join-Path $projectDir "Builds\gear_profiles.json") (Join-Path $distDir "Builds\gear_profiles.json") -Force
+}
 if (Test-Path (Join-Path $projectDir "README.md")) {
     Copy-Item (Join-Path $projectDir "README.md") (Join-Path $distDir "README.md") -Force
 }
@@ -105,7 +109,7 @@ if ($null -ne $savedImported) {
 }
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.3.1.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_2.0.0.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null
