@@ -1,5 +1,5 @@
 {
-  "Version": "1.3.0",
+  "Version": "1.3.1",
   "PcBuilds": [
     {
       "Id": "pc_noble_archmilitant",
@@ -46,6 +46,9 @@
       ],
       "PriorityFeatures": [
         "Wildfire",
+        "Heavy Armour Proficiency",
+        "Swift Movements",
+        "Combat Master",
         "Confident Approach",
         "Reckless Rush",
         "Devastating Attack",
@@ -504,6 +507,12 @@
         "Unyielding Beacon",
         "Beacon of Might",
         "Heavy Armour Proficiency",
+        "Swift Movements",
+        "Combat Master",
+        "Duelling Mastery",
+        "Fleet Combat Training",
+        "Get off Me!",
+        "Ready to Serve",
         "Power Armour Proficiency",
         "Thick Skin",
         "Hardened Scars",
@@ -559,6 +568,10 @@
       ],
       "PriorityFeatures": [
         "Rapid Fire",
+        "Heavy Armour Proficiency",
+        "It Will Not Die",
+        "Swift Movements",
+        "Demolition Engineer",
         "Concentrated Fire",
         "Revel in Slaughter",
         "Dash",
@@ -775,6 +788,8 @@
       ],
       "PriorityFeatures": [
         "Tactical Knowledge",
+        "Plasma Weapon Expert",
+        "It Will Not Die",
         "Tide of Excellence",
         "Precise Attack",
         "Expose Weakness",
@@ -849,6 +864,10 @@
         "Psyker Majoris",
         "Psyker Terminus",
         "Psyker Extremis",
+        "It Will Not Die",
+        "Swift Movements",
+        "Combat Master",
+        "Duelling Mastery",
         "Iron Arm",
         "Warp Speed",
         "Word of the Emperor",
@@ -1052,6 +1071,8 @@
       ],
       "PriorityFeatures": [
         "Wildfire",
+        "Swift Movements",
+        "Combat Master",
         "Confident Approach",
         "Reckless Rush",
         "Devastating Attack",
@@ -1254,6 +1275,9 @@
       ],
       "PriorityFeatures": [
         "Rapid Fire",
+        "It Will Not Die",
+        "Swift Movements",
+        "Combat Master",
         "Concentrated Fire",
         "Revel in Slaughter",
         "Dash",
@@ -1324,6 +1348,13 @@
         "SkillLoreWarp"
       ],
       "PriorityFeatures": [
+        "Thunderous Echo",
+        "Blessed Ardour",
+        "Heavy Armour Proficiency",
+        "It Will Not Die",
+        "Swift Movements",
+        "Combat Master",
+        "Unshakable Faith",
         "Miraculist_Talent_01_Feature",
         "Miraculist_Talent_02_Feature",
         "Miraculist_Talent_03_Feature",
@@ -1367,10 +1398,8 @@
         "Calm and Steady",
         "Flashfire",
         "Always Ready",
-        "Heavy Armour Proficiency",
         "Power Armour Proficiency",
         "Peak Condition",
-        "It Will Not Die",
         "Deathdealer",
         "Extermination",
         "Degraded Defence",
@@ -1386,8 +1415,8 @@
     },
     "EogannCompanion": {
       "Id": "eogunn_manipulus_strategist",
-      "NameEn": "Eogunn (DLC3) — Manipulus Grand Strategist / Overseer (Augment & Galvanic Commander)",
-      "NameZh": "伊奥贡（DLC3 操纵者）— 军官战略大师/监察官（电镀力场+磁轨长矛指挥官）",
+      "NameEn": "Eogunn (DLC3) — Manipulus Overseer (Servo-Skull Buffer)",
+      "NameZh": "伊奥贡（DLC3）— 操纵者监察官（伺服颅骨全队增幅）",
       "UnitGuids": [
         "2e5e746cc6d043ab8d395c67d07ac56b"
       ],
@@ -1395,9 +1424,9 @@
         "33725d84e95e4323ac46d8fbf899b250"
       ],
       "Tier2Careers": [
-        "a31b390cabe7464fbfd0e1ba53c4112f",
         "21b0fc8cfbe940ecbef0114d5d27b44a",
-        "604fa184d7d944c8ae5965f9700782b5"
+        "604fa184d7d944c8ae5965f9700782b5",
+        "a31b390cabe7464fbfd0e1ba53c4112f"
       ],
       "Tier3Careers": [
         "bcefe9c41c7841c9a99b1dbac1793025"
@@ -1420,6 +1449,10 @@
         "SkillMedicae"
       ],
       "PriorityFeatures": [
+        "Servo-Skull Swarm Proficiency",
+        "It Will Not Die",
+        "Swift Movements",
+        "Plasma Weapon Proficiency",
         "Manipulus_Talent01_Feature",
         "Manipulus_Talent02_Feature",
         "Manipulus_Talent03_Feature",
@@ -1461,8 +1494,10 @@
         "Strategist_Talent_CommandingStrategy_Feature",
         "Strategist_Talent_PerfectStrategy_Feature"
       ],
-      "GearTipsEn": "Weapons: Galvanic / Arc / Plasma Rifle + Manipulus Support Staff / Mechadendrites | Armor: Mechanicus Tech-Priest Medium/Heavy Armour | Accessories & Implants: Commander's Chrono (instant Grand Strategist zones), Galvanic/Overcharge Gloves, +INT/+FEL Mechanicus Visor & Servo-Augmetics.",
-      "GearTipsZh": "武器：电弧步枪/伽伐尼步枪/等离子枪 + 操纵者辅助法杖/机械触手｜护甲：机械教技术神甫中重甲｜饰品与植入物：指挥官怀表（战略大师开局秒铺战术区）、电弧/过载护手、加智力/社交的机械教目镜与伺服植入物。"
+      "GearTipsEn": "Weapons: Arc / Galvanic / Plasma Rifle + Manipulus Staff & Servo-Skull Swarm Familiar | Armor: Mechanicus Tech-Priest Medium/Heavy Armour | Accessories & Implants: Familiar-buffing Relics, Galvanic/Overcharge Gloves, +INT/+FEL Mechanicus Visor & Servo-Augmetics.",
+      "GearTipsZh": "武器：电弧步枪/伽伐尼步枪/等离子枪 + 操纵者辅助法杖与伺服颅骨集群使魔｜护甲：机械教技术神甫中重甲｜饰品与植入物：使魔强化圣物、电弧/过载护手、加智力/社交的机械教目镜与伺服植入物。",
+      "DescriptionEn": "Officer -> Overseer (Servo-Skull Swarm) / Master Tactician -> Exemplar. Broadcasts Manipulus and Officer buffs party-wide without clashing with Cassia's Grand Strategist zones.",
+      "DescriptionZh": "军官 → 监察官（伺服颅骨集群）/ 战术专家 → 典范。依托伺服颅骨一回合向全队群发操纵者与军官增益，避免与卡西娅的战略大师战术区冲突。"
     },
     "Chorda_Companion": {
       "Id": "chorda_tactician",
@@ -1547,6 +1582,9 @@
         "Reckless Strike",
         "Endure",
         "Wildfire",
+        "Swift Movements",
+        "Combat Master",
+        "Duelling Mastery",
         "Confident Approach",
         "Reckless Rush",
         "Devastating Attack",

@@ -105,7 +105,7 @@ if ($null -ne $savedImported) {
 }
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_1.3.0.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_1.3.1.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null
