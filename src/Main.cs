@@ -161,8 +161,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Smart Auto-Equip v2.0.0</b> (DLC1-DLC4 + rt-planner + Auto-Equip)",
-                "<b>智能自动加点与一键分装 v2.0.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 一键分装）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v2.0.1</b> (DLC1-DLC4 + rt-planner + Auto-Equip)",
+                "<b>智能自动加点与一键分装 v2.0.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 一键分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -412,8 +412,10 @@ namespace AutoLevelUpPro
                     int curLv = u.Progression.CharacterLevel;
                     int maxLv = u.Progression.ExperienceLevel;
                     int pending = Math.Max(0, maxLv - curLv);
-                    BuildProfile prof = BuildMatcher.ResolveProfileForUnit(u);
-                    string buildLabel = prof != null ? prof.GetDisplayName(zh) : "-";
+                    BuildProfile prof = u.IsPet ? null : BuildMatcher.ResolveProfileForUnit(u);
+                    string buildLabel = u.IsPet
+                        ? UiText.T("Familiar / Pet Auto-Level & PetProtocol", "机械宠物/使魔自动升级与协议芯片")
+                        : (prof != null ? prof.GetDisplayName(zh) : "-");
                     string unitGuid = LevelUpEngine.GetUnitIdentifierGuid(u);
                     bool hasOverride = !u.IsMainCharacter && BuildMatcher.HasCompanionOverride(u);
 
@@ -576,6 +578,27 @@ namespace AutoLevelUpPro
                 }
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
+
+                int hiddenNpcCount;
+                int hiddenItemCount;
+                AutoEquipEngine.CountHiddenNpcGear(out hiddenNpcCount, out hiddenItemCount);
+                if (hiddenNpcCount > 0 && hiddenItemCount > 0)
+                {
+                    GUILayout.BeginHorizontal();
+                    string recoverLabel = zh
+                        ? string.Format("找回离队/临时 NPC 身上的装备（检测到 {0} 名隐藏 NPC 共 {1} 件，v2.0.0 误吞急救）", hiddenNpcCount, hiddenItemCount)
+                        : string.Format("Recover Gear from Ex/Temp NPCs ({0} hidden NPCs, {1} items - v2.0.0 fix)", hiddenNpcCount, hiddenItemCount);
+                    if (GUILayout.Button(recoverLabel, GUILayout.ExpandWidth(true)))
+                    {
+                        string rEn;
+                        string rZh;
+                        bool ok = AutoEquipEngine.RecoverGearFromHiddenNpcs(out rEn, out rZh);
+                        _equipStatusEn = rEn;
+                        _equipStatusZh = rZh;
+                        _equipStatusError = !ok;
+                    }
+                    GUILayout.EndHorizontal();
+                }
 
                 if (!string.IsNullOrEmpty(_equipStatusEn) || !string.IsNullOrEmpty(_equipStatusZh))
                 {

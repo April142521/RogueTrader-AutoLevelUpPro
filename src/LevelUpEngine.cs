@@ -10,9 +10,11 @@ using Kingmaker.GameModes;
 using Kingmaker.PubSubSystem;
 using Kingmaker.PubSubSystem.Core;
 using Kingmaker.UnitLogic;
+using Kingmaker.UnitLogic.FactLogic;
 using Kingmaker.UnitLogic.Levelup;
 using Kingmaker.UnitLogic.Levelup.Selections;
 using Kingmaker.UnitLogic.Levelup.Selections.Feature;
+using Kingmaker.UnitLogic.Parts;
 using Kingmaker.UnitLogic.Progression.Paths;
 using UnityEngine;
 
@@ -165,6 +167,72 @@ namespace AutoLevelUpPro
             }
         }
 
+        public static bool IsRealManageableUnit(BaseUnitEntity u)
+        {
+            return IsRealManageableUnitInternal(u, 0);
+        }
+
+        private static bool IsRealManageableUnitInternal(BaseUnitEntity u, int depth)
+        {
+            if (u == null || depth > 3) return false;
+            try
+            {
+                if (u.IsDisposed || u.IsDisposingNow) return false;
+                if (u.IsPreview || u.IsPreviewUnit || u.IsCloneOfMainCharacter) return false;
+                if (u.IsExtra || u.IsUncontrollableRemoteCompanion) return false;
+
+                // Exclude temporary guest/quest NPCs (e.g. DLC2 Maive & temporary Arbitrators)
+                if (u.Facts != null && u.Facts.HasComponent<TransientPartyMemberFlag>())
+                {
+                    return false;
+                }
+
+                if (u.IsPet)
+                {
+                    BaseUnitEntity master = u.Master;
+                    if (master == null || !IsRealManageableUnitInternal(master, depth + 1))
+                    {
+                        return false;
+                    }
+                    UnitPartPetOwner petOwner = master.GetOptional<UnitPartPetOwner>();
+                    if (petOwner != null && petOwner.PetIsDeactivated)
+                    {
+                        return false;
+                    }
+                    return true;
+                }
+
+                if (u.IsMainCharacter)
+                {
+                    return true;
+                }
+
+                CompanionState? cs = u.GetCompanionState();
+                if (!cs.HasValue)
+                {
+                    return false;
+                }
+                if (cs.Value != CompanionState.InParty &&
+                    cs.Value != CompanionState.Remote &&
+                    cs.Value != CompanionState.InPartyDetached)
+                {
+                    return false;
+                }
+
+                // Real playable companions always share the player inventory; ExCompanions/NPCs own a separate inventory
+                if (u.Inventory != null && u.Inventory.HasOwnInventory && !u.Inventory.IsPlayerInventory)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public static List<BaseUnitEntity> GetAllManageableUnits()
         {
             List<BaseUnitEntity> result = new List<BaseUnitEntity>();
@@ -176,8 +244,11 @@ namespace AutoLevelUpPro
             HashSet<string> seen = new HashSet<string>();
             Player player = Game.Instance.Player;
 
-            AddUnitsToList(player.AllCharacters, result, seen);
+            // Pull ONLY from official active party + pets + Voidship RemoteCompanions (NEVER raw AllCharacters,
+            // which retains ExCompanions and temporary quest NPCs like Maive / Arbitrators!)
+            AddUnitsToList(player.Party, result, seen);
             AddUnitsToList(player.PartyAndPets, result, seen);
+            AddUnitsToList(player.RemoteCompanions, result, seen);
 
             return result;
         }
@@ -188,6 +259,7 @@ namespace AutoLevelUpPro
             foreach (BaseUnitEntity u in source)
             {
                 if (u == null || u.Progression == null) continue;
+                if (!IsRealManageableUnit(u)) continue;
                 string uid = u.UniqueId ?? (u.CharacterName + "_" + u.GetHashCode());
                 if (seen.Add(uid))
                 {

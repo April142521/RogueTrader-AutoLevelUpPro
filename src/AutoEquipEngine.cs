@@ -541,11 +541,10 @@ namespace AutoLevelUpPro
                 }
             }
 
-            if (includeBench && player.AllCharacters != null)
+            if (includeBench && player.RemoteCompanions != null)
             {
-                for (int i = 0; i < player.AllCharacters.Count; i++)
+                foreach (BaseUnitEntity u in player.RemoteCompanions)
                 {
-                    BaseUnitEntity u = player.AllCharacters[i];
                     if (!IsEligibleForAutoEquip(u, includeMainCharacter)) continue;
                     string uid = GetUnitUniqueKey(u);
                     if (!activeIds.Contains(uid))
@@ -602,10 +601,17 @@ namespace AutoLevelUpPro
             {
                 return false;
             }
-            if (unit == null || unit.Body == null)
+            if (unit == null || unit.Body == null || !LevelUpEngine.IsRealManageableUnit(unit))
             {
-                summaryEn = "Unit cannot be auto-equipped.";
-                summaryZh = "该角色无法自动分装。";
+                summaryEn = "Unit cannot be auto-equipped (not an active/voidship playable companion).";
+                summaryZh = "该角色无法自动分装（非当前可操控的正式队友）。";
+                return false;
+            }
+            if (!unit.IsPet && unit.Inventory != null &&
+                (unit.Inventory.HasOwnInventory || unit.Inventory.Collection != Game.Instance.Player.Inventory))
+            {
+                summaryEn = "Unit does not share the player's inventory and was blocked for safety.";
+                summaryZh = "该角色未共享主角仓库，为防止吞装备已拦截。";
                 return false;
             }
             if (unit.IsPet && unit.Body.PetProtocol == null)
@@ -642,6 +648,8 @@ namespace AutoLevelUpPro
             }
 
             int restored = 0;
+            int unequipped = 0;
+            ItemsCollection playerInv = Game.Instance.Player.Inventory;
 
             // Pass 1: Clear slots whose item changed so items return to shared inventory cleanly
             for (int i = 0; i < _lastUndoSnapshot.Count; i++)
@@ -652,7 +660,17 @@ namespace AutoLevelUpPro
                 {
                     if (snap.Slot.MaybeItem != snap.OriginalItem && snap.Slot.HasItem && snap.Slot.CanRemoveItem())
                     {
+                        ItemEntity removedItem = snap.Slot.MaybeItem;
                         snap.Slot.RemoveItem(false, false);
+                        if (removedItem != null && playerInv != null &&
+                            removedItem.Collection != null && removedItem.Collection != playerInv)
+                        {
+                            removedItem.Collection.Transfer(removedItem, playerInv);
+                        }
+                        if (snap.OriginalItem == null)
+                        {
+                            unequipped++;
+                        }
                     }
                 }
                 catch
@@ -686,10 +704,210 @@ namespace AutoLevelUpPro
                 }
             }
 
+            int totalReverted = restored + unequipped;
             _lastUndoSnapshot = null;
-            summaryEn = string.Format("Undo complete: restored {0} slot(s) to previous gear.", restored);
-            summaryZh = string.Format("撤回完成：已恢复 {0} 个槽位的原有装备。", restored);
-            AddLog(string.Format("Undo Auto-Equip: restored {0} slots.", restored));
+            summaryEn = string.Format("Undo complete: reverted {0} slot(s) ({1} restored, {2} unequipped back to stash).", totalReverted, restored, unequipped);
+            summaryZh = string.Format("撤回完成：已回退 {0} 个槽位（恢复 {1} 件旧装，卸回 {2} 件新装到仓库）。", totalReverted, restored, unequipped);
+            AddLog(string.Format("Undo Auto-Equip: reverted {0} slots (restored={1}, unequipped={2}).", totalReverted, restored, unequipped));
+            return true;
+        }
+
+        private static bool IsHiddenExOrTempNpc(BaseUnitEntity u)
+        {
+            if (u == null || u.Body == null) return false;
+            try
+            {
+                if (u.IsMainCharacter || u.IsPet) return false;
+                if (u.IsDisposed || u.IsDisposingNow || u.IsPreview || u.IsPreviewUnit || u.IsCloneOfMainCharacter) return false;
+                return !LevelUpEngine.IsRealManageableUnit(u);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static void CountHiddenNpcGear(out int npcCount, out int itemCount)
+        {
+            npcCount = 0;
+            itemCount = 0;
+            if (!Game.HasInstance || Game.Instance.Player == null || Game.Instance.Player.AllCharacters == null)
+            {
+                return;
+            }
+            ItemsCollection playerInv = Game.Instance.Player.Inventory;
+            List<BaseUnitEntity> all = Game.Instance.Player.AllCharacters;
+            for (int i = 0; i < all.Count; i++)
+            {
+                BaseUnitEntity u = all[i];
+                if (!IsHiddenExOrTempNpc(u)) continue;
+
+                int foundOnNpc = 0;
+                try
+                {
+                    if (u.Inventory != null && u.Inventory.Collection != null && u.Inventory.Collection != playerInv)
+                    {
+                        for (int k = 0; k < u.Inventory.Collection.Items.Count; k++)
+                        {
+                            ItemEntity it = u.Inventory.Collection.Items[k];
+                            if (it != null && it.HoldingSlot == null && IsItemAllowed(it))
+                            {
+                                foundOnNpc++;
+                            }
+                        }
+                    }
+
+                    PartUnitBody body = u.Body;
+                    List<ItemSlot> slots = GetManagedNonWeaponSlots(u, body);
+                    for (int s = 0; s < slots.Count; s++)
+                    {
+                        ItemSlot sl = slots[s];
+                        if (sl != null && sl.HasItem && sl.CanRemoveItem() && IsItemAllowed(sl.MaybeItem))
+                        {
+                            foundOnNpc++;
+                        }
+                    }
+                    if (body.HandsEquipmentSets != null)
+                    {
+                        int maxSets = Math.Min(2, body.HandsEquipmentSets.Count);
+                        for (int h = 0; h < maxSets; h++)
+                        {
+                            HandsEquipmentSet hs = body.HandsEquipmentSets[h];
+                            if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
+                            if (hs.PrimaryHand != null && hs.PrimaryHand.HasItem && hs.PrimaryHand.CanRemoveItem() && IsItemAllowed(hs.PrimaryHand.MaybeItem))
+                                foundOnNpc++;
+                            if (hs.SecondaryHand != null && hs.SecondaryHand.HasItem && hs.SecondaryHand.CanRemoveItem() && IsItemAllowed(hs.SecondaryHand.MaybeItem))
+                                foundOnNpc++;
+                        }
+                    }
+                }
+                catch
+                {
+                }
+
+                if (foundOnNpc > 0)
+                {
+                    npcCount++;
+                    itemCount += foundOnNpc;
+                }
+            }
+        }
+
+        public static bool RecoverGearFromHiddenNpcs(out string summaryEn, out string summaryZh)
+        {
+            summaryEn = "";
+            summaryZh = "";
+
+            if (!IsSafeToEquip(out summaryEn, out summaryZh))
+            {
+                return false;
+            }
+
+            Player player = Game.Instance.Player;
+            ItemsCollection playerInv = player.Inventory;
+            if (player.AllCharacters == null)
+            {
+                summaryEn = "No hidden Ex-Companions or temporary NPCs found.";
+                summaryZh = "未检测到离队或临时 NPC。";
+                return false;
+            }
+
+            int recoveredCount = 0;
+            int affectedNpcs = 0;
+
+            for (int i = 0; i < player.AllCharacters.Count; i++)
+            {
+                BaseUnitEntity u = player.AllCharacters[i];
+                if (!IsHiddenExOrTempNpc(u)) continue;
+
+                int npcRecovered = 0;
+                try
+                {
+                    PartUnitBody body = u.Body;
+
+                    // 1. Unequip removable items in managed slots and transfer back to Player.Inventory
+                    List<ItemSlot> allSlots = GetManagedNonWeaponSlots(u, body);
+                    if (body.HandsEquipmentSets != null)
+                    {
+                        int maxSets = Math.Min(2, body.HandsEquipmentSets.Count);
+                        for (int h = 0; h < maxSets; h++)
+                        {
+                            HandsEquipmentSet hs = body.HandsEquipmentSets[h];
+                            if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
+                            if (hs.PrimaryHand != null) allSlots.Add(hs.PrimaryHand);
+                            if (hs.SecondaryHand != null) allSlots.Add(hs.SecondaryHand);
+                        }
+                    }
+
+                    for (int s = 0; s < allSlots.Count; s++)
+                    {
+                        ItemSlot sl = allSlots[s];
+                        if (sl == null || !sl.HasItem || !sl.CanRemoveItem()) continue;
+                        ItemEntity it = sl.MaybeItem;
+                        if (!IsItemAllowed(it)) continue;
+
+                        string itemName = it.Name ?? (it.Blueprint != null ? it.Blueprint.name : "Item");
+                        sl.RemoveItem(false, false);
+                        if (it.Collection != null && it.Collection != playerInv)
+                        {
+                            it.Collection.Transfer(it, playerInv);
+                        }
+                        else if (it.Collection == null)
+                        {
+                            playerInv.Add(it);
+                        }
+                        npcRecovered++;
+                        recoveredCount++;
+                        AddLog(string.Format("Recovered from {0} (equipped): {1} -> Player Inventory", u.CharacterName, itemName));
+                    }
+
+                    // 2. Transfer any unequipped items trapped inside this hidden NPC's private Inventory.Collection
+                    if (u.Inventory != null && u.Inventory.Collection != null && u.Inventory.Collection != playerInv)
+                    {
+                        List<ItemEntity> trapped = new List<ItemEntity>();
+                        for (int k = 0; k < u.Inventory.Collection.Items.Count; k++)
+                        {
+                            ItemEntity it = u.Inventory.Collection.Items[k];
+                            if (it != null && it.HoldingSlot == null && IsItemAllowed(it))
+                            {
+                                trapped.Add(it);
+                            }
+                        }
+
+                        for (int t = 0; t < trapped.Count; t++)
+                        {
+                            ItemEntity it = trapped[t];
+                            string itemName = it.Name ?? (it.Blueprint != null ? it.Blueprint.name : "Item");
+                            if (it.Collection != null && it.Collection != playerInv)
+                            {
+                                it.Collection.Transfer(it, playerInv);
+                                npcRecovered++;
+                                recoveredCount++;
+                                AddLog(string.Format("Recovered from {0} (private bag): {1} -> Player Inventory", u.CharacterName, itemName));
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AddLog(string.Format("Recovery warning ({0}): {1}", u.CharacterName, ex.Message));
+                }
+
+                if (npcRecovered > 0)
+                {
+                    affectedNpcs++;
+                }
+            }
+
+            if (recoveredCount == 0)
+            {
+                summaryEn = "No swallowed gear found on any Ex-Companion or temporary NPC.";
+                summaryZh = "未在任何离队或临时 NPC 身上检测到被吞装备。";
+                return false;
+            }
+
+            summaryEn = string.Format("Recovered {0} item(s) from {1} Ex/Temp NPC(s) back into your inventory!", recoveredCount, affectedNpcs);
+            summaryZh = string.Format("已成功从 {1} 名离队/临时 NPC 身上找回 {0} 件装备并放回主角仓库！（详见下方换装明细日志）", recoveredCount, affectedNpcs);
             return true;
         }
 
@@ -715,12 +933,19 @@ namespace AutoLevelUpPro
         private static bool IsEligibleForAutoEquip(BaseUnitEntity u, bool includeMainCharacter)
         {
             if (u == null || u.Body == null) return false;
+            if (!LevelUpEngine.IsRealManageableUnit(u)) return false;
             if (u.IsPet)
             {
                 if (u.Body.PetProtocol == null) return false;
                 string pGuid = LevelUpEngine.GetUnitIdentifierGuid(u);
                 if (Main.Settings != null && Main.Settings.IsUnitExcluded(pGuid)) return false;
                 return true;
+            }
+            // Ironclad safety check: never equip onto any unit with a separate private inventory
+            if (u.Inventory != null &&
+                (u.Inventory.HasOwnInventory || u.Inventory.Collection != Game.Instance.Player.Inventory))
+            {
+                return false;
             }
             if (u.IsMainCharacter) return includeMainCharacter;
             string guid = LevelUpEngine.GetUnitIdentifierGuid(u);
