@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Kingmaker;
+using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Items;
 using Kingmaker.Blueprints.Items.Armors;
+using Kingmaker.Blueprints.Items.Components;
 using Kingmaker.Blueprints.Items.Equipment;
 using Kingmaker.Blueprints.Items.Shields;
 using Kingmaker.Blueprints.Items.Weapons;
@@ -607,6 +609,12 @@ namespace AutoLevelUpPro
                     {
                         activeSix.Add(u);
                     }
+                    BaseUnitEntity pet = LevelUpEngine.GetMasterPet(u);
+                    if (pet != null && IsEligibleForAutoEquip(pet, includeMainCharacter))
+                    {
+                        string puid = GetUnitUniqueKey(pet);
+                        if (activeIds.Add(puid)) activeSix.Add(pet);
+                    }
                 }
             }
             else if (player.Party != null)
@@ -620,18 +628,34 @@ namespace AutoLevelUpPro
                     {
                         activeSix.Add(u);
                     }
+                    BaseUnitEntity pet = LevelUpEngine.GetMasterPet(u);
+                    if (pet != null && IsEligibleForAutoEquip(pet, includeMainCharacter))
+                    {
+                        string puid = GetUnitUniqueKey(pet);
+                        if (activeIds.Add(puid)) activeSix.Add(pet);
+                    }
                 }
             }
 
             if (includeBench && player.RemoteCompanions != null)
             {
+                HashSet<string> benchIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (BaseUnitEntity u in player.RemoteCompanions)
                 {
                     if (!IsEligibleForAutoEquip(u, includeMainCharacter)) continue;
                     string uid = GetUnitUniqueKey(u);
-                    if (!activeIds.Contains(uid))
+                    if (!activeIds.Contains(uid) && benchIds.Add(uid))
                     {
                         bench.Add(u);
+                    }
+                    BaseUnitEntity pet = LevelUpEngine.GetMasterPet(u);
+                    if (pet != null && IsEligibleForAutoEquip(pet, includeMainCharacter))
+                    {
+                        string puid = GetUnitUniqueKey(pet);
+                        if (!activeIds.Contains(puid) && benchIds.Add(puid))
+                        {
+                            bench.Add(pet);
+                        }
                     }
                 }
             }
@@ -648,6 +672,14 @@ namespace AutoLevelUpPro
             }
 
             CaptureUndoSnapshot(allTargets);
+
+            // Clean-slate Full-Optimize: unequip all removable managed gear (both Weapon Sets including mirrored Shields,
+            // Armor, Accessories, PetProtocols; NEVER Implants/QuickSlots/locked items) so Active 6 gets full access
+            // to Bench BiS gear and zero Shield-mirror/cross-hand residue can ever block re-equipping!
+            if (!fillEmptyOnly)
+            {
+                UnequipRemovableManagedGear(allTargets);
+            }
 
             int swapsActive = EquipUnitGroup(activeSix, fillEmptyOnly);
             int swapsBench = bench.Count > 0 ? EquipUnitGroup(bench, fillEmptyOnly) : 0;
@@ -705,6 +737,10 @@ namespace AutoLevelUpPro
 
             List<BaseUnitEntity> list = new List<BaseUnitEntity> { unit };
             CaptureUndoSnapshot(list);
+            if (!fillEmptyOnly)
+            {
+                UnequipRemovableManagedGear(list);
+            }
             int swaps = EquipUnitGroup(list, fillEmptyOnly);
 
             summaryEn = string.Format("Auto-Equipped {0}: {1} item(s) changed (implants untouched).", unit.CharacterName, swaps);
@@ -1047,6 +1083,50 @@ namespace AutoLevelUpPro
         {
             if (u == null) return "";
             return u.UniqueId ?? LevelUpEngine.GetUnitIdentifierGuid(u);
+        }
+
+        private static void UnequipRemovableManagedGear(List<BaseUnitEntity> units)
+        {
+            if (units == null) return;
+            for (int i = 0; i < units.Count; i++)
+            {
+                BaseUnitEntity u = units[i];
+                if (u == null || u.Body == null) continue;
+                PartUnitBody body = u.Body;
+
+                // 1. Unequip Weapon Sets (Set 2 -> Set 1, SecondaryHand first so any mirrored Shield clears cleanly!)
+                if (!u.IsPet && body.HandsEquipmentSets != null)
+                {
+                    int maxSets = Math.Min(2, body.HandsEquipmentSets.Count);
+                    for (int h = maxSets - 1; h >= 0; h--)
+                    {
+                        HandsEquipmentSet hs = body.HandsEquipmentSets[h];
+                        if (hs == null) continue;
+                        if (hs.SecondaryHand != null && !hs.IsOverrideSecondaryHand &&
+                            hs.SecondaryHand.HasItem && hs.SecondaryHand.CanRemoveItem() &&
+                            IsItemAllowed(hs.SecondaryHand.MaybeItem))
+                        {
+                            try { hs.SecondaryHand.RemoveItem(false, false); } catch { }
+                        }
+                        if (hs.PrimaryHand != null && !hs.IsOverridePrimaryHand &&
+                            hs.PrimaryHand.HasItem && hs.PrimaryHand.CanRemoveItem() &&
+                            IsItemAllowed(hs.PrimaryHand.MaybeItem))
+                        {
+                            try { hs.PrimaryHand.RemoveItem(false, false); } catch { }
+                        }
+                    }
+                }
+
+                // 2. Unequip managed non-weapon slots (Armor, Accessories, PetProtocol; NEVER Implants/QuickSlots!)
+                List<ItemSlot> slots = GetManagedNonWeaponSlots(u, body);
+                for (int s = 0; s < slots.Count; s++)
+                {
+                    ItemSlot sl = slots[s];
+                    if (sl == null || !sl.HasItem || !sl.CanRemoveItem()) continue;
+                    if (!IsItemAllowed(sl.MaybeItem)) continue;
+                    try { sl.RemoveItem(false, false); } catch { }
+                }
+            }
         }
 
         private static void CaptureUndoSnapshot(List<BaseUnitEntity> units)
@@ -1420,6 +1500,8 @@ namespace AutoLevelUpPro
         {
             int swaps = 0;
             List<WeaponCandidate> primaryCands = new List<WeaponCandidate>();
+            Dictionary<HandsEquipmentSet, ItemEntity> savedPrimaryMap = new Dictionary<HandsEquipmentSet, ItemEntity>();
+            Dictionary<HandsEquipmentSet, ItemEntity> savedSecondaryMap = new Dictionary<HandsEquipmentSet, ItemEntity>();
 
             for (int uIdx = 0; uIdx < group.Count; uIdx++)
             {
@@ -1432,12 +1514,47 @@ namespace AutoLevelUpPro
                 if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
 
                 HandSlot pSlot = hs.PrimaryHand;
-                if (pSlot == null || !pSlot.Active || pSlot.Disabled) continue;
+                // NOTE: On inactive Weapon Set 2 (setIndex == 1), pSlot.Active is FALSE while Set 1 is selected!
+                // Only check pSlot.Disabled so Weapon Set 2 is properly equipped for every character!
+                if (pSlot == null || pSlot.Disabled) continue;
                 if (fillEmptyOnly && pSlot.HasItem) continue;
                 if (pSlot.HasItem && !pSlot.CanRemoveItem()) continue;
 
                 GearProfile prof = profiles[u];
                 string style = setIndex == 0 ? prof.PrimaryWeaponStyle : prof.SecondaryWeaponStyle;
+
+                // Avoid pointless duplicate Weapon Set 2 (e.g. equipping a worse 2nd Sniper or 4 Hammers)
+                // EXCEPT for Staff casters (NavigatorStaff / PsykerStaff), where 2 staves grant 2 distinct spell schools!
+                if (setIndex == 1 &&
+                    string.Equals(prof.PrimaryWeaponStyle, prof.SecondaryWeaponStyle, StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(style, "NavigatorStaff", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(style, "PsykerStaff", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                // In Full-Optimize mode, temporarily clear removable SecondaryHand (and PrimaryHand for dual-2H Tech-Priests)
+                // BEFORE testing pSlot.CanInsertItem(item), so an old Shield in SecondaryHand NEVER blocks equipping a 2H weapon
+                // into PrimaryHand (fixes Abelard empty-mainhand + Shield!), and Tech-Priests never deadlock!
+                bool isDual2HSet = StyleAllowsTwoHandedOffhand(style);
+                ItemEntity savedPrimary = null;
+                ItemEntity savedSecondary = null;
+                if (!fillEmptyOnly)
+                {
+                    HandSlot sSlotPre = hs.SecondaryHand;
+                    if (isDual2HSet && pSlot.HasItem && pSlot.CanRemoveItem())
+                    {
+                        savedPrimary = pSlot.MaybeItem;
+                        savedPrimaryMap[hs] = savedPrimary;
+                        try { pSlot.RemoveItem(false, false); } catch { }
+                    }
+                    if (sSlotPre != null && sSlotPre.HasItem && sSlotPre.CanRemoveItem())
+                    {
+                        savedSecondary = sSlotPre.MaybeItem;
+                        savedSecondaryMap[hs] = savedSecondary;
+                        try { sSlotPre.RemoveItem(false, false); } catch { }
+                    }
+                }
 
                 for (int pIdx = 0; pIdx < pool.Count; pIdx++)
                 {
@@ -1447,8 +1564,8 @@ namespace AutoLevelUpPro
                     if (weap == null || weap.Blueprint == null) continue;
                     if (weap.IsShield || weap.Blueprint.IsNatural) continue;
 
-                    bool isCur = (pSlot.MaybeItem == item);
-                    if (!isCur)
+                    bool isCur = (pSlot.MaybeItem == item || savedPrimary == item);
+                    if (pSlot.MaybeItem != item)
                     {
                         try
                         {
@@ -1498,12 +1615,15 @@ namespace AutoLevelUpPro
                     continue;
                 }
 
-                // If inserting a 2H weapon and SecondaryHand has a removable item, clear SecondaryHand first
+                // If inserting a 2H weapon and PrimaryHand cannot accept it while SecondaryHand is occupied,
+                // clear SecondaryHand first (preserves Pasqal's 2H Rifle + 2H Omnissian Axe dual setup!)
                 ItemEntityWeapon weap = c.Item as ItemEntityWeapon;
                 if (weap != null && weap.Blueprint != null && weap.Blueprint.IsTwoHanded)
                 {
                     HandSlot sSlot = c.HandSet.SecondaryHand;
-                    if (sSlot != null && sSlot.HasItem)
+                    bool canInsertAsIs = false;
+                    try { canInsertAsIs = pSlot.CanInsertItem(c.Item); } catch { }
+                    if (!canInsertAsIs && sSlot != null && sSlot.HasItem)
                     {
                         if (!sSlot.CanRemoveItem()) continue;
                         try { sSlot.RemoveItem(false, false); } catch { }
@@ -1517,6 +1637,23 @@ namespace AutoLevelUpPro
                     claimedItems.Add(c.Item);
                     swaps++;
                 }
+            }
+
+            // Restore any temporarily cleared PrimaryHand if global assignment did not assign a replacement
+            foreach (KeyValuePair<HandsEquipmentSet, ItemEntity> kv in savedPrimaryMap)
+            {
+                HandsEquipmentSet hs = kv.Key;
+                ItemEntity orig = kv.Value;
+                if (hs == null || hs.PrimaryHand == null || hs.PrimaryHand.HasItem || orig == null || claimedItems.Contains(orig)) continue;
+                try
+                {
+                    if (hs.PrimaryHand.CanInsertItem(orig))
+                    {
+                        hs.PrimaryHand.InsertItem(orig, false);
+                        claimedItems.Add(orig);
+                    }
+                }
+                catch { }
             }
 
             // Off-Hand (SecondaryHand) Pass for one-handed primary weapons (Shields / Dual Melee / Dual Pistol / Sword+Pistol)
@@ -1533,20 +1670,42 @@ namespace AutoLevelUpPro
 
                 HandSlot pSlot = hs.PrimaryHand;
                 HandSlot sSlot = hs.SecondaryHand;
-                if (sSlot == null || !sSlot.Active || sSlot.Disabled) continue;
+                // NOTE: On inactive Weapon Set 2, sSlot.Active is FALSE while Set 1 is selected; check Disabled only!
+                if (sSlot == null || sSlot.Disabled) continue;
                 if (fillEmptyOnly && sSlot.HasItem) continue;
                 if (sSlot.HasItem && !sSlot.CanRemoveItem()) continue;
-
-                // Skip if PrimaryHand holds a 2-handed weapon
-                ItemEntityWeapon mainWeap = pSlot != null ? (pSlot.MaybeItem as ItemEntityWeapon) : null;
-                if (mainWeap != null && (mainWeap.HoldInTwoHands || (mainWeap.Blueprint != null && mainWeap.Blueprint.IsTwoHanded)))
-                {
-                    continue;
-                }
 
                 GearProfile prof = profiles[u];
                 string style = setIndex == 0 ? prof.PrimaryWeaponStyle : prof.SecondaryWeaponStyle;
                 if (!StyleWantsOffhand(style)) continue;
+
+                bool allowTwoHandedOffhand = StyleAllowsTwoHandedOffhand(style);
+
+                // Never equip a Shield or off-hand weapon into a set whose PrimaryHand is empty
+                // (except dual-2H Tech-Priests/Space Marines whose SecondaryHand is an independent weapon slot!)
+                if (!allowTwoHandedOffhand && (pSlot == null || !pSlot.HasItem)) continue;
+
+                // Skip if PrimaryHand holds a 2-handed weapon (unless style allows 2H off-hand, e.g. Pasqal's Omnissian Axe!)
+                ItemEntityWeapon mainWeap = pSlot != null ? (pSlot.MaybeItem as ItemEntityWeapon) : null;
+                if (!allowTwoHandedOffhand && mainWeap != null &&
+                    (mainWeap.HoldInTwoHands || (mainWeap.Blueprint != null && mainWeap.Blueprint.IsTwoHanded)))
+                {
+                    continue;
+                }
+
+                bool otherSetHas2H = false;
+                for (int o = 0; o < Math.Min(2, body.HandsEquipmentSets.Count); o++)
+                {
+                    if (o == setIndex) continue;
+                    HandsEquipmentSet ohs = body.HandsEquipmentSets[o];
+                    if (ohs == null || ohs.PrimaryHand == null) continue;
+                    ItemEntityWeapon ow = ohs.PrimaryHand.MaybeItem as ItemEntityWeapon;
+                    if (ow != null && (ow.HoldInTwoHands || (ow.Blueprint != null && ow.Blueprint.IsTwoHanded)))
+                    {
+                        otherSetHas2H = true;
+                        break;
+                    }
+                }
 
                 for (int pIdx = 0; pIdx < pool.Count; pIdx++)
                 {
@@ -1558,9 +1717,15 @@ namespace AutoLevelUpPro
                     if (!isShield)
                     {
                         if (offWeap == null || offWeap.Blueprint == null) continue;
-                        if (offWeap.Blueprint.IsTwoHanded || offWeap.Blueprint.IsNatural) continue;
+                        if (offWeap.Blueprint.IsNatural) continue;
+                        if (offWeap.Blueprint.IsTwoHanded && !allowTwoHandedOffhand) continue;
                         if (offWeap.IsShield) isShield = true;
                     }
+
+                    // CRITICAL Owlcat DLC2 engine rule: HandSlot.OnItemInserted calls ClearForShieldInOtherSet()
+                    // whenever a Shield is equipped in ANY set, which WIPES OUT any 2-handed weapon in the OTHER set!
+                    // Never equip a Shield if the other weapon set holds a 2-handed weapon (fixes Abelard empty Set 1 + Shield!).
+                    if (isShield && otherSetHas2H) continue;
 
                     bool isCur = (sSlot.MaybeItem == item);
                     if (!isCur)
@@ -1619,6 +1784,43 @@ namespace AutoLevelUpPro
                     assignedOff.Add(c.HandSet);
                     claimedItems.Add(c.Item);
                     swaps++;
+                }
+            }
+
+            // Restore any temporarily cleared SecondaryHand if PrimaryHand is valid (or dual-2H), no off-hand was assigned, and orig is unclaimed
+            foreach (KeyValuePair<HandsEquipmentSet, ItemEntity> kv in savedSecondaryMap)
+            {
+                HandsEquipmentSet hs = kv.Key;
+                ItemEntity orig = kv.Value;
+                if (hs == null || hs.SecondaryHand == null || hs.SecondaryHand.HasItem || orig == null || claimedItems.Contains(orig)) continue;
+                if (hs.PrimaryHand == null || !hs.PrimaryHand.HasItem) continue;
+                try
+                {
+                    if (hs.SecondaryHand.CanInsertItem(orig))
+                    {
+                        hs.SecondaryHand.InsertItem(orig, false);
+                        claimedItems.Add(orig);
+                    }
+                }
+                catch { }
+            }
+
+            // Sanity cleanup: NEVER leave a standard weapon set with an empty PrimaryHand + an orphaned Shield/Off-hand item
+            if (!fillEmptyOnly)
+            {
+                for (int uIdx = 0; uIdx < group.Count; uIdx++)
+                {
+                    BaseUnitEntity u = group[uIdx];
+                    if (u == null || u.IsPet || u.Body == null || u.Body.HandsEquipmentSets == null || u.Body.HandsEquipmentSets.Count <= setIndex) continue;
+                    GearProfile prof = profiles[u];
+                    string st = setIndex == 0 ? prof.PrimaryWeaponStyle : prof.SecondaryWeaponStyle;
+                    if (StyleAllowsTwoHandedOffhand(st)) continue;
+                    HandsEquipmentSet hs = u.Body.HandsEquipmentSets[setIndex];
+                    if (hs == null || hs.PrimaryHand == null || hs.SecondaryHand == null) continue;
+                    if (!hs.PrimaryHand.HasItem && hs.SecondaryHand.HasItem && hs.SecondaryHand.CanRemoveItem())
+                    {
+                        try { hs.SecondaryHand.RemoveItem(false, false); } catch { }
+                    }
                 }
             }
 
@@ -1743,34 +1945,61 @@ namespace AutoLevelUpPro
         private static float ScorePetProtocol(ItemEntity item)
         {
             if (item == null || item.Blueprint == null) return -1000f;
-            string n = item.Blueprint.name ?? "";
-            float score = GetRarityBonus(item) + item.Blueprint.ProfitFactorCost * 2.5f;
+            BlueprintItem bp = item.Blueprint;
+            string n = bp.name ?? "";
+            float score = 0f;
 
-            // Prefer signature / late-chapter / keystone / alignment protocols
-            if (n.IndexOf("Glaito", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("Warpgate", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("WoundInReality", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("PullOfTheAbyss", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("AbsoluteTerror", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("BeaconOfPain", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("AboveAndBeyond", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("FireAndForget", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("OutForBlood", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("PackHunt", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("DeadGrip", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("EmperorsGaze", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                n.IndexOf("ShreddingWings", StringComparison.OrdinalIgnoreCase) >= 0)
+            // 1. Strict Rarity Tiering: Unique/Quest (Gold) >> Pattern (Green) >> Common
+            switch (bp.Rarity)
             {
-                score += 180f;
+                case BlueprintItem.ItemRarity.Unique:  score += 900f; break;
+                case BlueprintItem.ItemRarity.Quest:   score += 850f; break;
+                case BlueprintItem.ItemRarity.Pattern: score += 250f; break;
+                case BlueprintItem.ItemRarity.Common:  score += 60f;  break;
+                default: break;
             }
-            if (n.IndexOf("KeystoneProtocol", StringComparison.OrdinalIgnoreCase) >= 0) score += 140f;
-            if (n.IndexOf("CH4", StringComparison.OrdinalIgnoreCase) >= 0) score += 130f;
-            else if (n.IndexOf("CH3", StringComparison.OrdinalIgnoreCase) >= 0) score += 80f;
-            if (n.IndexOf("Dogmatic", StringComparison.OrdinalIgnoreCase) >= 0 ||
+
+            // 2. CargoVolumePercent is Owlcat's real item-tier indicator for Pet Protocols
+            //    (Gold tier = 20%, Green tier = 15%, Starter = 5-10%): +45 per % gives Gold +225 over Green!
+            score += bp.CargoVolumePercent * 45f;
+
+            // 3. Gold icon sprite detection (e.g. Gold/Yellow/High-tier pet protocol icons)
+            try
+            {
+                if (bp.Icon != null && !string.IsNullOrEmpty(bp.Icon.name))
+                {
+                    string iconName = bp.Icon.name;
+                    if (iconName.IndexOf("Gold", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        iconName.IndexOf("Yellow", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        iconName.IndexOf("Orange", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        iconName.IndexOf("Keystone", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        score += 280f;
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            // 4. Tie-breakers within the SAME tier (kept small so a 15% Green NEVER overtakes a 20% Gold!)
+            score += bp.ProfitFactorCost * 2.5f;
+            if (bp.ComponentsArray != null)
+            {
+                score += Math.Min(bp.ComponentsArray.Length, 8) * 8f;
+            }
+            if (bp.Rarity == BlueprintItem.ItemRarity.Pattern)
+            {
+                if (n.IndexOf("CH4", StringComparison.OrdinalIgnoreCase) >= 0) score += 60f;
+                else if (n.IndexOf("CH3", StringComparison.OrdinalIgnoreCase) >= 0) score += 30f;
+            }
+            if (n.IndexOf("Glaito", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("KeystoneProtocol", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Dogmatic", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("Iconoclast", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("Hereticus", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                score += 110f;
+                score += 65f;
             }
             return score;
         }
@@ -1932,26 +2161,50 @@ namespace AutoLevelUpPro
             if (bp.Family == WeaponFamily.Force) c.UsesForce = true;
         }
 
+        private static string TryLookupLocalizedTags(Kingmaker.Localization.LocalizedString loc)
+        {
+            if (loc == null || _itemDescTags == null || _itemDescTags.Count == 0) return null;
+            string tags;
+            string key = loc.Key;
+            if (!string.IsNullOrEmpty(key) && _itemDescTags.TryGetValue(key, out tags))
+            {
+                return tags;
+            }
+            if (loc.Shared != null && loc.Shared.String != null)
+            {
+                string skey = loc.Shared.String.Key;
+                if (!string.IsNullOrEmpty(skey) && _itemDescTags.TryGetValue(skey, out tags))
+                {
+                    return tags;
+                }
+            }
+            return null;
+        }
+
         private static string GetItemSemanticTags(ItemEntity item)
         {
             if (item == null || item.Blueprint == null) return "";
             try
             {
-                if (_itemDescTags != null && _itemDescTags.Count > 0 && item.Blueprint.LocalizedDescription != null)
+                string direct = TryLookupLocalizedTags(item.Blueprint.LocalizedDescription);
+                if (!string.IsNullOrEmpty(direct))
                 {
-                    string key = item.Blueprint.LocalizedDescription.Key;
-                    string tags;
-                    if (!string.IsNullOrEmpty(key) && _itemDescTags.TryGetValue(key, out tags))
+                    return direct;
+                }
+
+                // Some equipment stores its effect description on an attached AddFactToEquipmentWielder feature
+                if (item.Blueprint.ComponentsArray != null)
+                {
+                    for (int i = 0; i < item.Blueprint.ComponentsArray.Length; i++)
                     {
-                        return tags;
-                    }
-                    if (item.Blueprint.LocalizedDescription.Shared != null &&
-                        item.Blueprint.LocalizedDescription.Shared.String != null)
-                    {
-                        string skey = item.Blueprint.LocalizedDescription.Shared.String.Key;
-                        if (!string.IsNullOrEmpty(skey) && _itemDescTags.TryGetValue(skey, out tags))
+                        AddFactToEquipmentWielder af = item.Blueprint.ComponentsArray[i] as AddFactToEquipmentWielder;
+                        if (af != null && af.Fact != null)
                         {
-                            return tags;
+                            string factTags = TryLookupLocalizedTags(af.Fact.LocalizedDescription);
+                            if (!string.IsNullOrEmpty(factTags))
+                            {
+                                return factTags;
+                            }
                         }
                     }
                 }
@@ -2004,22 +2257,23 @@ namespace AutoLevelUpPro
             string tags = GetItemSemanticTags(item);
             if (string.IsNullOrEmpty(tags)) return score;
 
-            // 1. Hard Archetype / Origin Ability Requirements (prevent e.g. Soldier Run-and-Gun gloves on Warrior Abelard!)
-            if (HasTag(tags, "REQ_SOLDIER"))      score += caps.IsSoldier ? 240f : -800f;
-            if (HasTag(tags, "REQ_WARRIOR"))      score += caps.IsWarrior ? 220f : -800f;
-            if (HasTag(tags, "REQ_OFFICER"))      score += caps.IsOfficer ? 240f : -800f;
-            if (HasTag(tags, "REQ_OPERATIVE"))    score += caps.IsOperative ? 220f : -800f;
-            if (HasTag(tags, "REQ_BLADEDANCER"))  score += caps.IsBladeDancer ? 240f : -800f;
-            if (HasTag(tags, "REQ_VANGUARD"))     score += caps.IsVanguard ? 240f : -800f;
-            if (HasTag(tags, "REQ_ASSASSIN"))     score += caps.IsAssassin ? 240f : -800f;
-            if (HasTag(tags, "REQ_ARCHMILITANT")) score += caps.IsArchMilitant ? 240f : -800f;
-            if (HasTag(tags, "REQ_BOUNTYHUNTER")) score += caps.IsBountyHunter ? 240f : -800f;
-            if (HasTag(tags, "REQ_STRATEGIST"))   score += caps.IsStrategist ? 260f : -800f;
-            if (HasTag(tags, "REQ_TACTICIAN"))    score += caps.IsTactician ? 240f : -800f;
-            if (HasTag(tags, "REQ_EXECUTIONER"))  score += caps.IsExecutioner ? 240f : -800f;
-            if (HasTag(tags, "REQ_OVERSEER"))     score += caps.IsOverseer ? 240f : -800f;
-            if (HasTag(tags, "REQ_PSYKER"))       score += caps.IsPsyker ? 260f : -800f;
-            if (HasTag(tags, "REQ_NAVIGATOR"))    score += caps.IsNavigator ? 300f : -800f;
+            // 1. Hard Archetype / Origin Ability Requirements — IMMEDIATE REFUSAL if missing!
+            //    (Prevents even a BiS entry from ever forcing an unusable archetype-locked item onto a customized/respecced unit!)
+            if (HasTag(tags, "REQ_SOLDIER"))      { if (!caps.IsSoldier) return -1000f;      score += 240f; }
+            if (HasTag(tags, "REQ_WARRIOR"))      { if (!caps.IsWarrior) return -1000f;      score += 220f; }
+            if (HasTag(tags, "REQ_OFFICER"))      { if (!caps.IsOfficer) return -1000f;      score += 240f; }
+            if (HasTag(tags, "REQ_OPERATIVE"))    { if (!caps.IsOperative) return -1000f;    score += 220f; }
+            if (HasTag(tags, "REQ_BLADEDANCER"))  { if (!caps.IsBladeDancer) return -1000f;  score += 240f; }
+            if (HasTag(tags, "REQ_VANGUARD"))     { if (!caps.IsVanguard) return -1000f;     score += 240f; }
+            if (HasTag(tags, "REQ_ASSASSIN"))     { if (!caps.IsAssassin) return -1000f;     score += 240f; }
+            if (HasTag(tags, "REQ_ARCHMILITANT")) { if (!caps.IsArchMilitant) return -1000f; score += 240f; }
+            if (HasTag(tags, "REQ_BOUNTYHUNTER")) { if (!caps.IsBountyHunter) return -1000f; score += 240f; }
+            if (HasTag(tags, "REQ_STRATEGIST"))   { if (!caps.IsStrategist) return -1000f;   score += 260f; }
+            if (HasTag(tags, "REQ_TACTICIAN"))    { if (!caps.IsTactician) return -1000f;    score += 240f; }
+            if (HasTag(tags, "REQ_EXECUTIONER"))  { if (!caps.IsExecutioner) return -1000f;  score += 240f; }
+            if (HasTag(tags, "REQ_OVERSEER"))     { if (!caps.IsOverseer) return -1000f;     score += 240f; }
+            if (HasTag(tags, "REQ_PSYKER"))       { if (!caps.IsPsyker) return -1000f;       score += 260f; }
+            if (HasTag(tags, "REQ_NAVIGATOR"))    { if (!caps.IsNavigator) return -1000f;    score += 300f; }
 
             // 2. Combat Mode Compatibility (prevent Ranged-only gear on pure melee Abelard, or Malpian Shroud on ranged Solomorne!)
             if (HasTag(tags, "RANGED_ONLY"))
@@ -2085,7 +2339,9 @@ namespace AutoLevelUpPro
             basePower += GetRarityBonus(weapon) + GetKeywordBonus(prof, weapon) + bp.ProfitFactorCost * 1.5f;
 
             float fit = EvaluateWeaponStyleFit(style, bp, false);
-            // Even if a BiS item is listed, still ensure it matches primary weapon sanity
+            // Hard gate: NEVER allow high base damage / rarity to rescue a blatantly off-role weapon
+            // (e.g. a 2H Sword must NEVER sneak into Cassia's NavigatorStaff slot!)
+            if (fit <= -200f) return -1000f;
             return bis + basePower + fit;
         }
 
@@ -2187,6 +2443,63 @@ namespace AutoLevelUpPro
                 if (cls == WeaponClassification.ArcRifle || fam == WeaponFamily.Melta) return 180f;
                 return -220f;
             }
+            if (string.Equals(style, "OmnissianAxeAndPlasma", StringComparison.OrdinalIgnoreCase))
+            {
+                // Pasqal (HasMechadendrites): Owlcat's HandSlot.IsItemSupported REQUIRES PrimaryHand = Melee (Omnissian Axe)
+                // and SecondaryHand = Ranged (Plasma / Arc Rifle)!
+                if (!isOffhand)
+                {
+                    string bn = bp.name ?? "";
+                    if (bn.IndexOf("OmnissiahAxe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (bp.IsMelee && cls == WeaponClassification.Axe))
+                    {
+                        return 450f;
+                    }
+                    if (bp.IsMelee) return 120f;
+                    return -600f;
+                }
+                if (!bp.IsRanged) return -600f;
+                if (fam == WeaponFamily.Plasma) return 380f;
+                if (cls == WeaponClassification.ArcRifle || fam == WeaponFamily.Melta) return 220f;
+                return -220f;
+            }
+            if (string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase))
+            {
+                // Pasqal Set 2: PrimaryHand = 2nd Omnissian Axe, SecondaryHand = Arc / Plasma Rifle!
+                if (!isOffhand)
+                {
+                    string bn = bp.name ?? "";
+                    if (bn.IndexOf("OmnissiahAxe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (bp.IsMelee && cls == WeaponClassification.Axe))
+                    {
+                        return 450f;
+                    }
+                    if (bp.IsMelee) return 120f;
+                    return -600f;
+                }
+                if (!bp.IsRanged) return -600f;
+                if (cls == WeaponClassification.ArcRifle) return 380f;
+                if (fam == WeaponFamily.Plasma) return 330f;
+                if (fam == WeaponFamily.Laser || fam == WeaponFamily.Exotic) return 160f;
+                return -220f;
+            }
+            if (string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!isOffhand)
+                {
+                    if (!bp.IsRanged) return -600f;
+                    if (fam == WeaponFamily.Plasma) return 360f;
+                    if (cls == WeaponClassification.ArcRifle || fam == WeaponFamily.Melta) return 190f;
+                    return -220f;
+                }
+                string bn = bp.name ?? "";
+                if (bn.IndexOf("OmnissiahAxe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (bp.IsMelee && cls == WeaponClassification.Axe))
+                {
+                    return 420f;
+                }
+                return -500f;
+            }
             if (string.Equals(style, "ArcOrPlasma", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsRanged) return -600f;
@@ -2194,6 +2507,24 @@ namespace AutoLevelUpPro
                 if (fam == WeaponFamily.Plasma) return 300f;
                 if (fam == WeaponFamily.Laser || fam == WeaponFamily.Exotic) return 140f;
                 return -220f;
+            }
+            if (string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!isOffhand)
+                {
+                    if (!bp.IsRanged) return -600f;
+                    if (cls == WeaponClassification.ArcRifle) return 360f;
+                    if (fam == WeaponFamily.Plasma) return 310f;
+                    if (fam == WeaponFamily.Laser || fam == WeaponFamily.Exotic) return 150f;
+                    return -220f;
+                }
+                string bn = bp.name ?? "";
+                if (bn.IndexOf("OmnissiahAxe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (bp.IsMelee && cls == WeaponClassification.Axe))
+                {
+                    return 420f;
+                }
+                return -500f;
             }
             if (string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase))
             {
@@ -2236,21 +2567,32 @@ namespace AutoLevelUpPro
             }
             if (string.Equals(style, "NavigatorStaff", StringComparison.OrdinalIgnoreCase))
             {
-                if (cls == WeaponClassification.NavigatorStaff) return 450f;
-                if (cls == WeaponClassification.PsykerStaff) return 100f;
-                return -500f;
+                string bn = bp.name ?? "";
+                bool isNavStaff = cls == WeaponClassification.NavigatorStaff ||
+                    bn.IndexOf("Orsellio", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Cassia", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("StaffOfBlood", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("StaffOfShock", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Mindsight", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("GravityControl", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isNavStaff) return 850f;
+                if (cls == WeaponClassification.PsykerStaff || bn.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) >= 0) return 600f;
+                return -600f;
             }
             if (string.Equals(style, "PsykerStaff", StringComparison.OrdinalIgnoreCase))
             {
-                if (cls == WeaponClassification.PsykerStaff) return 420f;
-                if (fam == WeaponFamily.Force) return 160f;
-                return -450f;
+                string bn = bp.name ?? "";
+                if (cls == WeaponClassification.PsykerStaff || bn.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) >= 0) return 750f;
+                if (fam == WeaponFamily.Force) return 200f;
+                return -600f;
             }
             if (string.Equals(style, "ForceSword", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsMelee) return -600f;
-                if (fam == WeaponFamily.Force) return 380f;
-                if (fam == WeaponFamily.Power || cls == WeaponClassification.Sword) return 160f;
+                if (isOffhand && bp.IsTwoHanded) return -800f;
+                if (fam == WeaponFamily.Force) return isOffhand ? 360f : 420f;
+                if (fam == WeaponFamily.Power || fam == WeaponFamily.Blade || cls == WeaponClassification.Sword) return isOffhand ? 200f : 180f;
                 return -220f;
             }
             if (string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase))
@@ -2271,12 +2613,26 @@ namespace AutoLevelUpPro
         private static bool StyleWantsOffhand(string style)
         {
             return string.Equals(style, "BluntHammer", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "ForceSword", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "DualMelee", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "DualPistol", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "SwordAndPistol", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "ShotgunOrShield", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "OmnissianAxeAndPlasma", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool StyleAllowsTwoHandedOffhand(string style)
+        {
+            return string.Equals(style, "OmnissianAxeAndPlasma", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
         }
 
@@ -2307,6 +2663,7 @@ namespace AutoLevelUpPro
             float avgDmg = (weap.Blueprint.WarhammerDamage + weap.Blueprint.WarhammerMaxDamage) * 0.5f;
             float basePower = avgDmg * 4.5f + weap.Blueprint.WarhammerPenetration * 1.4f + GetRarityBonus(weap) + GetKeywordBonus(prof, weap);
             float fit = EvaluateWeaponStyleFit(style, weap.Blueprint, true);
+            if (fit <= -200f) return -1000f;
             return bis + basePower + fit;
         }
     }

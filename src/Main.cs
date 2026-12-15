@@ -159,8 +159,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Smart Auto-Equip v2.1.0</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
-                "<b>智能自动加点与一键分装 v2.1.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v2.1.1</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
+                "<b>智能自动加点与一键分装 v2.1.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }

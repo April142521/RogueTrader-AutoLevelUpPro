@@ -194,11 +194,8 @@ namespace AutoLevelUpPro
                     {
                         return false;
                     }
-                    UnitPartPetOwner petOwner = master.GetOptional<UnitPartPetOwner>();
-                    if (petOwner != null && petOwner.PetIsDeactivated)
-                    {
-                        return false;
-                    }
+                    // NOTE: Do NOT reject PetIsDeactivated! Pets are deactivated while on the Voidship Bridge
+                    // or when their master is on the Bench, yet players still want them leveled & equipped!
                     return true;
                 }
 
@@ -253,6 +250,21 @@ namespace AutoLevelUpPro
             return result;
         }
 
+        public static BaseUnitEntity GetMasterPet(BaseUnitEntity master)
+        {
+            if (master == null || master.IsPet) return null;
+            try
+            {
+                if (master.Pet != null) return master.Pet;
+                UnitPartPetOwner po = master.GetOptional<UnitPartPetOwner>();
+                if (po != null && po.PetUnit != null) return po.PetUnit;
+            }
+            catch
+            {
+            }
+            return null;
+        }
+
         private static void AddUnitsToList(IEnumerable<BaseUnitEntity> source, List<BaseUnitEntity> dest, HashSet<string> seen)
         {
             if (source == null) return;
@@ -264,6 +276,17 @@ namespace AutoLevelUpPro
                 if (seen.Add(uid))
                 {
                     dest.Add(u);
+                }
+
+                // Ensure any pet belonging to a valid master (including Bridge / Bench pets!) is always listed
+                BaseUnitEntity pet = GetMasterPet(u);
+                if (pet != null && pet.Progression != null && IsRealManageableUnit(pet))
+                {
+                    string puid = pet.UniqueId ?? (pet.CharacterName + "_" + pet.GetHashCode());
+                    if (seen.Add(puid))
+                    {
+                        dest.Add(pet);
+                    }
                 }
             }
         }

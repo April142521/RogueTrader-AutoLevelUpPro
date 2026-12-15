@@ -250,6 +250,12 @@
       ],
       "BisItems": [
         "CommandersChrono_Item",
+        "DLC4_Cassia_SpaceStaff_Item",
+        "StaffOfShockAndAwe_Item",
+        "StaffOfBlood_Item",
+        "StaffofGravityControl_Item",
+        "StaffOfMindsight_Item",
+        "AstropathStaffOfMindsight_Item",
         "StarmistScarf_Item",
         "FocusIncense_Item",
         "SpiritDrape_Item",
@@ -279,6 +285,11 @@
         "WarpConductorGloves_Item",
         "TelepathsStaff_Item",
         "DivinersStaff_Item",
+        "StaffOfTheRigheousPyre_Item",
+        "StaffofEndlessFlame_Item",
+        "SolarStaff_Item",
+        "BlooddrinkingStaff_Item",
+        "TelekineticistsStaff_Item",
         "GhostHelm_Item",
         "PsykerTempestusCarapace_Item",
         "SpiritDrape_Item",
@@ -291,8 +302,8 @@
     },
     "PascalCompanion": {
       "ArmorPreference": "Heavy",
-      "PrimaryWeaponStyle": "Plasma",
-      "SecondaryWeaponStyle": "ArcOrPlasma",
+      "PrimaryWeaponStyle": "OmnissianAxeAndPlasma",
+      "SecondaryWeaponStyle": "OmnissianAxeAndArc",
       "RolePriority": 92,
       "StatKeywords": [
         "Plasma",
@@ -310,6 +321,13 @@
         "PlasmaRifleCH4Unique_Item",
         "PlasmaRifleCH4Unique2_Item",
         "PlasmaRifleUniqueCh3_Item",
+        "HandOfXenocide_OmnissiahAxe_Item",
+        "DLC3_OP_Xenarite_TechPriest_OmnissiahAxe_Item",
+        "DLC4_OmnissiahAxe_Archmilitant_Item",
+        "OmnissiahAxeCH04Unique_Item",
+        "OmnissiahAxeT2CH4_Item",
+        "Fabricator_OmnissiahAxe_Item",
+        "AOO_OmnissiahAxe_Item",
         "OverchargeGloves_Item",
         "OmnissianHolySymbol_Item",
         "ArcRifleCH4Unique_Item",
@@ -341,8 +359,12 @@
         "ForceSwordCH4Unique4_Item",
         "ForceSwordCH3Unique1_Item",
         "ForceSwordCH2Unique1_Item",
-        "BiomancersStaff_Item",
+        "StaffofEndlessFlame_Item",
+        "PyromancersStaff_Item",
         "SanctifiedStaff_Item",
+        "StaffOfTheRigheousPyre_Item",
+        "SolarStaff_Item",
+        "BiomancersStaff_Item",
         "PsykerTempestusCarapace_Item",
         "BattlePsykerBoots_Item",
         "FencingBoots_Item",
@@ -354,7 +376,7 @@
     "JaeCompanion": {
       "ArmorPreference": "LightDodge",
       "PrimaryWeaponStyle": "DualPistol",
-      "SecondaryWeaponStyle": "PistolOrSniper",
+      "SecondaryWeaponStyle": "Sniper",
       "RolePriority": 93,
       "StatKeywords": [
         "Holster",
@@ -384,7 +406,7 @@
     "YrlietCompanion": {
       "ArmorPreference": "LightDodge",
       "PrimaryWeaponStyle": "Sniper",
-      "SecondaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "DualMelee",
       "RolePriority": 95,
       "StatKeywords": [
         "Aeldari",
@@ -426,11 +448,9 @@
         "AnnihilatorAstartesBolter_Item",
         "OneAndDoneAstartesBolter_Item",
         "AstartesStormBolter_Item",
-        "AstartesBolter_Item",
         "DLC4_BloodAngels_AstartesChainsword_Item",
         "NullifyingAstartesChainsword_Item",
         "AstartesXenophaseSword_Item",
-        "AstartesPowerSword_Item",
         "AstartesChainAxeT2_Item",
         "AstartesChainswordT2_Item",
         "IronCape_Item",
@@ -440,7 +460,7 @@
     "MarazhaiCompanion": {
       "ArmorPreference": "LightDodge",
       "PrimaryWeaponStyle": "DualMelee",
-      "SecondaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "DualPistol",
       "RolePriority": 93,
       "StatKeywords": [
         "Drukhari",
@@ -509,7 +529,7 @@
     "SolomorneCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "ShotgunAndShield",
-      "SecondaryWeaponStyle": "ShotgunOrShield",
+      "SecondaryWeaponStyle": "SwordAndShield",
       "RolePriority": 94,
       "StatKeywords": [
         "Arbites",
@@ -522,9 +542,6 @@
         "Armour"
       ],
       "BisItems": [
-        "Solomorne_Shotgun_Item",
-        "Solomorne_Foehammer_Item",
-        "SolomorneShield_Item",
         "ArbitesFoehammer_Item",
         "BloodyVigilFoehammer_Item",
         "RuinFoehammer_Item",
@@ -538,8 +555,6 @@
         "BayonetKnife_Item",
         "BayonetChainKnife_Item",
         "ArbitesMarshallHelmet_Item",
-        "ArbitesHelmet_Item",
-        "ArbitesArmour_Item",
         "RecoilGloves_Item",
         "IronCape_Item"
       ]
@@ -547,7 +562,7 @@
     "StellaCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "BluntHammer",
-      "SecondaryWeaponStyle": "BluntHammer",
+      "SecondaryWeaponStyle": "FlamerOrMelta",
       "RolePriority": 96,
       "StatKeywords": [
         "Zealot",
@@ -572,7 +587,6 @@
         "DLC4_Hammer_OH_Unique_Ch4_V3_Item",
         "DLC4_Hammer_TH_Unique_Ch2_02_Item",
         "DLC4_Hammer_OH_Unique_Ch2_01_Item",
-        "Stella_Hammer_Item",
         "OrderGift_Hammer_Item",
         "Mjodlner_Hammer_Item",
         "RoaringThunder_ThunderHammer_Item",
@@ -598,8 +612,8 @@
     },
     "EogannCompanion": {
       "ArmorPreference": "Heavy",
-      "PrimaryWeaponStyle": "ArcOrPlasma",
-      "SecondaryWeaponStyle": "Plasma",
+      "PrimaryWeaponStyle": "ArcAndOmnissianAxe",
+      "SecondaryWeaponStyle": "PlasmaAndOmnissianAxe",
       "RolePriority": 94,
       "StatKeywords": [
         "Manipulus",
@@ -628,6 +642,11 @@
         "DLC3_DL_Exalt117_ArcRifle_Item",
         "DLC3_OP_Dogmatic_Technomat_ArcRifle_Item",
         "PlasmaRifleDLC3Unique_Item",
+        "OmnissiahAxe_Mani_Item",
+        "HandOfXenocide_OmnissiahAxe_Item",
+        "DLC3_OP_Xenarite_TechPriest_OmnissiahAxe_Item",
+        "OmnissiahAxeCH04Unique_Item",
+        "OmnissiahAxeT2CH4_Item",
         "ServoSkullAntigraviticImpeller_Item",
         "OverchargeGloves_Item",
         "OmnissianHolySymbol_Item",
@@ -697,7 +716,6 @@
       "BisItems": [
         "DLC4_HeavyBolterChaos_Item",
         "HeavyBolterChaos_Item",
-        "AstartesPowerSword_Item",
         "AstartesChainAxeT2_Item",
         "IronCape_Item"
       ]
@@ -799,7 +817,7 @@
     "Zealot_CareerPath": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "BluntHammer",
-      "SecondaryWeaponStyle": "BluntHammer",
+      "SecondaryWeaponStyle": "FlamerOrMelta",
       "RolePriority": 80,
       "StatKeywords": [
         "Zealot",
