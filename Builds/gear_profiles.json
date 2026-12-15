@@ -1,5 +1,5 @@
 {
-  "Version": "2.0.0",
+  "Version": "2.1.0",
   "ForbiddenItemSubstrings": [
     "HaloDevice",
     "Unlootable",
@@ -220,7 +220,6 @@
         "BlessedBolterCasing_Item",
         "DLC3_DL_Sororitas_HeavyBolter_Item",
         "SarragusHeavyBolter_Item",
-        "HeavyBolter_Item",
         "SororitasPowerArmourFury_Item",
         "SororitasPowerArmourFire_Item",
         "DLC3_DL_Sororitas_Armor_Item",
@@ -510,7 +509,7 @@
     "SolomorneCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "ShotgunAndShield",
-      "SecondaryWeaponStyle": "ShotgunAndShield",
+      "SecondaryWeaponStyle": "ShotgunOrShield",
       "RolePriority": 94,
       "StatKeywords": [
         "Arbites",
@@ -525,6 +524,7 @@
       "BisItems": [
         "Solomorne_Shotgun_Item",
         "Solomorne_Foehammer_Item",
+        "SolomorneShield_Item",
         "ArbitesFoehammer_Item",
         "BloodyVigilFoehammer_Item",
         "RuinFoehammer_Item",
@@ -535,29 +535,29 @@
         "FullAutoShotgun_Item",
         "Krieg_ShotgunCh4_Item",
         "DLC3_DL_Arbites_Shield_Item",
+        "BayonetKnife_Item",
+        "BayonetChainKnife_Item",
         "ArbitesMarshallHelmet_Item",
         "ArbitesHelmet_Item",
         "ArbitesArmour_Item",
-        "ArbitesHeavyArmourCommon_Item",
-        "DLC3_DL_Arbites_StandartArmour_Item",
         "RecoilGloves_Item",
         "IronCape_Item"
       ]
     },
     "StellaCompanion": {
       "ArmorPreference": "Heavy",
-      "PrimaryWeaponStyle": "FlamerOrMelta",
-      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "PrimaryWeaponStyle": "BluntHammer",
+      "SecondaryWeaponStyle": "BluntHammer",
       "RolePriority": 96,
       "StatKeywords": [
         "Zealot",
         "Miraculist",
-        "Flamer",
-        "Melta",
+        "Hammer",
+        "Maul",
+        "Thunder",
         "Faith",
         "Power",
         "Heavy",
-        "Sororitas",
         "Resolve"
       ],
       "BisItems": [
@@ -565,6 +565,23 @@
         "DLC4_Zealot_Boots_Ch4_Item",
         "DLC4_Zealot_Gloves_Ch4_Item",
         "DLC4_Zealot_Neck_Ch4_Item",
+        "DLC4_Hammer_TH_Unique_Ch4_V1_Item",
+        "DLC4_Hammer_TH_Unique_Ch4_V2_Item",
+        "DLC4_Hammer_OH_Unique_Ch4_V1_Item",
+        "DLC4_Hammer_OH_Unique_Ch4_V2_Item",
+        "DLC4_Hammer_OH_Unique_Ch4_V3_Item",
+        "DLC4_Hammer_TH_Unique_Ch2_02_Item",
+        "DLC4_Hammer_OH_Unique_Ch2_01_Item",
+        "Stella_Hammer_Item",
+        "OrderGift_Hammer_Item",
+        "Mjodlner_Hammer_Item",
+        "RoaringThunder_ThunderHammer_Item",
+        "ThunderHammerCognatius_Item",
+        "PowerMaulT2CH5_Item",
+        "PowerMaulT2CH4_Item",
+        "BloodySacramentPowerMaul_Item",
+        "BonebreakingMaul_PowerMaul_Item",
+        "CoffinmakersSledgeMaul_Item",
         "DLC4_Zealot_Hat_Ch2_Item",
         "DLC4_Zealot_Ring_Ch2_Item",
         "DLC4_Zealot_Back_Ch2_Item",
@@ -572,15 +589,10 @@
         "DLC4_Zealot_Gloves_Ch2_Item",
         "DLC4_Zealot_Neck_Ch2_Item",
         "ZealotCloak_Item",
-        "JudexHeavyFlamer_Item",
-        "FlamerCH05Unique_Item",
-        "MeltaCH4Unique_Item",
-        "PowerClaymoreFaith_Item",
         "Miraculist_Sanctic_Amulet_Item",
         "Miraculist_Sanctic_Ring_Ch4_Item",
         "Miraculist_Pyromancy_Amulet_Item",
         "Miraculist_Pyromancy_Ring_Ch4_Item",
-        "SororitasPowerArmourFire_Item",
         "DragonScalePowerArmour_Item"
       ]
     },
@@ -786,20 +798,22 @@
     },
     "Zealot_CareerPath": {
       "ArmorPreference": "Heavy",
-      "PrimaryWeaponStyle": "FlamerOrMelta",
-      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "PrimaryWeaponStyle": "BluntHammer",
+      "SecondaryWeaponStyle": "BluntHammer",
       "RolePriority": 80,
       "StatKeywords": [
         "Zealot",
-        "Flamer",
-        "Melta",
+        "Hammer",
+        "Maul",
+        "Thunder",
         "Faith",
         "Heavy",
         "Power"
       ],
       "BisItems": [
         "ZealotCloak_Item",
-        "JudexHeavyFlamer_Item"
+        "OrderGift_Hammer_Item",
+        "RoaringThunder_ThunderHammer_Item"
       ]
     }
   }

@@ -30,8 +30,6 @@ namespace AutoLevelUpPro
         private static string _plannerStatusZh = "";
         private static bool _plannerStatusError;
         private static string _expandedGearUnitGuid = "";
-        private static bool _equipIncludeBench = true;
-        private static bool _equipFillEmptyOnly = false;
         private static bool _showEquipLogs = false;
         private static string _equipStatusEn = "";
         private static string _equipStatusZh = "";
@@ -161,8 +159,8 @@ namespace AutoLevelUpPro
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Smart Auto-Equip v2.0.1</b> (DLC1-DLC4 + rt-planner + Auto-Equip)",
-                "<b>智能自动加点与一键分装 v2.0.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 一键分装）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v2.1.0</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
+                "<b>智能自动加点与一键分装 v2.1.0</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -471,7 +469,7 @@ namespace AutoLevelUpPro
                         {
                             string eEn;
                             string eZh;
-                            bool ok = AutoEquipEngine.AutoEquipSingleUnit(u, _equipFillEmptyOnly, out eEn, out eZh);
+                            bool ok = AutoEquipEngine.AutoEquipSingleUnit(u, Settings.EquipFillEmptyOnly, out eEn, out eZh);
                             _equipStatusEn = eEn;
                             _equipStatusZh = eZh;
                             _equipStatusError = !ok;
@@ -536,15 +534,25 @@ namespace AutoLevelUpPro
                     "按论坛最强契合度解决神器冲突（首发 6 人组+使魔优先，第二轮替补席分剩余装备）；支持给生化獒犬/渡鸦/伺服颅骨/猎鹰自动装协议芯片，绝不碰植入物/消耗品/货舱/光环装置。") + "</color>", eqHintStyle);
 
                 GUILayout.BeginHorizontal();
-                _equipIncludeBench = GUILayout.Toggle(
-                    _equipIncludeBench,
+                bool newBench = GUILayout.Toggle(
+                    Settings.EquipIncludeBench,
                     UiText.T(" Also equip Bench with remaining stash gear", " 替补席顺延分配仓库剩余装备"),
                     GUILayout.ExpandWidth(false));
+                if (newBench != Settings.EquipIncludeBench)
+                {
+                    Settings.EquipIncludeBench = newBench;
+                    SaveSettings();
+                }
                 GUILayout.Space(12f);
-                _equipFillEmptyOnly = GUILayout.Toggle(
-                    _equipFillEmptyOnly,
+                bool newEmptyOnly = GUILayout.Toggle(
+                    Settings.EquipFillEmptyOnly,
                     UiText.T(" Fill empty slots only (keep current gear)", " 仅补空槽（不替换身上现有装备）"),
                     GUILayout.ExpandWidth(false));
+                if (newEmptyOnly != Settings.EquipFillEmptyOnly)
+                {
+                    Settings.EquipFillEmptyOnly = newEmptyOnly;
+                    SaveSettings();
+                }
                 GUILayout.EndHorizontal();
 
                 GUILayout.BeginHorizontal();
@@ -552,7 +560,7 @@ namespace AutoLevelUpPro
                 {
                     string eEn;
                     string eZh;
-                    bool ok = AutoEquipEngine.AutoEquipParty(false, _equipIncludeBench, _equipFillEmptyOnly, out eEn, out eZh);
+                    bool ok = AutoEquipEngine.AutoEquipParty(false, Settings.EquipIncludeBench, Settings.EquipFillEmptyOnly, out eEn, out eZh);
                     _equipStatusEn = eEn;
                     _equipStatusZh = eZh;
                     _equipStatusError = !ok;
@@ -561,7 +569,7 @@ namespace AutoLevelUpPro
                 {
                     string eEn;
                     string eZh;
-                    bool ok = AutoEquipEngine.AutoEquipParty(true, _equipIncludeBench, _equipFillEmptyOnly, out eEn, out eZh);
+                    bool ok = AutoEquipEngine.AutoEquipParty(true, Settings.EquipIncludeBench, Settings.EquipFillEmptyOnly, out eEn, out eZh);
                     _equipStatusEn = eEn;
                     _equipStatusZh = eZh;
                     _equipStatusError = !ok;
@@ -579,15 +587,17 @@ namespace AutoLevelUpPro
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
 
-                int hiddenNpcCount;
-                int hiddenItemCount;
-                AutoEquipEngine.CountHiddenNpcGear(out hiddenNpcCount, out hiddenItemCount);
-                if (hiddenNpcCount > 0 && hiddenItemCount > 0)
+                int trappedBagNpcs;
+                int trappedBagItems;
+                int totalHiddenNpcs;
+                int totalHiddenItems;
+                AutoEquipEngine.CountHiddenNpcGear(out trappedBagNpcs, out trappedBagItems, out totalHiddenNpcs, out totalHiddenItems);
+                if (trappedBagItems > 0)
                 {
                     GUILayout.BeginHorizontal();
                     string recoverLabel = zh
-                        ? string.Format("找回离队/临时 NPC 身上的装备（检测到 {0} 名隐藏 NPC 共 {1} 件，v2.0.0 误吞急救）", hiddenNpcCount, hiddenItemCount)
-                        : string.Format("Recover Gear from Ex/Temp NPCs ({0} hidden NPCs, {1} items - v2.0.0 fix)", hiddenNpcCount, hiddenItemCount);
+                        ? string.Format("找回离队/临时 NPC 私人背包中被吞的装备（检测到 {0} 人共 {1} 件，v2.0.0 急救）", trappedBagNpcs, trappedBagItems)
+                        : string.Format("Recover Swallowed Gear from Ex/Temp NPCs ({0} NPCs, {1} items - v2.0.0 fix)", trappedBagNpcs, trappedBagItems);
                     if (GUILayout.Button(recoverLabel, GUILayout.ExpandWidth(true)))
                     {
                         string rEn;
@@ -613,6 +623,18 @@ namespace AutoLevelUpPro
                 _showEquipLogs = GUILayout.Toggle(_showEquipLogs, UiText.T(
                     string.Format(" Show Auto-Equip Swap Log ({0})", AutoEquipEngine.RecentLogs.Count),
                     string.Format(" 查看换装明细日志 ({0})", AutoEquipEngine.RecentLogs.Count)));
+                if (totalHiddenItems > 0 && trappedBagItems == 0)
+                {
+                    if (GUILayout.Button(UiText.T("v2.0.0 Recover Ex-NPC Gear", "v2.0.0 找回离队NPC装"), GUILayout.ExpandWidth(false)))
+                    {
+                        string rEn;
+                        string rZh;
+                        bool ok = AutoEquipEngine.RecoverGearFromHiddenNpcs(out rEn, out rZh);
+                        _equipStatusEn = rEn;
+                        _equipStatusZh = rZh;
+                        _equipStatusError = !ok;
+                    }
+                }
                 if (_showEquipLogs && GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.ExpandWidth(false)))
                 {
                     AutoEquipEngine.ClearLogs();

@@ -1,5 +1,5 @@
 {
-  "Version": "2.0.0",
+  "Version": "2.1.0",
   "PcBuilds": [
     {
       "Id": "pc_noble_archmilitant",
@@ -86,7 +86,7 @@
         "Eager Subordinates",
         "Rigorous Training",
         "It Will Not Die",
-        "Nimble",
+        "Duelling Mastery",
         "Veteran_Wildfire_Feature",
         "Veteran_ConfidentApproach_Feature",
         "Veteran_RecklessRush_Feature",
@@ -179,6 +179,7 @@
         "Sworn Enemy",
         "Reckless Strike",
         "Endure",
+        "Dual-Weapon Combat",
         "Peak Condition",
         "Deathdealer",
         "Extermination",
@@ -1410,8 +1411,8 @@
         "Veteran_RecklessRush_Feature",
         "Veteran_DevastatingAttack_Feature"
       ],
-      "GearTipsEn": "Weapons: Flamer / Heavy Flamer / Melta or Chainsword + Bolt Pistol (Zealot Faith + Arch-Militant Versatility!) | Armor: Ecclesiarchy Medium/Heavy Armour | Accessories & Implants: Resolve/Faith Amulets (scales Miraculist miracles!), Blessed Bolter Casing or Burn-boosting Gloves, +WP/+BS/+WS/+TGH Augmetics.",
-      "GearTipsZh": "武器：火焰喷射器/热熔枪或链锯剑 + 爆弹手枪（狂信徒信仰+首席战士多面手）｜护甲：国教中甲/重甲｜饰品与植入物：加决心/信仰护符（强化圣迹士奇迹效果）、祝圣爆弹壳或燃烧增伤护手，以及加意志/弹道/武器技能/坚韧植入物。"
+      "GearTipsEn": "Weapons: Blunt Weapons ONLY — Two-Handed Thunder Hammer / Zealot Hammer or Dual One-Handed Power Mauls/Hammers (REQUIRED to trigger Thunderous Echo & Zealous Throw!) | Armor: Heavy Armour / Power Armour | Accessories & Implants: DLC4 Zealot Relics, Miraculist Faith/Resolve Amulets & Rings, +WS/+STR/+WP/+TGH Augmetics.",
+      "GearTipsZh": "武器：必须使用钝击武器——双手雷霆战锤/狂信徒战锤，或双持单手动力权杖/单手战锤（触发【雷霆回响】与【狂热投掷】的硬前提！）｜护甲：重甲/动力甲｜饰品与植入物：DLC4 狂信徒专属圣物、圣迹士信仰/决心护符与戒指，以及加武器技能/力量/意志/坚韧植入物。"
     },
     "EogannCompanion": {
       "Id": "eogunn_manipulus_strategist",
@@ -1452,6 +1453,7 @@
         "Servo-Skull Swarm Proficiency",
         "It Will Not Die",
         "Swift Movements",
+        "Heavy Armour Proficiency",
         "Plasma Weapon Proficiency",
         "Manipulus_Talent01_Feature",
         "Manipulus_Talent02_Feature",
@@ -1717,6 +1719,7 @@
       ],
       "PriorityFeatures": [
         "Rapid Fire",
+        "Heavy Armour Proficiency",
         "Concentrated Fire",
         "Revel in Slaughter",
         "Wildfire",
@@ -1852,6 +1855,7 @@
         "Reckless Abandon",
         "Carnival of Misery",
         "Anatomy Expert",
+        "Dual-Weapon Combat",
         "Peak Condition",
         "Deathdealer",
         "Extermination",
@@ -1893,6 +1897,7 @@
         "Zealot_Shattering_Feature",
         "Zealot_StrikingWave_Feature",
         "Zealot_FocusedThrow_Feature",
+        "Heavy Armour Proficiency",
         "Wildfire",
         "Confident Approach",
         "Reckless Rush",
@@ -1901,8 +1906,8 @@
         "Extermination",
         "Destroyer"
       ],
-      "GearTipsEn": "Weapons: Flamer / Melta / Chainsword + Bolt Pistol | Armor: Medium/Heavy Faith Armour | Accessories: Resolve Amulets, Burn/Melee Gloves, +WP/+BS/+WS Augmetics.",
-      "GearTipsZh": "武器：火焰喷射器/热熔枪/链锯剑 + 爆弹手枪｜护甲：中重甲｜饰品与植入物：决心/信仰护符、燃烧/近战护手、加意志/弹道/武器技能植入物。"
+      "GearTipsEn": "Weapons: Two-Handed Thunder Hammer or Dual One-Handed Power Mauls/Hammers (required for Thunderous Echo & Zealous Throw!) | Armor: Heavy Armour / Power Armour | Accessories: Zealot Relics, Resolve/Faith Amulets, +WS/+STR/+WP/+TGH Augmetics.",
+      "GearTipsZh": "武器：双手雷霆战锤或双持单手动力权杖/战锤（触发【雷霆回响】与【狂热投掷】必需钝器）｜护甲：重甲/动力甲｜饰品与植入物：狂信徒圣物、决心/信仰护符、加武器技能/力量/意志/坚韧植入物。"
     }
   },
   "GlobalMetaFallbackFeatures": [
@@ -1918,7 +1923,6 @@
     "Destroyer",
     "Pinpoint Accuracy",
     "It Will Not Die",
-    "Nimble",
     "Flagship",
     "Eager Subordinates",
     "Attention!",

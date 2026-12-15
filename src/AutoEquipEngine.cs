@@ -42,6 +42,9 @@ namespace AutoLevelUpPro
         private static readonly List<string> _recentLogs = new List<string>();
         private static GearProfilesDatabase _gearDb;
         private static string _gearJsonPath;
+        private static string _itemTagsJsonPath;
+        private static Dictionary<string, string> _itemDescTags =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static List<SlotSnapshot> _lastUndoSnapshot;
 
         public static string LastLoadStatus { get; private set; }
@@ -85,9 +88,51 @@ namespace AutoLevelUpPro
             public bool IsCurrentItem;
         }
 
+        private class UnitCapabilities
+        {
+            public bool IsSoldier;
+            public bool IsWarrior;
+            public bool IsOfficer;
+            public bool IsOperative;
+            public bool IsBladeDancer;
+            public bool IsZealot;
+            public bool IsVanguard;
+            public bool IsAssassin;
+            public bool IsArchMilitant;
+            public bool IsBountyHunter;
+            public bool IsStrategist;
+            public bool IsTactician;
+            public bool IsExecutioner;
+            public bool IsOverseer;
+            public bool IsPsyker;
+            public bool IsNavigator;
+
+            public bool PrimaryIsMelee;
+            public bool PrimaryIsRanged;
+            public bool HasAnyMelee;
+            public bool HasAnyRanged;
+
+            public bool UsesShotgun;
+            public bool UsesBolter;
+            public bool UsesPlasma;
+            public bool UsesFlamer;
+            public bool UsesMelta;
+            public bool UsesLas;
+            public bool UsesSniper;
+            public bool UsesPistol;
+            public bool UsesHeavyWeap;
+            public bool UsesShield;
+            public bool UsesDual;
+            public bool Uses2H;
+            public bool UsesBurst;
+            public bool UsesForce;
+            public bool UsesArc;
+        }
+
         public static void Initialize(string modPath)
         {
             _gearJsonPath = Path.Combine(modPath, "Builds", "gear_profiles.json");
+            _itemTagsJsonPath = Path.Combine(modPath, "Builds", "item_tags.json");
             ReloadGearDatabase();
         }
 
@@ -117,6 +162,7 @@ namespace AutoLevelUpPro
 
         public static void ReloadGearDatabase()
         {
+            LoadItemSemanticTags();
             try
             {
                 if (!string.IsNullOrEmpty(_gearJsonPath) && File.Exists(_gearJsonPath))
@@ -131,7 +177,7 @@ namespace AutoLevelUpPro
                         else
                             db.Profiles = new Dictionary<string, GearProfile>(db.Profiles, StringComparer.OrdinalIgnoreCase);
                         _gearDb = db;
-                        LastLoadStatus = string.Format("gear_profiles.json ready ({0} profiles)", db.Profiles.Count);
+                        LastLoadStatus = string.Format("gear_profiles.json ready ({0} profiles, {1} tagged items)", db.Profiles.Count, _itemDescTags.Count);
                         return;
                     }
                 }
@@ -147,6 +193,37 @@ namespace AutoLevelUpPro
                     Main.ModEntry.Logger.Error(LastLoadStatus);
                 }
             }
+        }
+
+        private static void LoadItemSemanticTags()
+        {
+            Dictionary<string, string> loaded = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (!string.IsNullOrEmpty(_itemTagsJsonPath) && File.Exists(_itemTagsJsonPath))
+                {
+                    string json = File.ReadAllText(_itemTagsJsonPath, Encoding.UTF8);
+                    Dictionary<string, string> parsed = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                    if (parsed != null)
+                    {
+                        foreach (KeyValuePair<string, string> kv in parsed)
+                        {
+                            if (!string.IsNullOrEmpty(kv.Key) && !string.IsNullOrEmpty(kv.Value))
+                            {
+                                loaded[kv.Key] = kv.Value;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                if (Main.ModEntry != null)
+                {
+                    Main.ModEntry.Logger.Warning("Failed to load item_tags.json: " + ex.Message);
+                }
+            }
+            _itemDescTags = loaded;
         }
 
         public static GearProfile ResolveGearProfile(BaseUnitEntity unit)
@@ -378,7 +455,7 @@ namespace AutoLevelUpPro
             else if (hasShotgun)
             {
                 dyn.PrimaryWeaponStyle = "ShotgunAndShield";
-                dyn.SecondaryWeaponStyle = "ShotgunAndShield";
+                dyn.SecondaryWeaponStyle = "ShotgunOrShield";
             }
             else if (hasPlasma)
             {
@@ -390,7 +467,12 @@ namespace AutoLevelUpPro
                 dyn.PrimaryWeaponStyle = "HeavyBolter";
                 dyn.SecondaryWeaponStyle = (hasFlamer || hasMelta) ? "FlamerOrMelta" : "Bolter";
             }
-            else if (hasFlamer || hasMelta || t1.IndexOf("Zealot", StringComparison.OrdinalIgnoreCase) >= 0)
+            else if (t1.IndexOf("Zealot", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                dyn.PrimaryWeaponStyle = "BluntHammer";
+                dyn.SecondaryWeaponStyle = "BluntHammer";
+            }
+            else if (hasFlamer || hasMelta)
             {
                 dyn.PrimaryWeaponStyle = "FlamerOrMelta";
                 dyn.SecondaryWeaponStyle = "TwoHandedMelee";
@@ -727,10 +809,12 @@ namespace AutoLevelUpPro
             }
         }
 
-        public static void CountHiddenNpcGear(out int npcCount, out int itemCount)
+        public static void CountHiddenNpcGear(out int trappedBagNpcs, out int trappedBagItems, out int totalHiddenNpcs, out int totalHiddenItems)
         {
-            npcCount = 0;
-            itemCount = 0;
+            trappedBagNpcs = 0;
+            trappedBagItems = 0;
+            totalHiddenNpcs = 0;
+            totalHiddenItems = 0;
             if (!Game.HasInstance || Game.Instance.Player == null || Game.Instance.Player.AllCharacters == null)
             {
                 return;
@@ -742,7 +826,8 @@ namespace AutoLevelUpPro
                 BaseUnitEntity u = all[i];
                 if (!IsHiddenExOrTempNpc(u)) continue;
 
-                int foundOnNpc = 0;
+                int bagFound = 0;
+                int slotFound = 0;
                 try
                 {
                     if (u.Inventory != null && u.Inventory.Collection != null && u.Inventory.Collection != playerInv)
@@ -752,7 +837,7 @@ namespace AutoLevelUpPro
                             ItemEntity it = u.Inventory.Collection.Items[k];
                             if (it != null && it.HoldingSlot == null && IsItemAllowed(it))
                             {
-                                foundOnNpc++;
+                                bagFound++;
                             }
                         }
                     }
@@ -764,7 +849,7 @@ namespace AutoLevelUpPro
                         ItemSlot sl = slots[s];
                         if (sl != null && sl.HasItem && sl.CanRemoveItem() && IsItemAllowed(sl.MaybeItem))
                         {
-                            foundOnNpc++;
+                            slotFound++;
                         }
                     }
                     if (body.HandsEquipmentSets != null)
@@ -775,9 +860,9 @@ namespace AutoLevelUpPro
                             HandsEquipmentSet hs = body.HandsEquipmentSets[h];
                             if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
                             if (hs.PrimaryHand != null && hs.PrimaryHand.HasItem && hs.PrimaryHand.CanRemoveItem() && IsItemAllowed(hs.PrimaryHand.MaybeItem))
-                                foundOnNpc++;
+                                slotFound++;
                             if (hs.SecondaryHand != null && hs.SecondaryHand.HasItem && hs.SecondaryHand.CanRemoveItem() && IsItemAllowed(hs.SecondaryHand.MaybeItem))
-                                foundOnNpc++;
+                                slotFound++;
                         }
                     }
                 }
@@ -785,10 +870,15 @@ namespace AutoLevelUpPro
                 {
                 }
 
-                if (foundOnNpc > 0)
+                if (bagFound > 0)
                 {
-                    npcCount++;
-                    itemCount += foundOnNpc;
+                    trappedBagNpcs++;
+                    trappedBagItems += bagFound;
+                }
+                if (bagFound + slotFound > 0)
+                {
+                    totalHiddenNpcs++;
+                    totalHiddenItems += (bagFound + slotFound);
                 }
             }
         }
@@ -1140,13 +1230,47 @@ namespace AutoLevelUpPro
             HashSet<ItemEntity> claimedItems = new HashSet<ItemEntity>();
 
             // =========================================================================
-            // PHASE 1: Global Optimal Assignment for Armor & Accessories (Non-Weapons)
+            // PHASE 1: Global Optimal Assignment for Armor
             // =========================================================================
+            swaps += EquipNonWeaponSlotsPass(group, profiles, null, pool, claimedItems, true, fillEmptyOnly);
+
+            // =========================================================================
+            // PHASE 2: Global Optimal Assignment for Weapon Set 1 (Primary) & Set 2 (Secondary)
+            // =========================================================================
+            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 0, fillEmptyOnly);
+            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 1, fillEmptyOnly);
+
+            // =========================================================================
+            // PHASE 3: Build live UnitCapabilities (seeing ACTUAL equipped weapons + careers)
+            //          and run Semantic Global Optimal Assignment for Accessories & PetProtocols!
+            // =========================================================================
+            Dictionary<BaseUnitEntity, UnitCapabilities> capsMap = new Dictionary<BaseUnitEntity, UnitCapabilities>();
+            for (int i = 0; i < group.Count; i++)
+            {
+                BaseUnitEntity u = group[i];
+                capsMap[u] = BuildUnitCapabilities(u, profiles[u]);
+            }
+            swaps += EquipNonWeaponSlotsPass(group, profiles, capsMap, pool, claimedItems, false, fillEmptyOnly);
+
+            return swaps;
+        }
+
+        private static int EquipNonWeaponSlotsPass(
+            List<BaseUnitEntity> group,
+            Dictionary<BaseUnitEntity, GearProfile> profiles,
+            Dictionary<BaseUnitEntity, UnitCapabilities> capsMap,
+            List<ItemEntity> pool,
+            HashSet<ItemEntity> claimedItems,
+            bool armorOnlyPass,
+            bool fillEmptyOnly)
+        {
+            int swaps = 0;
             List<EquipCandidate> accCandidates = new List<EquipCandidate>();
             for (int uIdx = 0; uIdx < group.Count; uIdx++)
             {
                 BaseUnitEntity u = group[uIdx];
                 GearProfile prof = profiles[u];
+                UnitCapabilities caps = (capsMap != null && capsMap.ContainsKey(u)) ? capsMap[u] : null;
                 PartUnitBody body = u.Body;
                 List<ItemSlot> slots = GetManagedNonWeaponSlots(u, body);
 
@@ -1154,16 +1278,21 @@ namespace AutoLevelUpPro
                 {
                     ItemSlot slot = slots[sIdx];
                     if (slot == null || !slot.Active || slot.Disabled) continue;
+
+                    bool isArmorSlot = (slot == body.Armor);
+                    if (armorOnlyPass && !isArmorSlot) continue;
+                    if (!armorOnlyPass && isArmorSlot) continue;
+
                     if (fillEmptyOnly && slot.HasItem) continue;
                     if (slot.HasItem && !slot.CanRemoveItem()) continue;
 
-                    bool isArmorSlot = (slot == body.Armor);
                     bool isPetSlot = (slot == body.PetProtocol);
                     string slotLabel = GetSlotLabel(body, slot);
 
                     for (int pIdx = 0; pIdx < pool.Count; pIdx++)
                     {
                         ItemEntity item = pool[pIdx];
+                        if (claimedItems.Contains(item)) continue;
                         if (isArmorSlot)
                         {
                             if (!(item is ItemEntityArmor)) continue;
@@ -1192,7 +1321,10 @@ namespace AutoLevelUpPro
 
                         float score = isArmorSlot
                             ? ScoreArmor(prof, item as ItemEntityArmor)
-                            : (isPetSlot ? ScorePetProtocol(item) : ScoreAccessory(prof, item));
+                            : (isPetSlot ? ScorePetProtocol(item) : ScoreAccessory(caps, prof, item));
+
+                        // Refuse blatantly off-role / unusable accessories (e.g. Run-and-Gun/Ranged gloves on Melee Abelard, or Malpian Shroud on Ranged Solomorne!)
+                        if (!isArmorSlot && !isPetSlot && score < -100f) continue;
 
                         if (isCur) score += 5f; // tiny stability bonus to avoid churning equal items
 
@@ -1238,11 +1370,42 @@ namespace AutoLevelUpPro
                 }
             }
 
-            // =========================================================================
-            // PHASE 2: Global Optimal Assignment for Weapon Set 1 (Primary) & Set 2 (Secondary)
-            // =========================================================================
-            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 0, fillEmptyOnly);
-            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 1, fillEmptyOnly);
+            // In Full-Optimize accessory pass, unequip any leftover blatantly off-role dead-weight item (score < -250)
+            // back to shared stash (e.g. cleaning up old v2.0.0 ranged gloves on Abelard if no replacement glove was available)
+            if (!armorOnlyPass && !fillEmptyOnly)
+            {
+                for (int uIdx = 0; uIdx < group.Count; uIdx++)
+                {
+                    BaseUnitEntity u = group[uIdx];
+                    if (u == null || u.IsPet || u.Body == null) continue;
+                    GearProfile prof = profiles[u];
+                    UnitCapabilities caps = (capsMap != null && capsMap.ContainsKey(u)) ? capsMap[u] : null;
+                    PartUnitBody body = u.Body;
+                    List<ItemSlot> slots = GetManagedNonWeaponSlots(u, body);
+                    for (int sIdx = 0; sIdx < slots.Count; sIdx++)
+                    {
+                        ItemSlot sl = slots[sIdx];
+                        if (sl == null || sl == body.Armor || sl == body.PetProtocol) continue;
+                        if (filledSlots.Contains(sl) || !sl.HasItem || !sl.CanRemoveItem()) continue;
+                        ItemEntity cur = sl.MaybeItem;
+                        if (!IsItemAllowed(cur)) continue;
+                        float curScore = ScoreAccessory(caps, prof, cur);
+                        if (curScore < -250f)
+                        {
+                            try
+                            {
+                                string oldName = cur.Name ?? "Item";
+                                sl.RemoveItem(false, false);
+                                AddLog(string.Format("{0} [{1}]: {2} -> (Unequipped off-role item)", u.CharacterName, GetSlotLabel(body, sl), oldName));
+                                swaps++;
+                            }
+                            catch
+                            {
+                            }
+                        }
+                    }
+                }
+            }
 
             return swaps;
         }
@@ -1612,11 +1775,298 @@ namespace AutoLevelUpPro
             return score;
         }
 
-        private static float ScoreAccessory(GearProfile prof, ItemEntity item)
+        private static UnitCapabilities BuildUnitCapabilities(BaseUnitEntity u, GearProfile prof)
+        {
+            UnitCapabilities c = new UnitCapabilities();
+            if (u == null) return c;
+
+            try
+            {
+                if (u.Progression != null)
+                {
+                    foreach (ValueTuple<BlueprintCareerPath, int> entry in u.Progression.AllCareerPaths)
+                    {
+                        BlueprintCareerPath path = entry.Item1;
+                        if (path == null) continue;
+                        string n = path.name ?? "";
+                        if (n.IndexOf("Soldier", StringComparison.OrdinalIgnoreCase) >= 0) c.IsSoldier = true;
+                        if (n.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("Warrior", StringComparison.OrdinalIgnoreCase) >= 0) c.IsWarrior = true;
+                        if (n.IndexOf("Leader", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("Officer", StringComparison.OrdinalIgnoreCase) >= 0) c.IsOfficer = true;
+                        if (n.IndexOf("Adept", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("Operative", StringComparison.OrdinalIgnoreCase) >= 0) c.IsOperative = true;
+                        if (n.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("BladeDancer", StringComparison.OrdinalIgnoreCase) >= 0) c.IsBladeDancer = true;
+                        if (n.IndexOf("Zealot", StringComparison.OrdinalIgnoreCase) >= 0) c.IsZealot = true;
+                        if (n.IndexOf("Vanguard", StringComparison.OrdinalIgnoreCase) >= 0) c.IsVanguard = true;
+                        if (n.IndexOf("Assassin", StringComparison.OrdinalIgnoreCase) >= 0) c.IsAssassin = true;
+                        if (n.IndexOf("Veteran", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("ArchMilitant", StringComparison.OrdinalIgnoreCase) >= 0) c.IsArchMilitant = true;
+                        if (n.IndexOf("Hunter", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            n.IndexOf("BountyHunter", StringComparison.OrdinalIgnoreCase) >= 0) c.IsBountyHunter = true;
+                        if (n.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0) c.IsStrategist = true;
+                        if (n.IndexOf("Tactician", StringComparison.OrdinalIgnoreCase) >= 0) c.IsTactician = true;
+                        if (n.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0) c.IsExecutioner = true;
+                        if (n.IndexOf("Overseer", StringComparison.OrdinalIgnoreCase) >= 0) c.IsOverseer = true;
+                    }
+                }
+
+                if (u.Facts != null)
+                {
+                    foreach (EntityFact fact in u.Facts.List)
+                    {
+                        if (fact == null || fact.Blueprint == null) continue;
+                        string fn = fact.Blueprint.name ?? "";
+                        if (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsPsyker = true;
+                        if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsNavigator = true;
+                        if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.UsesDual = true;
+                    }
+                }
+
+                // Inspect ACTUALLY EQUIPPED weapons & shields in Set 1 & Set 2!
+                if (u.Body != null && u.Body.HandsEquipmentSets != null)
+                {
+                    int maxSets = Math.Min(2, u.Body.HandsEquipmentSets.Count);
+                    for (int h = 0; h < maxSets; h++)
+                    {
+                        HandsEquipmentSet hs = u.Body.HandsEquipmentSets[h];
+                        if (hs == null) continue;
+                        ItemEntity pItem = hs.PrimaryHand != null ? hs.PrimaryHand.MaybeItem : null;
+                        ItemEntity sItem = hs.SecondaryHand != null ? hs.SecondaryHand.MaybeItem : null;
+
+                        InspectEquippedWeapon(c, pItem, h == 0);
+                        InspectEquippedWeapon(c, sItem, h == 0);
+
+                        if (pItem is ItemEntityWeapon && sItem is ItemEntityWeapon &&
+                            !((ItemEntityWeapon)pItem).HoldInTwoHands && !((ItemEntityWeapon)sItem).IsShield)
+                        {
+                            c.UsesDual = true;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            // Fallback from profile style if a weapon set was empty
+            if (!c.PrimaryIsMelee && !c.PrimaryIsRanged && prof != null)
+            {
+                string st = prof.PrimaryWeaponStyle ?? "";
+                if (st.IndexOf("Melee", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    st.IndexOf("Sword", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    c.PrimaryIsMelee = true;
+                    c.HasAnyMelee = true;
+                }
+                else if (st.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    c.PrimaryIsRanged = true;
+                    c.HasAnyRanged = true;
+                }
+                if (st.IndexOf("Shotgun", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesShotgun = true;
+                if (st.IndexOf("Bolter", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesBolter = true;
+                if (st.IndexOf("Plasma", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesPlasma = true;
+                if (st.IndexOf("Flamer", StringComparison.OrdinalIgnoreCase) >= 0) { c.UsesFlamer = true; c.UsesMelta = true; }
+                if (st.IndexOf("Sniper", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesSniper = true;
+                if (st.IndexOf("Pistol", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesPistol = true;
+                if (st.IndexOf("Shield", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesShield = true;
+            }
+
+            return c;
+        }
+
+        private static void InspectEquippedWeapon(UnitCapabilities c, ItemEntity item, bool isPrimarySet)
+        {
+            if (item == null) return;
+            if (item is ItemEntityShield)
+            {
+                c.UsesShield = true;
+                return;
+            }
+            ItemEntityWeapon w = item as ItemEntityWeapon;
+            if (w == null || w.Blueprint == null) return;
+            if (w.IsShield)
+            {
+                c.UsesShield = true;
+                return;
+            }
+
+            BlueprintItemWeapon bp = w.Blueprint;
+            if (bp.IsNatural) return;
+
+            if (bp.IsMelee)
+            {
+                c.HasAnyMelee = true;
+                if (isPrimarySet) c.PrimaryIsMelee = true;
+            }
+            if (bp.IsRanged)
+            {
+                c.HasAnyRanged = true;
+                if (isPrimarySet) c.PrimaryIsRanged = true;
+            }
+            if (bp.IsTwoHanded || w.HoldInTwoHands) c.Uses2H = true;
+            if (bp.RateOfFire >= 3 || bp.Classification == WeaponClassification.FullAuto) c.UsesBurst = true;
+
+            if (bp.Category == WeaponCategory.Heavy) c.UsesHeavyWeap = true;
+            if (bp.Category == WeaponCategory.Pistol || bp.Classification == WeaponClassification.Pistol) c.UsesPistol = true;
+            if (bp.Classification == WeaponClassification.Shotgun) c.UsesShotgun = true;
+            if (bp.Classification == WeaponClassification.SniperRifle) c.UsesSniper = true;
+            if (bp.Classification == WeaponClassification.ArcRifle) c.UsesArc = true;
+
+            if (bp.Family == WeaponFamily.Bolt) c.UsesBolter = true;
+            if (bp.Family == WeaponFamily.Plasma) c.UsesPlasma = true;
+            if (bp.Family == WeaponFamily.Flame) c.UsesFlamer = true;
+            if (bp.Family == WeaponFamily.Melta) c.UsesMelta = true;
+            if (bp.Family == WeaponFamily.Laser) c.UsesLas = true;
+            if (bp.Family == WeaponFamily.Force) c.UsesForce = true;
+        }
+
+        private static string GetItemSemanticTags(ItemEntity item)
+        {
+            if (item == null || item.Blueprint == null) return "";
+            try
+            {
+                if (_itemDescTags != null && _itemDescTags.Count > 0 && item.Blueprint.LocalizedDescription != null)
+                {
+                    string key = item.Blueprint.LocalizedDescription.Key;
+                    string tags;
+                    if (!string.IsNullOrEmpty(key) && _itemDescTags.TryGetValue(key, out tags))
+                    {
+                        return tags;
+                    }
+                    if (item.Blueprint.LocalizedDescription.Shared != null &&
+                        item.Blueprint.LocalizedDescription.Shared.String != null)
+                    {
+                        string skey = item.Blueprint.LocalizedDescription.Shared.String.Key;
+                        if (!string.IsNullOrEmpty(skey) && _itemDescTags.TryGetValue(skey, out tags))
+                        {
+                            return tags;
+                        }
+                    }
+                }
+
+                // Fallback for future patches/modded items not in item_tags.json: inspect live localized Description (EN + ZH)
+                string desc = item.Description ?? "";
+                if (string.IsNullOrEmpty(desc)) return "";
+                StringBuilder sb = new StringBuilder();
+                if (desc.IndexOf("Run and Gun", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("奔袭射击", StringComparison.Ordinal) >= 0)
+                    sb.Append("REQ_SOLDIER,RANGED_ONLY,");
+                if (desc.IndexOf("psychic power", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("psy rating", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    desc.IndexOf("灵能能力", StringComparison.Ordinal) >= 0 || desc.IndexOf("灵能等级", StringComparison.Ordinal) >= 0)
+                    sb.Append("REQ_PSYKER,");
+                if (desc.IndexOf("Navigator power", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("导航者能力", StringComparison.Ordinal) >= 0)
+                    sb.Append("REQ_NAVIGATOR,");
+                bool hasZhRanged = desc.IndexOf("远程攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("远程武器", StringComparison.Ordinal) >= 0 ||
+                                   desc.IndexOf("ranged attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("ranged weapon", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool hasZhMelee = desc.IndexOf("近战攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("近战武器", StringComparison.Ordinal) >= 0 ||
+                                  desc.IndexOf("melee attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("melee weapon", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (hasZhRanged && !hasZhMelee) sb.Append("RANGED_ONLY,");
+                else if (hasZhMelee && !hasZhRanged) sb.Append("MELEE_ONLY,");
+                return sb.ToString();
+            }
+            catch
+            {
+                return "";
+            }
+        }
+
+        private static bool HasTag(string tagCsv, string tag)
+        {
+            if (string.IsNullOrEmpty(tagCsv) || string.IsNullOrEmpty(tag)) return false;
+            int idx = tagCsv.IndexOf(tag, StringComparison.Ordinal);
+            if (idx < 0) return false;
+            bool startOk = (idx == 0 || tagCsv[idx - 1] == ',');
+            int end = idx + tag.Length;
+            bool endOk = (end == tagCsv.Length || tagCsv[end] == ',');
+            return startOk && endOk;
+        }
+
+        private static float ScoreAccessory(UnitCapabilities caps, GearProfile prof, ItemEntity item)
         {
             if (item == null || item.Blueprint == null) return -1000f;
-            float score = GetBisBonus(prof, item) + GetRarityBonus(item) + GetKeywordBonus(prof, item);
+            float bis = GetBisBonus(prof, item);
+            float score = bis + GetRarityBonus(item) + GetKeywordBonus(prof, item);
             score += item.Blueprint.ProfitFactorCost * 2.2f;
+
+            if (caps == null) return score;
+
+            string tags = GetItemSemanticTags(item);
+            if (string.IsNullOrEmpty(tags)) return score;
+
+            // 1. Hard Archetype / Origin Ability Requirements (prevent e.g. Soldier Run-and-Gun gloves on Warrior Abelard!)
+            if (HasTag(tags, "REQ_SOLDIER"))      score += caps.IsSoldier ? 240f : -800f;
+            if (HasTag(tags, "REQ_WARRIOR"))      score += caps.IsWarrior ? 220f : -800f;
+            if (HasTag(tags, "REQ_OFFICER"))      score += caps.IsOfficer ? 240f : -800f;
+            if (HasTag(tags, "REQ_OPERATIVE"))    score += caps.IsOperative ? 220f : -800f;
+            if (HasTag(tags, "REQ_BLADEDANCER"))  score += caps.IsBladeDancer ? 240f : -800f;
+            if (HasTag(tags, "REQ_VANGUARD"))     score += caps.IsVanguard ? 240f : -800f;
+            if (HasTag(tags, "REQ_ASSASSIN"))     score += caps.IsAssassin ? 240f : -800f;
+            if (HasTag(tags, "REQ_ARCHMILITANT")) score += caps.IsArchMilitant ? 240f : -800f;
+            if (HasTag(tags, "REQ_BOUNTYHUNTER")) score += caps.IsBountyHunter ? 240f : -800f;
+            if (HasTag(tags, "REQ_STRATEGIST"))   score += caps.IsStrategist ? 260f : -800f;
+            if (HasTag(tags, "REQ_TACTICIAN"))    score += caps.IsTactician ? 240f : -800f;
+            if (HasTag(tags, "REQ_EXECUTIONER"))  score += caps.IsExecutioner ? 240f : -800f;
+            if (HasTag(tags, "REQ_OVERSEER"))     score += caps.IsOverseer ? 240f : -800f;
+            if (HasTag(tags, "REQ_PSYKER"))       score += caps.IsPsyker ? 260f : -800f;
+            if (HasTag(tags, "REQ_NAVIGATOR"))    score += caps.IsNavigator ? 300f : -800f;
+
+            // 2. Combat Mode Compatibility (prevent Ranged-only gear on pure melee Abelard, or Malpian Shroud on ranged Solomorne!)
+            if (HasTag(tags, "RANGED_ONLY"))
+            {
+                if (!caps.HasAnyRanged) score -= 650f;
+                else if (!caps.PrimaryIsRanged) score -= 240f;
+                else score += 130f;
+            }
+            if (HasTag(tags, "MELEE_ONLY"))
+            {
+                if (!caps.HasAnyMelee) score -= 650f;
+                else if (!caps.PrimaryIsMelee) score -= 260f;
+                else score += 130f;
+            }
+
+            // 3. Weapon-Family Compatibility (only reward weapon-specific items on characters actually wielding that weapon!)
+            if (HasTag(tags, "W_SHOTGUN")) score += caps.UsesShotgun ? 200f : -450f;
+            if (HasTag(tags, "W_BOLTER"))  score += caps.UsesBolter ? 200f : -450f;
+            if (HasTag(tags, "W_PLASMA"))  score += caps.UsesPlasma ? 220f : -450f;
+            if (HasTag(tags, "W_FLAMER"))  score += caps.UsesFlamer ? 200f : -450f;
+            if (HasTag(tags, "W_MELTA"))   score += caps.UsesMelta ? 200f : -450f;
+            if (HasTag(tags, "W_LAS"))     score += caps.UsesLas ? 180f : -400f;
+            if (HasTag(tags, "W_SNIPER"))  score += caps.UsesSniper ? 200f : -450f;
+            if (HasTag(tags, "W_PISTOL"))  score += caps.UsesPistol ? 200f : -450f;
+            if (HasTag(tags, "W_HEAVY"))   score += caps.UsesHeavyWeap ? 200f : -450f;
+            if (HasTag(tags, "W_SHIELD"))  score += caps.UsesShield ? 200f : -350f;
+            if (HasTag(tags, "W_DUAL"))    score += caps.UsesDual ? 160f : -280f;
+            if (HasTag(tags, "W_2H"))      score += caps.Uses2H ? 130f : -240f;
+            if (HasTag(tags, "W_BURST"))   score += caps.UsesBurst ? 180f : -380f;
+            if (HasTag(tags, "W_FORCE"))   score += caps.UsesForce ? 220f : -500f;
+            if (HasTag(tags, "W_ARC"))     score += caps.UsesArc ? 220f : -450f;
+
+            // 4. Role & Stat Synergy Bonuses
+            string armorPref = prof != null ? (prof.ArmorPreference ?? "") : "";
+            if (HasTag(tags, "S_PARRY"))   score += (caps.IsVanguard || caps.PrimaryIsMelee) ? 110f : -30f;
+            if (HasTag(tags, "S_DODGE"))   score += (string.Equals(armorPref, "LightDodge", StringComparison.OrdinalIgnoreCase) || caps.IsAssassin || caps.IsBladeDancer) ? 110f : 0f;
+            if (HasTag(tags, "S_ARMOUR"))  score += (string.Equals(armorPref, "Heavy", StringComparison.OrdinalIgnoreCase) || caps.IsVanguard) ? 110f : 0f;
+            if (HasTag(tags, "S_TEMP_HP")) score += (caps.IsVanguard || caps.IsExecutioner || caps.PrimaryIsMelee) ? 120f : 0f;
+            if (HasTag(tags, "S_DOT"))     score += (caps.IsExecutioner || caps.IsBladeDancer || caps.UsesFlamer || caps.IsPsyker) ? 120f : 15f;
+            if (HasTag(tags, "S_CRIT"))    score += 45f;
+            if (HasTag(tags, "S_RESOLVE")) score += (caps.IsOfficer || caps.IsPsyker || caps.IsZealot || caps.IsStrategist || caps.IsTactician) ? 110f : 20f;
+            if (HasTag(tags, "S_INIT"))    score += (caps.IsStrategist || caps.IsOfficer || caps.IsNavigator) ? 160f : 35f;
+            if (HasTag(tags, "S_INT"))     score += (caps.IsOperative || caps.UsesPlasma || caps.UsesArc) ? 90f : 0f;
+            if (HasTag(tags, "S_STR"))     score += caps.PrimaryIsMelee ? 90f : (caps.UsesHeavyWeap ? 55f : 0f);
+            if (HasTag(tags, "S_TOU"))     score += (caps.IsVanguard || caps.PrimaryIsMelee) ? 80f : 15f;
+            if (HasTag(tags, "S_WP"))      score += (caps.IsPsyker || caps.IsNavigator || caps.IsZealot) ? 100f : 0f;
+
             return score;
         }
 
@@ -1645,6 +2095,25 @@ namespace AutoLevelUpPro
             WeaponCategory cat = bp.Category;
             WeaponClassification cls = bp.Classification;
 
+            if (string.Equals(style, "BluntHammer", StringComparison.OrdinalIgnoreCase))
+            {
+                // Zealot / Stella requires bludgeoning weapons (Hammers / Mauls) to trigger Thunderous Echo & Zealous Throw!
+                if (!bp.IsMelee) return -600f;
+                if (isOffhand && bp.IsTwoHanded) return -800f;
+                if (cls == WeaponClassification.Hammer || cls == WeaponClassification.MaulOrHammer)
+                {
+                    return isOffhand ? 380f : 420f;
+                }
+                string bn = bp.name ?? "";
+                if (bn.IndexOf("Hammer", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Maul", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Mace", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    bn.IndexOf("Sledge", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return isOffhand ? 380f : 420f;
+                }
+                return -260f;
+            }
             if (string.Equals(style, "TwoHandedMelee", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsMelee) return -600f;
@@ -1663,8 +2132,9 @@ namespace AutoLevelUpPro
             if (string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsMelee) return -600f;
-                if (bp.IsTwoHanded) return -300f;
-                return 220f + ((fam == WeaponFamily.Power || fam == WeaponFamily.Chain || cls == WeaponClassification.Sword) ? 70f : 0f);
+                // Strongly prefer 1H weapon so Shield fits in off-hand, but gracefully accept backup 2H if no 1H is left
+                if (bp.IsTwoHanded) return 70f;
+                return 240f + ((fam == WeaponFamily.Power || fam == WeaponFamily.Chain || cls == WeaponClassification.Sword || cls == WeaponClassification.MaulOrHammer) ? 80f : 0f);
             }
             if (string.Equals(style, "SwordAndPistol", StringComparison.OrdinalIgnoreCase))
             {
@@ -1735,6 +2205,23 @@ namespace AutoLevelUpPro
                 }
                 return -260f;
             }
+            if (string.Equals(style, "ShotgunOrShield", StringComparison.OrdinalIgnoreCase))
+            {
+                // Backup set for Arbitrator / Solomorne: prefers 2nd Shotgun, else 1H Maul/Power/Shock weapon + Shield!
+                if (cls == WeaponClassification.Shotgun)
+                {
+                    return bp.IsTwoHanded ? 260f : 300f;
+                }
+                if (bp.IsMelee && !bp.IsTwoHanded)
+                {
+                    return 180f + ((cls == WeaponClassification.MaulOrHammer || fam == WeaponFamily.Power || fam == WeaponFamily.Chain) ? 60f : 0f);
+                }
+                if (bp.IsRanged && (cat == WeaponCategory.Pistol || cls == WeaponClassification.Pistol || fam == WeaponFamily.Bolt))
+                {
+                    return 110f;
+                }
+                return -220f;
+            }
             if (string.Equals(style, "DualPistol", StringComparison.OrdinalIgnoreCase))
             {
                 if (cat == WeaponCategory.Pistol || cls == WeaponClassification.Pistol) return 300f;
@@ -1783,18 +2270,21 @@ namespace AutoLevelUpPro
 
         private static bool StyleWantsOffhand(string style)
         {
-            return string.Equals(style, "DualMelee", StringComparison.OrdinalIgnoreCase) ||
+            return string.Equals(style, "BluntHammer", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "DualMelee", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "DualPistol", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "SwordAndPistol", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "ShotgunOrShield", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
         }
 
         private static float ScoreOffhandItem(GearProfile prof, string style, ItemEntity item, bool isShield)
         {
             bool wantsShield = string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase) ||
-                               string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase);
+                               string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase) ||
+                               string.Equals(style, "ShotgunOrShield", StringComparison.OrdinalIgnoreCase);
 
             if (wantsShield)
             {

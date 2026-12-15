@@ -11,6 +11,8 @@ namespace AutoLevelUpPro
         public bool AutoLevelPlayerInBackground = false;
         public bool AutoLevelPetsInBackground = true;
         public bool AntiSoftlockDeadlockBreaker = true;
+        public bool EquipIncludeBench = true;
+        public bool EquipFillEmptyOnly = false;
         public string SelectedPcBuildId = "pc_noble_archmilitant";
         public string LanguageOverride = "Auto"; // Auto, zhCN, enGB
         public List<string> ExcludedUnitGuids = new List<string>();

@@ -1,8 +1,8 @@
 {
   "Id": "AutoLevelUpPro",
-  "DisplayName": "Auto Level-Up & Meta Builds (智能自动加点与强力配装)",
+  "DisplayName": "Auto Level-Up & Smart Auto-Equip (自动加点与一键分装)",
   "Author": "Miyaz",
-  "Version": "2.0.1",
+  "Version": "2.1.0",
   "ManagerVersion": "0.25.0",
   "Requirements": [],
   "AssemblyName": "AutoLevelUpPro.dll",

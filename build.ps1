@@ -82,6 +82,9 @@ if (Test-Path (Join-Path $projectDir "Builds\en_feature_guids.json")) {
 if (Test-Path (Join-Path $projectDir "Builds\gear_profiles.json")) {
     Copy-Item (Join-Path $projectDir "Builds\gear_profiles.json") (Join-Path $distDir "Builds\gear_profiles.json") -Force
 }
+if (Test-Path (Join-Path $projectDir "Builds\item_tags.json")) {
+    Copy-Item (Join-Path $projectDir "Builds\item_tags.json") (Join-Path $distDir "Builds\item_tags.json") -Force
+}
 if (Test-Path (Join-Path $projectDir "README.md")) {
     Copy-Item (Join-Path $projectDir "README.md") (Join-Path $distDir "README.md") -Force
 }
@@ -109,7 +112,7 @@ if ($null -ne $savedImported) {
 }
 
 # Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_2.0.1.zip"
+$zipPath = "d:\gemini\AutoLevelUpPro_2.1.0.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null

@@ -1,15 +1,15 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
-> **v2.0.0 重磅大版本新功能 / MAJOR UPDATE v2.0.0 — 全网首发「一键智能分装」上线！**
-> - **全新「一键智能分装（Smart Auto-Equip）」**：在 `Ctrl + F10` 面板第 5 区一键根据角色流派与仓库存货自动分配主/副武器栏、护甲、全部饰品以及 **机械使魔协议芯片（`PetProtocol`）**，**绝不碰植入物、消耗品、货舱与光环装置等诅咒件**！
-> - **首发 6 人组 + 使魔优先 → 替补席顺延 + 真·动态构筑感知**：内置 281 件经游戏蓝图校验的论坛毕业神器清单（`Builds/gear_profiles.json`），多人撞神器时按最强契合度全局仲裁；支持自定义/导入 `rt-planner` 配装实时识别职业与专精分装；自带 **一键撤回上次分装（Undo）** 快照！
-> - 完整保留全部 `v1.3.x` 核心能力：全语言 1,208 条精准蓝图 GUID 匹配、`rt-planner.pages.dev` 代码离线导入、全 28 套配装与装备指引及百宝袋三层防卡死保护！
+> **v2.1.0 重磅升级 / MAJOR UPDATE v2.1.0 — 词条语义级「一键智能分装」全面进化！**
+> - **词条语义引擎（`Builds/item_tags.json`，全游戏 845 件装备词条）**：真正读懂全本体 + DLC1–DLC4 每件装备的真实效果描述（全语言通用），自动识别 15 种职业专属技能词条、15 种武器专精词条与纯近战/纯远程硬限制，**彻底杜绝跨职业/跨流派乱穿装**！
+> - **三阶段闭环 + 294 件毕业神器 + 使魔协议 + 一键撤回**：先护甲 → 再主/副武器与盾牌 → 再按角色**实际手持武器与已学职业**精准分饰品；首发 6 人 + 机械使魔（`PetProtocol`）优先 → 替补席顺延；支持自定义与 `rt-planner.pages.dev` 动态适配；**绝不碰植入物、消耗品、货舱、诅咒装与离队/临时 NPC**！
+> - 完整保留全部 `v1.3.x` 核心能力：全语言 1,208 条精准蓝图 GUID 匹配、`rt-planner.pages.dev` 离线导入、全 28 套不公强度预设及百宝袋三层防卡死保护！
 >
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
-> - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.0.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.1.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -19,11 +19,11 @@
 
 ### 核心功能
 
-1. **一键智能分装（v2.0.0 全网首发重磅新功能！）**
-   - **首发 6 人组 + 随行机械使魔优先，替补席顺延**：第一轮全局优化首发 6 人组及随行机械使魔（自动给生化獒犬格雷托、生化渡鸦、伺服颅骨集群、生化猎鹰装配最优 **协议芯片 `PetProtocol`**），第二轮自动用仓库剩余装备武装替补席，替补绝不抢首发一件装备。
-   - **论坛最强契合度神器冲突仲裁 + 主/副双武器栏**：内置 **281 件经游戏蓝图校验的毕业神器清单**（可编辑 `Builds/gear_profiles.json`），撞神器时谁收益最高先给谁（如指挥官怀表优先战略大师卡西娅/军官主角、祝圣爆弹壳优先阿洁塔、马尔皮安裹尸布优先阿贝拉德、双枪套优先婕伊、亚空间传导手套优先伊迪拉等）；第一～三章过渡期按护甲偏斜/闪避、武器期望伤害/穿甲/射速与词条自动打分，自动配齐主/副双武器栏、双手/双持/盾牌。
-   - **真·动态构筑感知**：即使玩家自定义修改了 `builds.json`、导入了 `rt-planner.pages.dev` 代码或带了雇佣兵，引擎也会实时扫描角色当前的真实一/二阶职业、重甲专精、灵能/导航者特性与武器专精（爆弹/重武器/等离子/火焰/热熔/双持）动态适配装备！
-   - **四重防翻车护栏**：严格排除 **植入物（`Augments`）、腰带消耗品、货舱、任务锁定件与诅咒件（如光环装置 `HaloDevice`）**；纯手动点击触发，支持「一键分装队友（跳过主角）」「一键分装全队（含主角）」「单人分装」「仅补空槽」；自带 **一键「撤回上次分装（Undo）」** 快照与完整换装明细日志！
+1. **一键智能分装（v2.1.0 词条语义全面升级！）**
+   - **全游戏 845 件装备词条语义解析（`Builds/item_tags.json`）**：通过语言无关的描述 `Key` 读懂每件装备的真实词条效果，硬隔离 15 种职业专属技能（奔袭射击/灵能/导航者/冲锋/破绽/多面手/使魔等）、15 种武器专精（霰弹/爆弹/等离子/火焰/热熔/狙击/盾牌等）以及纯近战/纯远程限制，绝不把远程/奔袭射击装给近战坦克，也绝不把近战裹尸布给远程射手。
+   - **三阶段闭环 + 首发 6 人组与使魔优先**：先穿护甲 → 再配齐主/副双武器栏与盾牌 → 最后读取每个角色**实际手持武器与已学职业**精准分配全身饰品与机械使魔 **协议芯片（`PetProtocol`）**；首发 6 人组优先，第二轮用仓库剩余装备武装替补席。
+   - **294 件毕业神器全局冲突仲裁 + 真·动态构筑感知**：内置 **294 件经游戏蓝图校验的毕业神器清单**（可编辑 `Builds/gear_profiles.json`，含 DLC4 斯特拉专属钝器战锤/权杖流派 `BluntHammer`），撞神器时按最强契合度全局仲裁；自定义 BD、`rt-planner.pages.dev` 导入与雇佣兵均可实时动态适配。
+   - **五重防翻车护栏**：严格屏蔽 **离队/临时任务 NPC（防吞装备）**、**植入物（`Augments`）、腰带消耗品、货舱、任务锁定件与诅咒件（如光环装置 `HaloDevice`）**；纯手动点击触发，勾选设置自动持久化保存，自带 **一键「撤回上次分装（Undo）」** 与完整换装明细日志！
 2. **原生导入 `rt-planner.pages.dev` 配装代码**
    - 在线配装器 **WH40K Rogue Trader Character Planner**（[rt-planner.pages.dev](https://rt-planner.pages.dev/)）生成的分享代码或完整 `?buildCode=...` 链接，现在可直接粘贴进 `Ctrl + F10` 面板（自带「粘贴」剪贴板按钮），纯离线精准解码。
    - 自动识别代码所属角色（主角或对应队友，含 DLC3 伊奥贡与 DLC4 斯特拉），也可手动套用到任意队友或自建雇佣兵；按 `(职业路径, 阶数, 槽位ID)` 实现 **1–55 级逐级逐槽精准复刻**，同时保留百宝袋防卡死保护与一键升满/后台自动升级。
@@ -52,15 +52,15 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.0.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.1.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-   确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json`、`Builds\gear_profiles.json`、`Builds\en_feature_guids.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
+   确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json`、`Builds\gear_profiles.json`、`Builds\item_tags.json`、`Builds\en_feature_guids.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
 3. 启动游戏并读取存档，按 **`Ctrl + F10`** 即可配置和使用（与 ToyBox 完全兼容）。
 
-### 一键智能分装使用说明（v2.0.0）
+### 一键智能分装使用说明（v2.1.0）
 
 1. 在非战斗状态下按 **`Ctrl + F10`**，下拉到 **「5. 一键智能分装」**（也可在上方第 4 区队伍列表对单个角色或宠物点 **「分装」**）。
 2. 按需勾选：
@@ -197,17 +197,17 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-> **MAJOR UPDATE v2.0.0 — Smart One-Click Auto-Equip!** Equip your **Active 6 starting party + active Familiars (`PetProtocol` chips) first** (resolving BiS unique conflicts globally by meta synergy across 281 verified BiS items in `Builds/gear_profiles.json`), automatically arm your **Bench** with leftover stash gear, and dynamically adapt to **custom / `rt-planner.pages.dev` builds** — **strictly excluding Implants, QuickSlots, Cargo, and cursed items like the Halo Device**, complete with one-click **Undo**!
+> **MAJOR UPDATE v2.1.0 — Semantic Smart One-Click Auto-Equip!** Reads actual item descriptions across **845 tagged items (`Builds/item_tags.json`)** in every language so melee tanks never touch Soldier/Ranged gear and ranged units never steal melee cloaks like *Malpian Shroud*! Equips **Active 6 + active Familiars (`PetProtocol`) first**, then **Bench**, across **294 verified BiS items** (`Builds/gear_profiles.json`), dynamically adapts to custom & `rt-planner.pages.dev` builds, strictly excludes **Implants, QuickSlots, Cargo, Halo Device, and Ex/Temp NPCs**, and includes one-click **Undo**!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod combining **Smart One-Click Auto-Equip (with Undo & Familiar PetProtocols)**, **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, all-language 1,208-feature exact GUID matching, and ToyBox-safe anti-softlock protection.
 
 ### Key Features
 
-1. **Smart One-Click Auto-Equip (NEW in v2.0.0!)**
-   - **Active 6 + Active Familiars First, Bench Second**: Pass 1 globally optimizes your active starting party and active familiars (automatically equipping optimal **PetProtocol chips** for Cyber-Mastiff Glaito, Psyber-Raven, Servo-Skull Swarm, and Cyber-Eagle); Pass 2 optionally arms your Bench from leftover stash gear without ever taking anything from your Active 6.
-   - **Global Meta-Synergy BiS Conflict Resolution & Dual Weapon Sets**: Bundles **281 verified BiS items** (`Builds/gear_profiles.json`) so contested uniques always go to their highest-value carrier (*Commander's Chrono* -> Grand Strategist Cassia/Officer PC, *Blessed Bolter Casing* -> Argenta, *Malpian Shroud* -> Abelard, *Pair Holster* -> Jae, *Warp Conductor Gloves* -> Idira, etc.), paired with full Act 1–5 weapon/armor/accessory heuristic scoring across Primary & Secondary weapon sets.
-   - **True Dynamic Adaptation for Custom & `rt-planner` Builds**: Automatically scans live Tier 1/2 careers, Heavy Armour proficiency, Psyker/Navigator status, and weapon proficiencies (Bolter/Heavy/Plasma/Flamer/Melta/Dual-Weapon) when equipping custom PC builds, imported `rt-planner.pages.dev` builds, customized companions, or mercenaries!
-   - **Bulletproof Safety & 1-Click Undo**: Strictly excludes **Implants (`Augments`), QuickSlots, Cargo, locked quest gear, and cursed items (`HaloDevice`)**; manual one-click only (`Skip PC` / `Incl. PC` / per-unit `Equip` / `Fill empty slots only`), respecting Roster left checkboxes, complete with **one-click Undo Last Equip** and a full swap log!
+1. **Semantic Smart One-Click Auto-Equip (Upgraded in v2.1.0!)**
+   - **845-Item Semantic Description Engine (`Builds/item_tags.json`)**: Parses real item descriptions (language-independent via localization keys) to enforce 15 archetype-exclusive ability requirements (`Run and Gun`, `Psychic Power`, `Navigator`, `Exploit`, `Versatility`, `Familiar`, etc.), 15 weapon-family synergies, and strict Melee vs. Ranged separation — refusing off-role dead-weight gear automatically.
+   - **3-Phase Pipeline + Active 6 & Familiars First**: Phase 1 Armor -> Phase 2 Primary/Secondary Weapons & Shields -> Phase 3 Accessories & Familiar **PetProtocol chips** scored using each character's **actual equipped weapons + live learned careers**; Active 6 + Active Familiars always equip before Bench.
+   - **294 Verified BiS Items & True Dynamic Adaptation**: Bundles **294 verified BiS items** (`Builds/gear_profiles.json`, including DLC4 Stella's proper `BluntHammer` Zealot weapons for *Thunderous Echo* & *Zealous Throw*), and dynamically adapts to custom PCs, imported `rt-planner.pages.dev` builds, customized companions, and mercenaries!
+   - **Bulletproof Safety & 1-Click Undo**: Strictly filters out **Ex-Companions & Temporary Quest NPCs** (preventing gear loss), and never touches **Implants (`Augments`), QuickSlots, Cargo, locked quest gear, or cursed items (`HaloDevice`)**; persists your equip checkboxes in `Settings.json`, includes **one-click Undo Last Equip**, and logs every swap!
 2. **Direct `rt-planner.pages.dev` Build Code Import**
    - Paste any share code or full `?buildCode=...` URL from **WH40K Rogue Trader Character Planner** ([rt-planner.pages.dev](https://rt-planner.pages.dev/)) directly into the `Ctrl + F10` panel (includes a one-click **Paste** button) — 100% offline decoding!
    - Auto-detects the target character (Rogue Trader or companion, including DLC3 Eogunn & DLC4 Stella) or lets you override any companion/mercenary; replicates **exact level-by-level, slot-by-slot picks (Lv.1–55)** while keeping one-click/background auto-leveling and ToyBox anti-softlock safety.
@@ -234,15 +234,15 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.0.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.1.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
    ```
-   Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, `Builds\gear_profiles.json`, `Builds\en_feature_guids.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
+   Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, `Builds\gear_profiles.json`, `Builds\item_tags.json`, `Builds\en_feature_guids.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
 3. Launch the game and press **`Ctrl + F10`** to open the mod menu. Fully compatible with ToyBox.
 
-### Using Smart Auto-Equip (v2.0.0)
+### Using Smart Auto-Equip (v2.1.0)
 
 1. Outside combat, press **`Ctrl + F10`** and scroll to **Section 5: Smart Auto-Equip** (or click the individual **Equip** button on any character or pet row in Section 4).
 2. Choose your options:

@@ -991,7 +991,7 @@ namespace AutoLevelUpPro
         {
             if (feature == null) return "";
 
-            // 1. O(1) language-independent GUID -> English Display Name index (works on zhCN/ruRU/deDE/frFR/jaJP/esES/trTR/enGB!)
+            // O(1) language-independent GUID -> English Display Name index (works across all client locales)
             string guid = feature.AssetGuid;
             if (!string.IsNullOrEmpty(guid) && _guidToEnName != null)
             {
@@ -1000,26 +1000,6 @@ namespace AutoLevelUpPro
                 {
                     return mapped;
                 }
-            }
-
-            // 2. Fallback to BackupPack if populated
-            try
-            {
-                if (feature.LocalizedName != null && !string.IsNullOrEmpty(feature.LocalizedName.Key))
-                {
-                    LocalizationManager lm = LocalizationManager.Instance;
-                    if (lm != null && lm.BackupPack != null)
-                    {
-                        string text;
-                        if (lm.BackupPack.TryGetText(feature.LocalizedName.Key, out text, false) && !string.IsNullOrEmpty(text))
-                        {
-                            return text;
-                        }
-                    }
-                }
-            }
-            catch
-            {
             }
             return feature.Name ?? feature.name ?? "";
         }
