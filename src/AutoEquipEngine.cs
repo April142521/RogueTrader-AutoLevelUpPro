@@ -1523,6 +1523,12 @@ namespace AutoLevelUpPro
                 GearProfile prof = profiles[u];
                 string style = setIndex == 0 ? prof.PrimaryWeaponStyle : prof.SecondaryWeaponStyle;
 
+                // Explicitly skip Weapon Set 2 if style is "None" or empty (e.g. Stella only needs Set 1 Hammers!)
+                if (string.IsNullOrEmpty(style) || string.Equals(style, "None", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
                 // Avoid pointless duplicate Weapon Set 2 (e.g. equipping a worse 2nd Sniper or 4 Hammers)
                 // EXCEPT for Staff casters (NavigatorStaff / PsykerStaff), where 2 staves grant 2 distinct spell schools!
                 if (setIndex == 1 &&
@@ -1677,6 +1683,12 @@ namespace AutoLevelUpPro
 
                 GearProfile prof = profiles[u];
                 string style = setIndex == 0 ? prof.PrimaryWeaponStyle : prof.SecondaryWeaponStyle;
+
+                // Explicitly skip Weapon Set 2 if style is "None" or empty (e.g. Stella only needs Set 1 Hammers!)
+                if (string.IsNullOrEmpty(style) || string.Equals(style, "None", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
                 if (!StyleWantsOffhand(style)) continue;
 
                 bool allowTwoHandedOffhand = StyleAllowsTwoHandedOffhand(style);

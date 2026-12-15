@@ -562,7 +562,7 @@
     "StellaCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "BluntHammer",
-      "SecondaryWeaponStyle": "FlamerOrMelta",
+      "SecondaryWeaponStyle": "None",
       "RolePriority": 96,
       "StatKeywords": [
         "Zealot",
@@ -817,7 +817,7 @@
     "Zealot_CareerPath": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "BluntHammer",
-      "SecondaryWeaponStyle": "FlamerOrMelta",
+      "SecondaryWeaponStyle": "None",
       "RolePriority": 80,
       "StatKeywords": [
         "Zealot",
