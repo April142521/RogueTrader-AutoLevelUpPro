@@ -178,7 +178,25 @@ namespace AutoLevelUpPro
             try
             {
                 if (u.IsDisposed || u.IsDisposingNow) return false;
-                if (u.IsPreview || u.IsPreviewUnit || u.IsCloneOfMainCharacter) return false;
+                if (u.IsPreview || u.IsPreviewUnit) return false;
+
+                // CRITICAL Owlcat engine gotcha: BaseUnitEntity.IsCloneOfMainCharacter checks
+                // (m_IsCloneOfManeCharacter || Game.Instance.Player.MainCharacterEntity?.Blueprint == this.Blueprint)
+                // WITHOUT checking (this != MainCharacterEntity), so it returns TRUE for the real MainCharacter itself!
+                // Always handle IsMainCharacter BEFORE IsCloneOfMainCharacter, verifying ReferenceEquals against MainCharacterEntity.
+                if (u.IsMainCharacter)
+                {
+                    BaseUnitEntity realMc = (Game.HasInstance && Game.Instance.Player != null)
+                        ? Game.Instance.Player.MainCharacterEntity
+                        : null;
+                    if (realMc != null && !object.ReferenceEquals(u, realMc))
+                    {
+                        return false;
+                    }
+                    return true;
+                }
+
+                if (u.IsCloneOfMainCharacter) return false;
                 if (u.IsExtra || u.IsUncontrollableRemoteCompanion) return false;
 
                 // Exclude temporary guest/quest NPCs (e.g. DLC2 Maive & temporary Arbitrators)
@@ -196,11 +214,6 @@ namespace AutoLevelUpPro
                     }
                     // NOTE: Do NOT reject PetIsDeactivated! Pets are deactivated while on the Voidship Bridge
                     // or when their master is on the Bench, yet players still want them leveled & equipped!
-                    return true;
-                }
-
-                if (u.IsMainCharacter)
-                {
                     return true;
                 }
 
@@ -241,8 +254,17 @@ namespace AutoLevelUpPro
             HashSet<string> seen = new HashSet<string>();
             Player player = Game.Instance.Player;
 
-            // Pull ONLY from official active party + pets + Voidship RemoteCompanions (NEVER raw AllCharacters,
-            // which retains ExCompanions and temporary quest NPCs like Maive / Arbitrators!)
+            // Always include the real MainCharacterEntity first, then official active party + pets + Voidship RemoteCompanions
+            // (NEVER raw AllCharacters, which retains ExCompanions and temporary quest NPCs like Maive / Arbitrators!)
+            try
+            {
+                BaseUnitEntity mc = player.MainCharacterEntity;
+                if (mc != null)
+                {
+                    AddUnitsToList(new BaseUnitEntity[] { mc }, result, seen);
+                }
+            }
+            catch { }
             try { AddUnitsToList(player.Party, result, seen); } catch { }
             try { AddUnitsToList(player.PartyAndPets, result, seen); } catch { }
             try { AddUnitsToList(player.RemoteCompanions, result, seen); } catch { }
