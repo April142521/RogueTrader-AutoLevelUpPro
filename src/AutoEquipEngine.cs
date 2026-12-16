@@ -107,7 +107,19 @@ namespace AutoLevelUpPro
             public bool IsExecutioner;
             public bool IsOverseer;
             public bool IsPsyker;
+            public bool IsPyromancer;
             public bool IsNavigator;
+            public bool IsDeathCult;
+            public bool IsArbitrator;
+            public bool IsTechPriest;
+            public bool IsMinistorumPriest;
+            public bool IsCommissar;
+            public bool IsNoble;
+            public bool IsNavyOfficer;
+            public bool IsCrimeLord;
+            public bool IsAstraMilitarum;
+            public bool CanUseMedikit;
+            public bool HasHighMedicae;
 
             public bool PrimaryIsMelee;
             public bool PrimaryIsRanged;
@@ -851,6 +863,8 @@ namespace AutoLevelUpPro
             trappedBagItems = 0;
             totalHiddenNpcs = 0;
             totalHiddenItems = 0;
+            try
+            {
             if (!Game.HasInstance || Game.Instance.Player == null || Game.Instance.Player.AllCharacters == null)
             {
                 return;
@@ -916,6 +930,10 @@ namespace AutoLevelUpPro
                     totalHiddenNpcs++;
                     totalHiddenItems += (bagFound + slotFound);
                 }
+            }
+            }
+            catch
+            {
             }
         }
 
@@ -1309,19 +1327,27 @@ namespace AutoLevelUpPro
             List<ItemEntity> pool = GatherAvailablePool(group, fillEmptyOnly);
             HashSet<ItemEntity> claimedItems = new HashSet<ItemEntity>();
 
+            // Build baseline UnitCapabilities (careers, origins, psyker, medikit) for Armor & Weapon hard gates
+            Dictionary<BaseUnitEntity, UnitCapabilities> baseCapsMap = new Dictionary<BaseUnitEntity, UnitCapabilities>();
+            for (int i = 0; i < group.Count; i++)
+            {
+                BaseUnitEntity u = group[i];
+                baseCapsMap[u] = BuildUnitCapabilities(u, profiles[u]);
+            }
+
             // =========================================================================
-            // PHASE 1: Global Optimal Assignment for Armor
+            // PHASE 1: Global Optimal Assignment for Armor (with Origin/Psyker/DeathCult hard gates!)
             // =========================================================================
-            swaps += EquipNonWeaponSlotsPass(group, profiles, null, pool, claimedItems, true, fillEmptyOnly);
+            swaps += EquipNonWeaponSlotsPass(group, profiles, baseCapsMap, pool, claimedItems, true, fillEmptyOnly);
 
             // =========================================================================
             // PHASE 2: Global Optimal Assignment for Weapon Set 1 (Primary) & Set 2 (Secondary)
             // =========================================================================
-            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 0, fillEmptyOnly);
-            swaps += EquipWeaponSetPass(group, profiles, pool, claimedItems, 1, fillEmptyOnly);
+            swaps += EquipWeaponSetPass(group, profiles, baseCapsMap, pool, claimedItems, 0, fillEmptyOnly);
+            swaps += EquipWeaponSetPass(group, profiles, baseCapsMap, pool, claimedItems, 1, fillEmptyOnly);
 
             // =========================================================================
-            // PHASE 3: Build live UnitCapabilities (seeing ACTUAL equipped weapons + careers)
+            // PHASE 3: Rebuild live UnitCapabilities (now seeing ACTUAL equipped weapons + shields)
             //          and run Semantic Global Optimal Assignment for Accessories & PetProtocols!
             // =========================================================================
             Dictionary<BaseUnitEntity, UnitCapabilities> capsMap = new Dictionary<BaseUnitEntity, UnitCapabilities>();
@@ -1400,10 +1426,12 @@ namespace AutoLevelUpPro
                         }
 
                         float score = isArmorSlot
-                            ? ScoreArmor(prof, item as ItemEntityArmor)
+                            ? ScoreArmor(caps, prof, item as ItemEntityArmor)
                             : (isPetSlot ? ScorePetProtocol(item) : ScoreAccessory(caps, prof, item));
 
-                        // Refuse blatantly off-role / unusable accessories (e.g. Run-and-Gun/Ranged gloves on Melee Abelard, or Malpian Shroud on Ranged Solomorne!)
+                        // Refuse blatantly off-role / unusable armor & accessories
+                        // (e.g. Death Cult armor on Abelard, Psyker Breastplate on Solomorne, First Aid Manual on Stella!)
+                        if (isArmorSlot && score < -500f) continue;
                         if (!isArmorSlot && !isPetSlot && score < -100f) continue;
 
                         if (isCur) score += 5f; // tiny stability bonus to avoid churning equal items
@@ -1493,6 +1521,7 @@ namespace AutoLevelUpPro
         private static int EquipWeaponSetPass(
             List<BaseUnitEntity> group,
             Dictionary<BaseUnitEntity, GearProfile> profiles,
+            Dictionary<BaseUnitEntity, UnitCapabilities> capsMap,
             List<ItemEntity> pool,
             HashSet<ItemEntity> claimedItems,
             int setIndex,
@@ -1583,8 +1612,9 @@ namespace AutoLevelUpPro
                         }
                     }
 
-                    float score = ScorePrimaryWeapon(prof, style, weap);
-                    if (score <= -150f) continue; // refuse blatantly off-role weapons (e.g. melee on pure sniper)
+                    UnitCapabilities caps = (capsMap != null && capsMap.ContainsKey(u)) ? capsMap[u] : null;
+                    float score = ScorePrimaryWeapon(caps, prof, style, weap);
+                    if (score <= -150f) continue; // refuse blatantly off-role weapons (e.g. melee on pure sniper, Death Cult on Abelard)
                     if (isCur) score += 5f;
 
                     primaryCands.Add(new WeaponCandidate
@@ -1752,7 +1782,8 @@ namespace AutoLevelUpPro
                         }
                     }
 
-                    float score = ScoreOffhandItem(prof, style, item, isShield);
+                    UnitCapabilities offCaps = (capsMap != null && capsMap.ContainsKey(u)) ? capsMap[u] : null;
+                    float score = ScoreOffhandItem(offCaps, prof, style, item, isShield);
                     if (score <= -100f) continue;
                     if (isCur) score += 5f;
 
@@ -1913,11 +1944,26 @@ namespace AutoLevelUpPro
             return Math.Min(bonus, 220f);
         }
 
-        private static float ScoreArmor(GearProfile prof, ItemEntityArmor armor)
+        private static float ScoreArmor(UnitCapabilities caps, GearProfile prof, ItemEntityArmor armor)
         {
             if (armor == null || armor.Blueprint == null) return -1000f;
             BlueprintItemArmor bp = armor.Blueprint;
             float score = GetBisBonus(prof, armor) + GetRarityBonus(armor) + GetKeywordBonus(prof, armor);
+
+            // Hard semantic gate on armor (prevents Death Cult armor on Abelard & Psyker Breastplate on Solomorne!)
+            if (caps != null)
+            {
+                string tags = GetItemSemanticTags(armor);
+                if (!string.IsNullOrEmpty(tags))
+                {
+                    float reqBonus;
+                    if (!EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                    {
+                        return -1000f;
+                    }
+                    score += reqBonus;
+                }
+            }
 
             string pref = prof != null ? (prof.ArmorPreference ?? "Heavy") : "Heavy";
             WarhammerArmorCategory cat = bp.Category;
@@ -2059,6 +2105,8 @@ namespace AutoLevelUpPro
                     {
                         if (fact == null || fact.Blueprint == null) continue;
                         string fn = fact.Blueprint.name ?? "";
+                        string fg = fact.Blueprint.AssetGuid ?? "";
+
                         if (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -2066,12 +2114,82 @@ namespace AutoLevelUpPro
                             fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.IsPsyker = true;
+                        if (fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsPyromancer = true;
                         if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.IsNavigator = true;
                         if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.UsesDual = true;
+
+                        // Origins & Faction Identities (verified against blueprints-pack.bbp *_Occupation GUIDs!)
+                        if (string.Equals(fg, "9b090810169e4a42b22afd5995d3720d", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("DeathCultAssassin", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("BloodspunWeb", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsDeathCult = true;
+                        if (string.Equals(fg, "cd1baf99dad544168bbf4962b3389d94", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "8ca6cc2ee71748ddab3513339cf05ad6", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("ArbitratorOccupation", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("PublicSentencing", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsArbitrator = true;
+                        if (fn.IndexOf("TechPriest", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Mechadendrite", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("MachineSpiritCommunion", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Manipulus", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsTechPriest = true;
+                        if (string.Equals(fg, "d840a5dc947546e0b4ac939287191fd8", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("MinistorumCrusader", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("MinistorumPriest", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("WarHymn", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsMinistorumPriest = true;
+                        if (string.Equals(fg, "00b183680643424abe015263aac81c5b", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("Commissar_Occupation", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsCommissar = true;
+                        if (string.Equals(fg, "06180233245249eea90d222bb1c13f00", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("Nobility_Occupation", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsNoble = true;
+                        if (string.Equals(fg, "962c310fd1664ae996c759e4d11a2d88", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("NavyOfficer_Occupation", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsNavyOfficer = true;
+                        if (string.Equals(fg, "8fab55c9130a4ae0a745f4fa1674c5df", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("Criminal_Occupation", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsCrimeLord = true;
+                        if (string.Equals(fg, "4b908491051a4f36b9703b95e048a5a3", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("AstraMilitarum_Occupation", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsAstraMilitarum = true;
+                        if (fn.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("HaloFlare", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("ThunderousEcho", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.IsZealot = true;
+
+                        // Exact Owlcat Medikit_Item EquipmentRestrictionHasFacts check:
+                        //   1afa19d04a904df4a76248b913421352 = MedicaeSkillsAdvancement
+                        //   9aefa8d7db3349358e23b2106578353b = FieldMedic_Feature
+                        //   37363b46061e46218f40e01ed81e9189 = CommonSkillTraining_MedicaeTalent
+                        //   8b435fb7e4bb42d0951171f008bfd98a = ReaperTalent5Feature
+                        if (string.Equals(fg, "1afa19d04a904df4a76248b913421352", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "9aefa8d7db3349358e23b2106578353b", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "37363b46061e46218f40e01ed81e9189", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "8b435fb7e4bb42d0951171f008bfd98a", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("MedicaeSkillsAdvancement", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("CommonSkillTraining_Medicae", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("FieldMedic", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            c.CanUseMedikit = true;
+                        }
                     }
+                }
+
+                // Detect trained/invested Medicae specialists for S_MED skill gear prioritization
+                try
+                {
+                    if (u.Skills != null && u.Skills.SkillMedicae != null && u.Skills.SkillMedicae.ModifiedValue >= 55)
+                    {
+                        c.HasHighMedicae = true;
+                    }
+                }
+                catch
+                {
                 }
 
                 // Inspect ACTUALLY EQUIPPED weapons & shields in Set 1 & Set 2!
@@ -2193,18 +2311,35 @@ namespace AutoLevelUpPro
             return null;
         }
 
+        private static void AppendTagCsv(StringBuilder sb, string csv)
+        {
+            if (string.IsNullOrEmpty(csv)) return;
+            if (sb.Length > 0 && sb[sb.Length - 1] != ',') sb.Append(',');
+            sb.Append(csv);
+        }
+
         private static string GetItemSemanticTags(ItemEntity item)
         {
             if (item == null || item.Blueprint == null) return "";
             try
             {
-                string direct = TryLookupLocalizedTags(item.Blueprint.LocalizedDescription);
-                if (!string.IsNullOrEmpty(direct))
+                StringBuilder combined = new StringBuilder();
+
+                // 1. Exact Blueprint AssetGuid override (100% language-independent, catches SharedString & name-gated items!)
+                if (_itemDescTags != null && !string.IsNullOrEmpty(item.Blueprint.AssetGuid))
                 {
-                    return direct;
+                    string bpTags;
+                    if (_itemDescTags.TryGetValue("bp:" + item.Blueprint.AssetGuid, out bpTags))
+                    {
+                        AppendTagCsv(combined, bpTags);
+                    }
                 }
 
-                // Some equipment stores its effect description on an attached AddFactToEquipmentWielder feature
+                // 2. Direct LocalizedDescription key lookup
+                string direct = TryLookupLocalizedTags(item.Blueprint.LocalizedDescription);
+                AppendTagCsv(combined, direct);
+
+                // 3. Attached AddFactToEquipmentWielder feature descriptions
                 if (item.Blueprint.ComponentsArray != null)
                 {
                     for (int i = 0; i < item.Blueprint.ComponentsArray.Length; i++)
@@ -2213,15 +2348,17 @@ namespace AutoLevelUpPro
                         if (af != null && af.Fact != null)
                         {
                             string factTags = TryLookupLocalizedTags(af.Fact.LocalizedDescription);
-                            if (!string.IsNullOrEmpty(factTags))
-                            {
-                                return factTags;
-                            }
+                            AppendTagCsv(combined, factTags);
                         }
                     }
                 }
 
-                // Fallback for future patches/modded items not in item_tags.json: inspect live localized Description (EN + ZH)
+                if (combined.Length > 0)
+                {
+                    return combined.ToString();
+                }
+
+                // 4. Fallback for future patches/modded items not in item_tags.json: inspect live localized Description (EN + ZH)
                 string desc = item.Description ?? "";
                 if (string.IsNullOrEmpty(desc)) return "";
                 StringBuilder sb = new StringBuilder();
@@ -2232,6 +2369,12 @@ namespace AutoLevelUpPro
                     sb.Append("REQ_PSYKER,");
                 if (desc.IndexOf("Navigator power", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("导航者能力", StringComparison.Ordinal) >= 0)
                     sb.Append("REQ_NAVIGATOR,");
+                if (desc.IndexOf("Death Cult", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("bloodblessed", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    desc.IndexOf("拜死教", StringComparison.Ordinal) >= 0 || desc.IndexOf("死亡教派", StringComparison.Ordinal) >= 0)
+                    sb.Append("REQ_DEATHCULT,");
+                if (desc.IndexOf("using a medikit", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("using any medikit", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    desc.IndexOf("uses a medikit", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("使用医疗包", StringComparison.Ordinal) >= 0)
+                    sb.Append("REQ_MEDIKIT,S_MED,");
                 bool hasZhRanged = desc.IndexOf("远程攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("远程武器", StringComparison.Ordinal) >= 0 ||
                                    desc.IndexOf("ranged attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("ranged weapon", StringComparison.OrdinalIgnoreCase) >= 0;
                 bool hasZhMelee = desc.IndexOf("近战攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("近战武器", StringComparison.Ordinal) >= 0 ||
@@ -2244,6 +2387,44 @@ namespace AutoLevelUpPro
             {
                 return "";
             }
+        }
+
+        private static bool EvaluateHardRequirementTags(UnitCapabilities caps, string tags, out float bonus)
+        {
+            bonus = 0f;
+            if (caps == null || string.IsNullOrEmpty(tags)) return true;
+
+            // Archetype Hard Requirements
+            if (HasTag(tags, "REQ_SOLDIER"))      { if (!caps.IsSoldier) return false;      bonus += 240f; }
+            if (HasTag(tags, "REQ_WARRIOR"))      { if (!caps.IsWarrior) return false;      bonus += 220f; }
+            if (HasTag(tags, "REQ_OFFICER"))      { if (!caps.IsOfficer) return false;      bonus += 240f; }
+            if (HasTag(tags, "REQ_OPERATIVE"))    { if (!caps.IsOperative) return false;    bonus += 220f; }
+            if (HasTag(tags, "REQ_BLADEDANCER"))  { if (!caps.IsBladeDancer) return false;  bonus += 240f; }
+            if (HasTag(tags, "REQ_ZEALOT"))       { if (!caps.IsZealot) return false;       bonus += 260f; }
+            if (HasTag(tags, "REQ_VANGUARD"))     { if (!caps.IsVanguard) return false;     bonus += 240f; }
+            if (HasTag(tags, "REQ_ASSASSIN"))     { if (!caps.IsAssassin) return false;     bonus += 240f; }
+            if (HasTag(tags, "REQ_ARCHMILITANT")) { if (!caps.IsArchMilitant) return false; bonus += 240f; }
+            if (HasTag(tags, "REQ_BOUNTYHUNTER")) { if (!caps.IsBountyHunter) return false; bonus += 240f; }
+            if (HasTag(tags, "REQ_STRATEGIST"))   { if (!caps.IsStrategist) return false;   bonus += 260f; }
+            if (HasTag(tags, "REQ_TACTICIAN"))    { if (!caps.IsTactician) return false;    bonus += 240f; }
+            if (HasTag(tags, "REQ_EXECUTIONER"))  { if (!caps.IsExecutioner) return false;  bonus += 240f; }
+            if (HasTag(tags, "REQ_OVERSEER"))     { if (!caps.IsOverseer) return false;     bonus += 240f; }
+
+            // Origin / Faction / Unique Capability Hard Requirements
+            if (HasTag(tags, "REQ_PSYKER"))       { if (!caps.IsPsyker) return false;            bonus += 260f; }
+            if (HasTag(tags, "REQ_NAVIGATOR"))    { if (!caps.IsNavigator) return false;         bonus += 300f; }
+            if (HasTag(tags, "REQ_DEATHCULT"))    { if (!caps.IsDeathCult) return false;         bonus += 260f; }
+            if (HasTag(tags, "REQ_MEDIKIT"))      { if (!caps.CanUseMedikit) return false;       bonus += 220f; }
+            if (HasTag(tags, "REQ_ARBITRATOR"))   { if (!caps.IsArbitrator) return false;        bonus += 240f; }
+            if (HasTag(tags, "REQ_TECHPRIEST"))   { if (!caps.IsTechPriest) return false;        bonus += 240f; }
+            if (HasTag(tags, "REQ_PRIEST"))       { if (!caps.IsMinistorumPriest) return false;  bonus += 240f; }
+            if (HasTag(tags, "REQ_COMMISSAR"))    { if (!caps.IsCommissar) return false;         bonus += 240f; }
+            if (HasTag(tags, "REQ_NOBLE"))        { if (!caps.IsNoble) return false;             bonus += 240f; }
+            if (HasTag(tags, "REQ_NAVY"))         { if (!caps.IsNavyOfficer) return false;       bonus += 240f; }
+            if (HasTag(tags, "REQ_CRIMELORD"))    { if (!caps.IsCrimeLord) return false;         bonus += 240f; }
+            if (HasTag(tags, "REQ_MILITARUM"))    { if (!caps.IsAstraMilitarum) return false;    bonus += 240f; }
+
+            return true;
         }
 
         private static bool HasTag(string tagCsv, string tag)
@@ -2269,23 +2450,14 @@ namespace AutoLevelUpPro
             string tags = GetItemSemanticTags(item);
             if (string.IsNullOrEmpty(tags)) return score;
 
-            // 1. Hard Archetype / Origin Ability Requirements — IMMEDIATE REFUSAL if missing!
-            //    (Prevents even a BiS entry from ever forcing an unusable archetype-locked item onto a customized/respecced unit!)
-            if (HasTag(tags, "REQ_SOLDIER"))      { if (!caps.IsSoldier) return -1000f;      score += 240f; }
-            if (HasTag(tags, "REQ_WARRIOR"))      { if (!caps.IsWarrior) return -1000f;      score += 220f; }
-            if (HasTag(tags, "REQ_OFFICER"))      { if (!caps.IsOfficer) return -1000f;      score += 240f; }
-            if (HasTag(tags, "REQ_OPERATIVE"))    { if (!caps.IsOperative) return -1000f;    score += 220f; }
-            if (HasTag(tags, "REQ_BLADEDANCER"))  { if (!caps.IsBladeDancer) return -1000f;  score += 240f; }
-            if (HasTag(tags, "REQ_VANGUARD"))     { if (!caps.IsVanguard) return -1000f;     score += 240f; }
-            if (HasTag(tags, "REQ_ASSASSIN"))     { if (!caps.IsAssassin) return -1000f;     score += 240f; }
-            if (HasTag(tags, "REQ_ARCHMILITANT")) { if (!caps.IsArchMilitant) return -1000f; score += 240f; }
-            if (HasTag(tags, "REQ_BOUNTYHUNTER")) { if (!caps.IsBountyHunter) return -1000f; score += 240f; }
-            if (HasTag(tags, "REQ_STRATEGIST"))   { if (!caps.IsStrategist) return -1000f;   score += 260f; }
-            if (HasTag(tags, "REQ_TACTICIAN"))    { if (!caps.IsTactician) return -1000f;    score += 240f; }
-            if (HasTag(tags, "REQ_EXECUTIONER"))  { if (!caps.IsExecutioner) return -1000f;  score += 240f; }
-            if (HasTag(tags, "REQ_OVERSEER"))     { if (!caps.IsOverseer) return -1000f;     score += 240f; }
-            if (HasTag(tags, "REQ_PSYKER"))       { if (!caps.IsPsyker) return -1000f;       score += 260f; }
-            if (HasTag(tags, "REQ_NAVIGATOR"))    { if (!caps.IsNavigator) return -1000f;    score += 300f; }
+            // 1. Hard Archetype / Origin / Capability Requirements — IMMEDIATE REFUSAL if missing!
+            //    (Prevents even a BiS entry from ever forcing an unusable archetype/origin/medikit item onto a unit!)
+            float reqBonus;
+            if (!EvaluateHardRequirementTags(caps, tags, out reqBonus))
+            {
+                return -1000f;
+            }
+            score += reqBonus;
 
             // 2. Combat Mode Compatibility (prevent Ranged-only gear on pure melee Abelard, or Malpian Shroud on ranged Solomorne!)
             if (HasTag(tags, "RANGED_ONLY"))
@@ -2332,14 +2504,27 @@ namespace AutoLevelUpPro
             if (HasTag(tags, "S_STR"))     score += caps.PrimaryIsMelee ? 90f : (caps.UsesHeavyWeap ? 55f : 0f);
             if (HasTag(tags, "S_TOU"))     score += (caps.IsVanguard || caps.PrimaryIsMelee) ? 80f : 15f;
             if (HasTag(tags, "S_WP"))      score += (caps.IsPsyker || caps.IsNavigator || caps.IsZealot) ? 100f : 0f;
+            if (HasTag(tags, "S_MED"))     score += caps.CanUseMedikit ? (caps.HasHighMedicae ? 140f : 90f) : -260f;
+            if (HasTag(tags, "S_FIRE"))    score += (caps.IsPyromancer || caps.UsesFlamer || caps.UsesMelta || caps.IsExecutioner) ? 160f : -180f;
 
             return score;
         }
 
-        private static float ScorePrimaryWeapon(GearProfile prof, string style, ItemEntityWeapon weapon)
+        private static float ScorePrimaryWeapon(UnitCapabilities caps, GearProfile prof, string style, ItemEntityWeapon weapon)
         {
             if (weapon == null || weapon.Blueprint == null) return -1000f;
             BlueprintItemWeapon bp = weapon.Blueprint;
+
+            // Hard semantic gate on weapons (prevents Death Cult swords on Abelard, etc.)
+            float reqBonus = 0f;
+            if (caps != null)
+            {
+                string tags = GetItemSemanticTags(weapon);
+                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                {
+                    return -1000f;
+                }
+            }
 
             float bis = GetBisBonus(prof, weapon);
             float avgDmg = (bp.WarhammerDamage + bp.WarhammerMaxDamage) * 0.5f;
@@ -2354,7 +2539,7 @@ namespace AutoLevelUpPro
             // Hard gate: NEVER allow high base damage / rarity to rescue a blatantly off-role weapon
             // (e.g. a 2H Sword must NEVER sneak into Cassia's NavigatorStaff slot!)
             if (fit <= -200f) return -1000f;
-            return bis + basePower + fit;
+            return bis + basePower + fit + reqBonus;
         }
 
         private static float EvaluateWeaponStyleFit(string style, BlueprintItemWeapon bp, bool isOffhand)
@@ -2648,8 +2833,18 @@ namespace AutoLevelUpPro
                    string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static float ScoreOffhandItem(GearProfile prof, string style, ItemEntity item, bool isShield)
+        private static float ScoreOffhandItem(UnitCapabilities caps, GearProfile prof, string style, ItemEntity item, bool isShield)
         {
+            float reqBonus = 0f;
+            if (caps != null && item != null)
+            {
+                string tags = GetItemSemanticTags(item);
+                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                {
+                    return -1000f;
+                }
+            }
+
             bool wantsShield = string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase) ||
                                string.Equals(style, "ShotgunAndShield", StringComparison.OrdinalIgnoreCase) ||
                                string.Equals(style, "ShotgunOrShield", StringComparison.OrdinalIgnoreCase);
@@ -2657,7 +2852,7 @@ namespace AutoLevelUpPro
             if (wantsShield)
             {
                 if (!isShield) return -500f;
-                float s = GetBisBonus(prof, item) + GetRarityBonus(item) + GetKeywordBonus(prof, item) + 250f;
+                float s = GetBisBonus(prof, item) + GetRarityBonus(item) + GetKeywordBonus(prof, item) + 250f + reqBonus;
                 ItemEntityShield sh = item as ItemEntityShield;
                 if (sh != null && sh.Blueprint != null)
                 {
@@ -2676,7 +2871,7 @@ namespace AutoLevelUpPro
             float basePower = avgDmg * 4.5f + weap.Blueprint.WarhammerPenetration * 1.4f + GetRarityBonus(weap) + GetKeywordBonus(prof, weap);
             float fit = EvaluateWeaponStyleFit(style, weap.Blueprint, true);
             if (fit <= -200f) return -1000f;
-            return bis + basePower + fit;
+            return bis + basePower + fit + reqBonus;
         }
     }
 }

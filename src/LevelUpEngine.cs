@@ -243,9 +243,9 @@ namespace AutoLevelUpPro
 
             // Pull ONLY from official active party + pets + Voidship RemoteCompanions (NEVER raw AllCharacters,
             // which retains ExCompanions and temporary quest NPCs like Maive / Arbitrators!)
-            AddUnitsToList(player.Party, result, seen);
-            AddUnitsToList(player.PartyAndPets, result, seen);
-            AddUnitsToList(player.RemoteCompanions, result, seen);
+            try { AddUnitsToList(player.Party, result, seen); } catch { }
+            try { AddUnitsToList(player.PartyAndPets, result, seen); } catch { }
+            try { AddUnitsToList(player.RemoteCompanions, result, seen); } catch { }
 
             return result;
         }

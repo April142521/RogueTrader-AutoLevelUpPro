@@ -1342,9 +1342,9 @@
       ],
       "Skills": [
         "SkillCarouse",
-        "SkillLoreImperium",
-        "SkillMedicae",
         "SkillAthletics",
+        "SkillLoreImperium",
+        "SkillCoercion",
         "SkillAwareness",
         "SkillLoreWarp"
       ],

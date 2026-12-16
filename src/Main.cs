@@ -5,6 +5,7 @@ using System.Text;
 using HarmonyLib;
 using Kingmaker;
 using Kingmaker.EntitySystem.Entities;
+using Kingmaker.GameModes;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityModManagerNet;
@@ -34,6 +35,13 @@ namespace AutoLevelUpPro
         private static string _equipStatusEn = "";
         private static string _equipStatusZh = "";
         private static bool _equipStatusError = false;
+        private static string _lastGuiError = "";
+        private static float _lastGuiErrorLogTime = -100f;
+        private static float _nextHiddenScanTime = -100f;
+        private static int _cachedTrappedBagNpcs;
+        private static int _cachedTrappedBagItems;
+        private static int _cachedTotalHiddenNpcs;
+        private static int _cachedTotalHiddenItems;
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -41,15 +49,26 @@ namespace AutoLevelUpPro
             Enabled = modEntry.Enabled;
             _settingsPath = Path.Combine(modEntry.Path, "Settings.json");
 
-            LoadSettings();
-            BuildMatcher.Initialize(modEntry.Path);
-            AutoEquipEngine.Initialize(modEntry.Path);
-
+            // Register UMM callbacks FIRST so Options UI always opens and can display diagnostics
+            // even if a data file or patch encounters an error during startup.
             modEntry.OnToggle = OnToggle;
             modEntry.OnUnload = OnUnload;
             modEntry.OnUpdate = OnUpdate;
             modEntry.OnGUI = OnGUI;
             modEntry.OnSaveGUI = OnSaveGUI;
+
+            try { LoadSettings(); }
+            catch (Exception ex)
+            {
+                Settings = new ModSettings();
+                modEntry.Logger.Error("LoadSettings error: " + ex);
+            }
+
+            try { BuildMatcher.Initialize(modEntry.Path); }
+            catch (Exception ex) { modEntry.Logger.Error("BuildMatcher.Initialize error: " + ex); }
+
+            try { AutoEquipEngine.Initialize(modEntry.Path); }
+            catch (Exception ex) { modEntry.Logger.Error("AutoEquipEngine.Initialize error: " + ex); }
 
             try
             {
@@ -150,17 +169,125 @@ namespace AutoLevelUpPro
             }
         }
 
+        private static bool IsSafeInGameForUI()
+        {
+            try
+            {
+                if (!Game.HasInstance) return false;
+                Game game = Game.Instance;
+                if (game == null || game.Player == null) return false;
+                if (game.CurrentMode == GameModeType.None) return false;
+                if (game.Player.MainCharacterEntity == null) return false;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static void InvalidateHiddenNpcScanCache()
+        {
+            _nextHiddenScanTime = -100f;
+        }
+
         private static void OnGUI(UnityModManager.ModEntry modEntry)
         {
+            if (Settings == null)
+            {
+                Settings = new ModSettings();
+            }
+
+            try
+            {
+                DrawMainGui(modEntry);
+            }
+            catch (Exception ex)
+            {
+                _lastGuiError = ex.GetType().Name + ": " + ex.Message;
+                if (modEntry != null && Time.unscaledTime - _lastGuiErrorLogTime > 5.0f)
+                {
+                    _lastGuiErrorLogTime = Time.unscaledTime;
+                    modEntry.Logger.Error("OnGUI exception caught safely: " + ex);
+                }
+                try
+                {
+                    GUILayout.BeginVertical(GUI.skin.box);
+                    GUILayout.Label("<color=#ff6666><b>AutoLevelUpPro UI Recovery</b></color>");
+                    GUILayout.Label("An error occurred while rendering this panel (safely caught so UMM stays usable): " + _lastGuiError);
+                    if (GUILayout.Button("Clear Error & Retry", GUILayout.ExpandWidth(false)))
+                    {
+                        _lastGuiError = "";
+                    }
+                    GUILayout.EndVertical();
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        private static void DrawMainGui(UnityModManager.ModEntry modEntry)
+        {
             bool zh = UiText.IsChinese();
+            List<BuildProfile> allPcBuilds = BuildMatcher.GetAllPcBuilds();
+            if (allPcBuilds == null) allPcBuilds = new List<BuildProfile>();
+
+            bool inGame = IsSafeInGameForUI();
+            List<BaseUnitEntity> rosterUnits = new List<BaseUnitEntity>();
+            if (inGame)
+            {
+                try
+                {
+                    List<BaseUnitEntity> fetched = LevelUpEngine.GetAllManageableUnits();
+                    if (fetched != null) rosterUnits = fetched;
+                }
+                catch (Exception ex)
+                {
+                    inGame = false;
+                    _lastGuiError = "Roster load error: " + ex.Message;
+                }
+            }
+
+            if (inGame)
+            {
+                if (Time.unscaledTime >= _nextHiddenScanTime)
+                {
+                    _nextHiddenScanTime = Time.unscaledTime + 2.0f;
+                    try
+                    {
+                        AutoEquipEngine.CountHiddenNpcGear(
+                            out _cachedTrappedBagNpcs,
+                            out _cachedTrappedBagItems,
+                            out _cachedTotalHiddenNpcs,
+                            out _cachedTotalHiddenItems);
+                    }
+                    catch
+                    {
+                        _cachedTrappedBagNpcs = 0;
+                        _cachedTrappedBagItems = 0;
+                        _cachedTotalHiddenNpcs = 0;
+                        _cachedTotalHiddenItems = 0;
+                    }
+                }
+            }
+            else
+            {
+                _cachedTrappedBagNpcs = 0;
+                _cachedTrappedBagItems = 0;
+                _cachedTotalHiddenNpcs = 0;
+                _cachedTotalHiddenItems = 0;
+            }
 
             GUILayout.BeginVertical();
+            try
+            {
 
             // Header + Language Switch
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Smart Auto-Equip v2.1.1</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
-                "<b>智能自动加点与一键分装 v2.1.1</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v2.1.2</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
+                "<b>智能自动加点与一键分装 v2.1.2</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -170,7 +297,12 @@ namespace AutoLevelUpPro
 
             GUILayout.Label(string.Format(
                 UiText.T("Patches: {0} active | Builds DB: {1}", "Harmony 补丁: {0} 个已生效 | 配装库: {1}"),
-                Patches.PatchedCount, BuildMatcher.LastLoadMessage));
+                Patches.PatchedCount, BuildMatcher.LastLoadMessage ?? ""));
+
+            if (!string.IsNullOrEmpty(_lastGuiError))
+            {
+                GUILayout.Label("<color=#ffaa66>Note: " + _lastGuiError + "</color>");
+            }
 
             GUILayout.Space(8f);
 
@@ -228,7 +360,6 @@ namespace AutoLevelUpPro
             GUILayout.BeginVertical(GUI.skin.box);
             GUILayout.Label(UiText.T("<b>2. Rogue Trader (PC) Builds (Built-in + Imported)</b>", "<b>2. 行商浪人（主角）配装选择（内置强力 + 已导入）</b>"));
 
-            List<BuildProfile> allPcBuilds = BuildMatcher.GetAllPcBuilds();
             for (int i = 0; i < allPcBuilds.Count; i++)
             {
                 BuildProfile pcBuild = allPcBuilds[i];
@@ -270,9 +401,6 @@ namespace AutoLevelUpPro
             GUILayout.Space(8f);
 
             // Section 3: Import rt-planner.pages.dev Build Code
-            bool inGame = Game.HasInstance && Game.Instance.Player != null;
-            List<BaseUnitEntity> rosterUnits = inGame ? LevelUpEngine.GetAllManageableUnits() : new List<BaseUnitEntity>();
-
             GUILayout.BeginVertical(GUI.skin.box);
             GUILayout.Label(UiText.T(
                 "<b>3. Import rt-planner.pages.dev Build Code</b> (paste share code or full ?buildCode= URL)",
@@ -473,6 +601,7 @@ namespace AutoLevelUpPro
                             _equipStatusEn = eEn;
                             _equipStatusZh = eZh;
                             _equipStatusError = !ok;
+                            InvalidateHiddenNpcScanCache();
                         }
                     }
 
@@ -564,6 +693,7 @@ namespace AutoLevelUpPro
                     _equipStatusEn = eEn;
                     _equipStatusZh = eZh;
                     _equipStatusError = !ok;
+                    InvalidateHiddenNpcScanCache();
                 }
                 if (GUILayout.Button(UiText.T("Auto-Equip ENTIRE Party (Incl. PC)", "一键分装全队（含主角）"), GUILayout.ExpandWidth(true)))
                 {
@@ -573,6 +703,7 @@ namespace AutoLevelUpPro
                     _equipStatusEn = eEn;
                     _equipStatusZh = eZh;
                     _equipStatusError = !ok;
+                    InvalidateHiddenNpcScanCache();
                 }
                 GUI.enabled = AutoEquipEngine.CanUndo;
                 if (GUILayout.Button(UiText.T("Undo Last Equip", "撤回上次分装"), GUILayout.ExpandWidth(false)))
@@ -583,15 +714,14 @@ namespace AutoLevelUpPro
                     _equipStatusEn = uEn;
                     _equipStatusZh = uZh;
                     _equipStatusError = !ok;
+                    InvalidateHiddenNpcScanCache();
                 }
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
 
-                int trappedBagNpcs;
-                int trappedBagItems;
-                int totalHiddenNpcs;
-                int totalHiddenItems;
-                AutoEquipEngine.CountHiddenNpcGear(out trappedBagNpcs, out trappedBagItems, out totalHiddenNpcs, out totalHiddenItems);
+                int trappedBagNpcs = _cachedTrappedBagNpcs;
+                int trappedBagItems = _cachedTrappedBagItems;
+                int totalHiddenItems = _cachedTotalHiddenItems;
                 if (trappedBagItems > 0)
                 {
                     GUILayout.BeginHorizontal();
@@ -606,6 +736,7 @@ namespace AutoLevelUpPro
                         _equipStatusEn = rEn;
                         _equipStatusZh = rZh;
                         _equipStatusError = !ok;
+                        InvalidateHiddenNpcScanCache();
                     }
                     GUILayout.EndHorizontal();
                 }
@@ -633,6 +764,7 @@ namespace AutoLevelUpPro
                         _equipStatusEn = rEn;
                         _equipStatusZh = rZh;
                         _equipStatusError = !ok;
+                        InvalidateHiddenNpcScanCache();
                     }
                 }
                 if (_showEquipLogs && GUILayout.Button(UiText.T("Clear", "清空"), GUILayout.ExpandWidth(false)))
@@ -702,7 +834,11 @@ namespace AutoLevelUpPro
                 "Builds: " + BuildMatcher.GetBuildsJsonPath() + " | Gear: " + AutoEquipEngine.GetGearJsonPath() + " | Imported: " + BuildMatcher.GetImportedJsonPath(),
                 "加点配装: " + BuildMatcher.GetBuildsJsonPath() + " | 分装配置: " + AutoEquipEngine.GetGearJsonPath() + " | 已导入: " + BuildMatcher.GetImportedJsonPath()), pathStyle);
 
-            GUILayout.EndVertical();
+            }
+            finally
+            {
+                GUILayout.EndVertical();
+            }
         }
 
         private static void SetAllCompanionsExcluded(List<BaseUnitEntity> rosterUnits, bool excluded)
