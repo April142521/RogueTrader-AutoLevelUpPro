@@ -1950,18 +1950,18 @@ namespace AutoLevelUpPro
             BlueprintItemArmor bp = armor.Blueprint;
             float score = GetBisBonus(prof, armor) + GetRarityBonus(armor) + GetKeywordBonus(prof, armor);
 
-            // Hard semantic gate on armor (prevents Death Cult armor on Abelard & Psyker Breastplate on Solomorne!)
+            // Hard semantic gate on armor (prevents Death Cult armor on Abelard & Psyker Breastplate on non-psykers!)
+            // Gate ONLY: do not add reqBonus to armor score so a generic item with a keyword tag cannot jump over BiS/Power Armour.
             if (caps != null)
             {
                 string tags = GetItemSemanticTags(armor);
                 if (!string.IsNullOrEmpty(tags))
                 {
-                    float reqBonus;
-                    if (!EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                    float ignoredBonus;
+                    if (!EvaluateHardRequirementTags(caps, tags, out ignoredBonus))
                     {
                         return -1000f;
                     }
-                    score += reqBonus;
                 }
             }
 
@@ -2107,14 +2107,18 @@ namespace AutoLevelUpPro
                         string fn = fact.Blueprint.name ?? "";
                         string fg = fact.Blueprint.AssetGuid ?? "";
 
-                        if (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)
+                        // Exclude DLC4 Miraculist talents (Miraculist_Talent_04_Sanctic/Pyromancy/Divination) from Psyker detection!
+                        // Stella is a Miraculist Zealot (Psy Rating 0), NOT a Psyker, and must never steal Psyker gear!
+                        bool isMiraculistFact = fn.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (!isMiraculistFact &&
+                            (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0))
                             c.IsPsyker = true;
-                        if (fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (!isMiraculistFact && fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.IsPyromancer = true;
                         if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -2516,11 +2520,13 @@ namespace AutoLevelUpPro
             BlueprintItemWeapon bp = weapon.Blueprint;
 
             // Hard semantic gate on weapons (prevents Death Cult swords on Abelard, etc.)
-            float reqBonus = 0f;
+            // Gate ONLY: do not add reqBonus to weapon score so wording differences (e.g. Sanctified Staff mentioning "psyker"
+            // vs Staff of Endless Flame saying "wielder") can NEVER override BiS priority & weapon power!
             if (caps != null)
             {
                 string tags = GetItemSemanticTags(weapon);
-                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                float ignoredBonus;
+                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out ignoredBonus))
                 {
                     return -1000f;
                 }
@@ -2539,7 +2545,7 @@ namespace AutoLevelUpPro
             // Hard gate: NEVER allow high base damage / rarity to rescue a blatantly off-role weapon
             // (e.g. a 2H Sword must NEVER sneak into Cassia's NavigatorStaff slot!)
             if (fit <= -200f) return -1000f;
-            return bis + basePower + fit + reqBonus;
+            return bis + basePower + fit;
         }
 
         private static float EvaluateWeaponStyleFit(string style, BlueprintItemWeapon bp, bool isOffhand)
@@ -2835,11 +2841,12 @@ namespace AutoLevelUpPro
 
         private static float ScoreOffhandItem(UnitCapabilities caps, GearProfile prof, string style, ItemEntity item, bool isShield)
         {
-            float reqBonus = 0f;
+            // Hard semantic gate ONLY (do not add reqBonus to offhand score)
             if (caps != null && item != null)
             {
                 string tags = GetItemSemanticTags(item);
-                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out reqBonus))
+                float ignoredBonus;
+                if (!string.IsNullOrEmpty(tags) && !EvaluateHardRequirementTags(caps, tags, out ignoredBonus))
                 {
                     return -1000f;
                 }
@@ -2852,7 +2859,7 @@ namespace AutoLevelUpPro
             if (wantsShield)
             {
                 if (!isShield) return -500f;
-                float s = GetBisBonus(prof, item) + GetRarityBonus(item) + GetKeywordBonus(prof, item) + 250f + reqBonus;
+                float s = GetBisBonus(prof, item) + GetRarityBonus(item) + GetKeywordBonus(prof, item) + 250f;
                 ItemEntityShield sh = item as ItemEntityShield;
                 if (sh != null && sh.Blueprint != null)
                 {
@@ -2871,7 +2878,7 @@ namespace AutoLevelUpPro
             float basePower = avgDmg * 4.5f + weap.Blueprint.WarhammerPenetration * 1.4f + GetRarityBonus(weap) + GetKeywordBonus(prof, weap);
             float fit = EvaluateWeaponStyleFit(style, weap.Blueprint, true);
             if (fit <= -200f) return -1000f;
-            return bis + basePower + fit + reqBonus;
+            return bis + basePower + fit;
         }
     }
 }
