@@ -1,10 +1,15 @@
 {
-  "Version": "2.1.0",
+  "Version": "2.2.0",
   "ForbiddenItemSubstrings": [
     "HaloDevice",
     "Unlootable",
     "Cutscene",
-    "Test_"
+    "Test_",
+    "_Test_",
+    "Dummy",
+    "Placeholder",
+    "_Hidden",
+    "WeaponHidden_"
   ],
   "Profiles": {
     "pc_noble_archmilitant": {
@@ -100,7 +105,6 @@
         "FocusIncense_Item",
         "LeadingAquilaPendant_Item",
         "BurntAquilaPendant_Item",
-        "TacticalBackpack_Item",
         "StarmistScarf_Item",
         "SpiritDrape_Item",
         "EliteBlastPistol_Item",
@@ -224,6 +228,7 @@
         "SororitasPowerArmourFire_Item",
         "DLC3_DL_Sororitas_Armor_Item",
         "RecoilGloves_Item",
+        "TacticalBackpack_Item",
         "TempestusCarapaceEliteBackPack_Item",
         "TempestusCarapaceEliteGloves_Item",
         "JudexHeavyFlamer_Item",
@@ -331,8 +336,7 @@
         "OverchargeGloves_Item",
         "OmnissianHolySymbol_Item",
         "ArcRifleCH4Unique_Item",
-        "ArcRifleUniqueCh4V1_Item",
-        "TacticalBackpack_Item"
+        "ArcRifleUniqueCh4V1_Item"
       ]
     },
     "HeinrixCompanion": {
@@ -455,6 +459,8 @@
         "AstartesXenophaseSword_Item",
         "AstartesChainAxeT2_Item",
         "AstartesChainswordT2_Item",
+        "CompensatorAstartesGloves_Item",
+        "PowerGloves_Item",
         "IronCape_Item",
         "RecoilGloves_Item"
       ]
@@ -651,8 +657,7 @@
         "OmnissiahAxeT2CH4_Item",
         "ServoSkullAntigraviticImpeller_Item",
         "OverchargeGloves_Item",
-        "OmnissianHolySymbol_Item",
-        "TacticalBackpack_Item"
+        "OmnissianHolySymbol_Item"
       ]
     },
     "Chorda_Companion": {
@@ -756,6 +761,7 @@
       ],
       "BisItems": [
         "RecoilGloves_Item",
+        "TacticalBackpack_Item",
         "TempestusCarapaceEliteBackPack_Item"
       ]
     },
@@ -774,8 +780,7 @@
       ],
       "BisItems": [
         "LeadingAquilaPendant_Item",
-        "FocusIncense_Item",
-        "TacticalBackpack_Item"
+        "FocusIncense_Item"
       ]
     },
     "AdeptCareerPath": {

@@ -771,6 +771,15 @@ namespace AutoLevelUpPro
                 {
                     AutoEquipEngine.ClearLogs();
                 }
+                if (GUILayout.Button(UiText.T("Export Diagnostics", "导出诊断报告"), GUILayout.ExpandWidth(false)))
+                {
+                    string dEn;
+                    string dZh;
+                    bool ok = AutoEquipEngine.ExportDiagnosticReport(out dEn, out dZh);
+                    _equipStatusEn = dEn;
+                    _equipStatusZh = dZh;
+                    _equipStatusError = !ok;
+                }
                 GUILayout.EndHorizontal();
 
                 if (_showEquipLogs)

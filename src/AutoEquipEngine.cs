@@ -12,6 +12,8 @@ using Kingmaker.Blueprints.Items.Shields;
 using Kingmaker.Blueprints.Items.Weapons;
 using Kingmaker.EntitySystem;
 using Kingmaker.EntitySystem.Entities;
+using Kingmaker.EntitySystem.Stats;
+using Kingmaker.EntitySystem.Stats.Base;
 using Kingmaker.Enums;
 using Kingmaker.Items;
 using Kingmaker.Items.Slots;
@@ -141,6 +143,65 @@ namespace AutoLevelUpPro
             public bool UsesBurst;
             public bool UsesForce;
             public bool UsesArc;
+
+            public HashSet<string> LearnedFactGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            public int PermStrBonus;
+            public int PermTouBonus;
+            public int PermAgiBonus;
+            public int PermIntBonus;
+            public int PermPerBonus;
+            public int PermWpBonus;
+            public int PermFelBonus;
+        }
+
+        private static bool UnitHasAnyActiveNonItemFact(BaseUnitEntity u)
+        {
+            if (u == null || u.Facts == null) return false;
+            foreach (EntityFact fact in u.Facts.List)
+            {
+                if (fact == null || fact.Blueprint == null) continue;
+                try
+                {
+                    if (fact.SourceItem == null && fact.IsActive) return true;
+                }
+                catch
+                {
+                }
+            }
+            return false;
+        }
+
+        private static bool IsRealLearnedUnitFact(EntityFact fact, bool requireActive)
+        {
+            if (fact == null || fact.Blueprint == null) return false;
+            try
+            {
+                if (fact.SourceItem != null) return false;
+                if (requireActive && !fact.IsActive) return false;
+            }
+            catch
+            {
+            }
+            return true;
+        }
+
+        private static int GetPermanentAttrBonus(BaseUnitEntity u, StatType stat)
+        {
+            if (u == null || u.Stats == null) return 0;
+            try
+            {
+                ModifiableValueAttributeStat attr = u.Stats.GetStatOptional<ModifiableValueAttributeStat>(stat);
+                if (attr != null)
+                {
+                    int b = attr.PermanentBonus;
+                    if (b <= 0) b = attr.BaseValue / 10;
+                    return b > 0 ? Math.Min(b, 15) : 0;
+                }
+            }
+            catch
+            {
+            }
+            return 0;
         }
 
         public static void Initialize(string modPath)
@@ -317,6 +378,22 @@ namespace AutoLevelUpPro
             if (t2.IndexOf("Vanguard", StringComparison.OrdinalIgnoreCase) >= 0 &&
                 !string.Equals(baseProfile.ArmorPreference, "Heavy", StringComparison.OrdinalIgnoreCase))
                 return true;
+            // Detect companion respec into explicit Shield Tank (Shield Mastery learned on a 2H melee profile)
+            if (string.Equals(style, "TwoHandedMelee", StringComparison.OrdinalIgnoreCase) && unit.Facts != null)
+            {
+                bool requireActive = UnitHasAnyActiveNonItemFact(unit);
+                foreach (EntityFact fact in unit.Facts.List)
+                {
+                    if (!IsRealLearnedUnitFact(fact, requireActive)) continue;
+                    string fg = fact.Blueprint.AssetGuid ?? "";
+                    string fn = fact.Blueprint.name ?? "";
+                    if (string.Equals(fg, "b5c3a94695684d0c8575150db4c57b93", StringComparison.OrdinalIgnoreCase) ||
+                        fn.IndexOf("ShieldMastery", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+            }
             return false;
         }
 
@@ -353,21 +430,42 @@ namespace AutoLevelUpPro
             bool hasMelta = false;
             bool hasDualWeapon = false;
             bool hasShotgun = false;
+            bool hasShieldMastery = false;
+            bool wantsDualPistolName = false;
+
+            try
+            {
+                BuildProfile resolvedBuild = BuildMatcher.ResolveProfileForUnit(unit);
+                string buildTitle = resolvedBuild != null ? (resolvedBuild.NameEn ?? "") : "";
+                if (buildTitle.IndexOf("dual gunslinger", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    buildTitle.IndexOf("dual pistol", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    wantsDualPistolName = true;
+                }
+            }
+            catch
+            {
+            }
 
             try
             {
                 if (unit.Facts != null)
                 {
+                    bool requireActive = UnitHasAnyActiveNonItemFact(unit);
                     foreach (EntityFact fact in unit.Facts.List)
                     {
-                        if (fact == null || fact.Blueprint == null) continue;
+                        if (!IsRealLearnedUnitFact(fact, requireActive)) continue;
                         string fn = fact.Blueprint.name ?? "";
-                        if (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)
+                        string fg = fact.Blueprint.AssetGuid ?? "";
+                        // Exclude DLC4 Miraculist talents from Psyker detection (matches BuildUnitCapabilities Rule 13!)
+                        bool isMiraculistFact = fn.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (!isMiraculistFact &&
+                            (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0))
                             isPsyker = true;
                         if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -396,6 +494,10 @@ namespace AutoLevelUpPro
                         if (fn.IndexOf("Arbitrator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("Shotgun", StringComparison.OrdinalIgnoreCase) >= 0)
                             hasShotgun = true;
+                        if (string.Equals(fg, "b5c3a94695684d0c8575150db4c57b93", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("ShieldMastery", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("EnduringShield", StringComparison.OrdinalIgnoreCase) >= 0)
+                            hasShieldMastery = true;
                     }
                 }
             }
@@ -455,6 +557,11 @@ namespace AutoLevelUpPro
                 dyn.PrimaryWeaponStyle = "PsykerStaff";
                 dyn.SecondaryWeaponStyle = "ForceSword";
             }
+            else if (wantsDualPistolName)
+            {
+                dyn.PrimaryWeaponStyle = "DualPistol";
+                dyn.SecondaryWeaponStyle = "DualPistol";
+            }
             else if (t2.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      t1.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0)
             {
@@ -463,7 +570,20 @@ namespace AutoLevelUpPro
             }
             else if (t2.IndexOf("Vanguard", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                dyn.PrimaryWeaponStyle = "TwoHandedMelee";
+                if (hasShieldMastery)
+                {
+                    dyn.PrimaryWeaponStyle = "SwordAndShield";
+                    dyn.SecondaryWeaponStyle = "SwordAndShield";
+                }
+                else
+                {
+                    dyn.PrimaryWeaponStyle = "TwoHandedMelee";
+                    dyn.SecondaryWeaponStyle = "SwordAndShield";
+                }
+            }
+            else if (hasShieldMastery && t1.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                dyn.PrimaryWeaponStyle = "SwordAndShield";
                 dyn.SecondaryWeaponStyle = "SwordAndShield";
             }
             else if (hasShotgun)
@@ -1457,6 +1577,15 @@ namespace AutoLevelUpPro
                 return b.Profile.RolePriority.CompareTo(a.Profile.RolePriority);
             });
 
+            // Global optimal assignment (Hungarian / Kuhn-Munkres by connected slot components)
+            // Resolves opportunity-cost contention across competing units while keeping fallback order intact.
+            ReorderCandidatesByHungarian(
+                accCandidates,
+                delegate(EquipCandidate c) { return (object)c.Slot; },
+                delegate(EquipCandidate c) { return (object)c.Item; },
+                delegate(EquipCandidate c) { return c.Score; },
+                delegate(EquipCandidate c) { return c.Profile != null ? c.Profile.RolePriority : 0; });
+
             HashSet<ItemSlot> filledSlots = new HashSet<ItemSlot>();
             for (int i = 0; i < accCandidates.Count; i++)
             {
@@ -1591,6 +1720,20 @@ namespace AutoLevelUpPro
                     }
                 }
 
+                // For Set 2 Staff casters, record Set 1's staff Blueprint GUID so Set 2 picks a DIFFERENT spell-school staff
+                string set1StaffBpGuid = null;
+                if (setIndex == 1 &&
+                    (string.Equals(style, "NavigatorStaff", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(style, "PsykerStaff", StringComparison.OrdinalIgnoreCase)))
+                {
+                    HandsEquipmentSet hs0 = body.HandsEquipmentSets[0];
+                    if (hs0 != null && hs0.PrimaryHand != null && hs0.PrimaryHand.MaybeItem != null &&
+                        hs0.PrimaryHand.MaybeItem.Blueprint != null)
+                    {
+                        set1StaffBpGuid = hs0.PrimaryHand.MaybeItem.Blueprint.AssetGuid;
+                    }
+                }
+
                 for (int pIdx = 0; pIdx < pool.Count; pIdx++)
                 {
                     ItemEntity item = pool[pIdx];
@@ -1598,6 +1741,11 @@ namespace AutoLevelUpPro
                     ItemEntityWeapon weap = item as ItemEntityWeapon;
                     if (weap == null || weap.Blueprint == null) continue;
                     if (weap.IsShield || weap.Blueprint.IsNatural) continue;
+                    if (!string.IsNullOrEmpty(set1StaffBpGuid) &&
+                        string.Equals(weap.Blueprint.AssetGuid, set1StaffBpGuid, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
 
                     bool isCur = (pSlot.MaybeItem == item || savedPrimary == item);
                     if (pSlot.MaybeItem != item)
@@ -1636,6 +1784,13 @@ namespace AutoLevelUpPro
                 if (cmp != 0) return cmp;
                 return b.Profile.RolePriority.CompareTo(a.Profile.RolePriority);
             });
+
+            ReorderCandidatesByHungarian(
+                primaryCands,
+                delegate(WeaponCandidate c) { return (object)c.HandSet; },
+                delegate(WeaponCandidate c) { return (object)c.Item; },
+                delegate(WeaponCandidate c) { return c.Score; },
+                delegate(WeaponCandidate c) { return c.Profile != null ? c.Profile.RolePriority : 0; });
 
             HashSet<HandsEquipmentSet> assignedPrimary = new HashSet<HandsEquipmentSet>();
             for (int i = 0; i < primaryCands.Count; i++)
@@ -1806,6 +1961,13 @@ namespace AutoLevelUpPro
                 if (cmp != 0) return cmp;
                 return b.Profile.RolePriority.CompareTo(a.Profile.RolePriority);
             });
+
+            ReorderCandidatesByHungarian(
+                offCands,
+                delegate(WeaponCandidate c) { return (object)c.HandSet; },
+                delegate(WeaponCandidate c) { return (object)c.Item; },
+                delegate(WeaponCandidate c) { return c.Score; },
+                delegate(WeaponCandidate c) { return c.Profile != null ? c.Profile.RolePriority : 0; });
 
             HashSet<HandsEquipmentSet> assignedOff = new HashSet<HandsEquipmentSet>();
             for (int i = 0; i < offCands.Count; i++)
@@ -2101,11 +2263,16 @@ namespace AutoLevelUpPro
 
                 if (u.Facts != null)
                 {
+                    bool requireActive = UnitHasAnyActiveNonItemFact(u);
                     foreach (EntityFact fact in u.Facts.List)
                     {
-                        if (fact == null || fact.Blueprint == null) continue;
+                        if (!IsRealLearnedUnitFact(fact, requireActive)) continue;
                         string fn = fact.Blueprint.name ?? "";
                         string fg = fact.Blueprint.AssetGuid ?? "";
+                        if (!string.IsNullOrEmpty(fg))
+                        {
+                            c.LearnedFactGuids.Add(fg);
+                        }
 
                         // Exclude DLC4 Miraculist talents (Miraculist_Talent_04_Sanctic/Pyromancy/Divination) from Psyker detection!
                         // Stella is a Miraculist Zealot (Psy Rating 0), NOT a Psyker, and must never steal Psyker gear!
@@ -2196,6 +2363,15 @@ namespace AutoLevelUpPro
                 {
                 }
 
+                // Cache permanent characteristic bonuses (item-independent) for mild accessory tie-refining
+                c.PermStrBonus = GetPermanentAttrBonus(u, StatType.WarhammerStrength);
+                c.PermTouBonus = GetPermanentAttrBonus(u, StatType.WarhammerToughness);
+                c.PermAgiBonus = GetPermanentAttrBonus(u, StatType.WarhammerAgility);
+                c.PermIntBonus = GetPermanentAttrBonus(u, StatType.WarhammerIntelligence);
+                c.PermPerBonus = GetPermanentAttrBonus(u, StatType.WarhammerPerception);
+                c.PermWpBonus  = GetPermanentAttrBonus(u, StatType.WarhammerWillpower);
+                c.PermFelBonus = GetPermanentAttrBonus(u, StatType.WarhammerFellowship);
+
                 // Inspect ACTUALLY EQUIPPED weapons & shields in Set 1 & Set 2!
                 if (u.Body != null && u.Body.HandsEquipmentSets != null)
                 {
@@ -2267,6 +2443,16 @@ namespace AutoLevelUpPro
 
             BlueprintItemWeapon bp = w.Blueprint;
             if (bp.IsNatural) return;
+
+            // CRITICAL Owlcat engine fact: Psyker/Navigator Staves have WeaponCategory.Melee (bp.IsMelee == true)!
+            // Never mark staff casters as melee or 2H weapon users, or Phase 3 scores MELEE_ONLY & S_PARRY gear highly on Cassia/Idira!
+            string bpName = bp.name ?? "";
+            if (bp.Classification == WeaponClassification.PsykerStaff ||
+                bp.Classification == WeaponClassification.NavigatorStaff ||
+                bpName.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return;
+            }
 
             if (bp.IsMelee)
             {
@@ -2380,7 +2566,9 @@ namespace AutoLevelUpPro
                     desc.IndexOf("uses a medikit", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("使用医疗包", StringComparison.Ordinal) >= 0)
                     sb.Append("REQ_MEDIKIT,S_MED,");
                 bool hasZhRanged = desc.IndexOf("远程攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("远程武器", StringComparison.Ordinal) >= 0 ||
-                                   desc.IndexOf("ranged attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("ranged weapon", StringComparison.OrdinalIgnoreCase) >= 0;
+                                   desc.IndexOf("后坐力", StringComparison.Ordinal) >= 0 ||
+                                   desc.IndexOf("ranged attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("ranged weapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   desc.IndexOf("recoil", StringComparison.OrdinalIgnoreCase) >= 0;
                 bool hasZhMelee = desc.IndexOf("近战攻击", StringComparison.Ordinal) >= 0 || desc.IndexOf("近战武器", StringComparison.Ordinal) >= 0 ||
                                   desc.IndexOf("melee attack", StringComparison.OrdinalIgnoreCase) >= 0 || desc.IndexOf("melee weapon", StringComparison.OrdinalIgnoreCase) >= 0;
                 if (hasZhRanged && !hasZhMelee) sb.Append("RANGED_ONLY,");
@@ -2427,6 +2615,34 @@ namespace AutoLevelUpPro
             if (HasTag(tags, "REQ_NAVY"))         { if (!caps.IsNavyOfficer) return false;       bonus += 240f; }
             if (HasTag(tags, "REQ_CRIMELORD"))    { if (!caps.IsCrimeLord) return false;         bonus += 240f; }
             if (HasTag(tags, "REQ_MILITARUM"))    { if (!caps.IsAstraMilitarum) return false;    bonus += 240f; }
+            if (HasTag(tags, "REQ_SHIELD"))       { if (!caps.UsesShield) return false;          bonus += 200f; }
+
+            // Optional specific ability/talent fact gate: REQ_FACT:guidA|guidB
+            if (tags.IndexOf("REQ_FACT:", StringComparison.Ordinal) >= 0 &&
+                caps.LearnedFactGuids != null && caps.LearnedFactGuids.Count > 0)
+            {
+                string[] parts = tags.Split(',');
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    string token = parts[i].Trim();
+                    if (!token.StartsWith("REQ_FACT:", StringComparison.Ordinal)) continue;
+                    string altsCsv = token.Substring(9);
+                    if (string.IsNullOrEmpty(altsCsv)) continue;
+                    string[] alts = altsCsv.Split('|');
+                    bool anyMatch = false;
+                    for (int a = 0; a < alts.Length; a++)
+                    {
+                        string g = alts[a].Trim();
+                        if (!string.IsNullOrEmpty(g) && caps.LearnedFactGuids.Contains(g))
+                        {
+                            anyMatch = true;
+                            break;
+                        }
+                    }
+                    if (!anyMatch) return false;
+                    bonus += 180f;
+                }
+            }
 
             return true;
         }
@@ -2490,24 +2706,24 @@ namespace AutoLevelUpPro
             if (HasTag(tags, "W_SHIELD"))  score += caps.UsesShield ? 200f : -350f;
             if (HasTag(tags, "W_DUAL"))    score += caps.UsesDual ? 160f : -280f;
             if (HasTag(tags, "W_2H"))      score += caps.Uses2H ? 130f : -240f;
-            if (HasTag(tags, "W_BURST"))   score += caps.UsesBurst ? 180f : -380f;
+            if (HasTag(tags, "W_BURST"))   score += caps.UsesBurst ? 180f : -520f;
             if (HasTag(tags, "W_FORCE"))   score += caps.UsesForce ? 220f : -500f;
             if (HasTag(tags, "W_ARC"))     score += caps.UsesArc ? 220f : -450f;
 
-            // 4. Role & Stat Synergy Bonuses
+            // 4. Role & Stat Synergy Bonuses (with mild permanent stat-bonus refinement, max +60, never overriding BiS)
             string armorPref = prof != null ? (prof.ArmorPreference ?? "") : "";
             if (HasTag(tags, "S_PARRY"))   score += (caps.IsVanguard || caps.PrimaryIsMelee) ? 110f : -30f;
-            if (HasTag(tags, "S_DODGE"))   score += (string.Equals(armorPref, "LightDodge", StringComparison.OrdinalIgnoreCase) || caps.IsAssassin || caps.IsBladeDancer) ? 110f : 0f;
+            if (HasTag(tags, "S_DODGE"))   score += ((string.Equals(armorPref, "LightDodge", StringComparison.OrdinalIgnoreCase) || caps.IsAssassin || caps.IsBladeDancer) ? 110f : 0f) + caps.PermAgiBonus * 3f;
             if (HasTag(tags, "S_ARMOUR"))  score += (string.Equals(armorPref, "Heavy", StringComparison.OrdinalIgnoreCase) || caps.IsVanguard) ? 110f : 0f;
             if (HasTag(tags, "S_TEMP_HP")) score += (caps.IsVanguard || caps.IsExecutioner || caps.PrimaryIsMelee) ? 120f : 0f;
             if (HasTag(tags, "S_DOT"))     score += (caps.IsExecutioner || caps.IsBladeDancer || caps.UsesFlamer || caps.IsPsyker) ? 120f : 15f;
             if (HasTag(tags, "S_CRIT"))    score += 45f;
-            if (HasTag(tags, "S_RESOLVE")) score += (caps.IsOfficer || caps.IsPsyker || caps.IsZealot || caps.IsStrategist || caps.IsTactician) ? 110f : 20f;
+            if (HasTag(tags, "S_RESOLVE")) score += ((caps.IsOfficer || caps.IsPsyker || caps.IsZealot || caps.IsStrategist || caps.IsTactician) ? 110f : 20f) + caps.PermFelBonus * 3f;
             if (HasTag(tags, "S_INIT"))    score += (caps.IsStrategist || caps.IsOfficer || caps.IsNavigator) ? 160f : 35f;
-            if (HasTag(tags, "S_INT"))     score += (caps.IsOperative || caps.UsesPlasma || caps.UsesArc) ? 90f : 0f;
-            if (HasTag(tags, "S_STR"))     score += caps.PrimaryIsMelee ? 90f : (caps.UsesHeavyWeap ? 55f : 0f);
-            if (HasTag(tags, "S_TOU"))     score += (caps.IsVanguard || caps.PrimaryIsMelee) ? 80f : 15f;
-            if (HasTag(tags, "S_WP"))      score += (caps.IsPsyker || caps.IsNavigator || caps.IsZealot) ? 100f : 0f;
+            if (HasTag(tags, "S_INT"))     score += ((caps.IsOperative || caps.UsesPlasma || caps.UsesArc) ? 90f : 0f) + caps.PermIntBonus * 4f;
+            if (HasTag(tags, "S_STR"))     score += (caps.PrimaryIsMelee ? 90f : (caps.UsesHeavyWeap ? 55f : 0f)) + caps.PermStrBonus * 4f;
+            if (HasTag(tags, "S_TOU"))     score += ((caps.IsVanguard || caps.PrimaryIsMelee) ? 80f : 15f) + caps.PermTouBonus * 4f;
+            if (HasTag(tags, "S_WP"))      score += ((caps.IsPsyker || caps.IsNavigator || caps.IsZealot) ? 100f : 0f) + caps.PermWpBonus * 4f;
             if (HasTag(tags, "S_MED"))     score += caps.CanUseMedikit ? (caps.HasHighMedicae ? 140f : 90f) : -260f;
             if (HasTag(tags, "S_FIRE"))    score += (caps.IsPyromancer || caps.UsesFlamer || caps.UsesMelta || caps.IsExecutioner) ? 160f : -180f;
 
@@ -2802,11 +3018,17 @@ namespace AutoLevelUpPro
             {
                 if (!isOffhand)
                 {
-                    if (fam == WeaponFamily.Bolt) return 320f;
-                    if (bp.IsRanged) return 160f;
-                    return 80f;
+                    if (!bp.IsRanged) return -600f;
+                    // Owlcat CommonSpaceMarineFact: PrimaryHand = Ranged ONLY, SecondaryHand = Melee ONLY,
+                    // and Space Marines CANNOT hold a 2H Bolter alongside an off-hand Chainsword/Axe
+                    // (inserting a 1H melee offhand wipes out a 2H PrimaryHand via HandSlot.OnItemInserted!).
+                    // Reserve 2H Astartes Bolters for Set 2 (HeavyBolter), and equip 1H Bolt Pistols in Set 1!
+                    if (bp.IsTwoHanded) return -260f;
+                    if (cat == WeaponCategory.Pistol || cls == WeaponClassification.Pistol)
+                        return fam == WeaponFamily.Bolt ? 420f : 340f;
+                    return 260f;
                 }
-                if (bp.IsMelee && !bp.IsTwoHanded) return 300f;
+                if (bp.IsMelee && !bp.IsTwoHanded) return 360f;
                 return -400f;
             }
 
@@ -2835,8 +3057,7 @@ namespace AutoLevelUpPro
             return string.Equals(style, "OmnissianAxeAndPlasma", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
+                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase);
         }
 
         private static float ScoreOffhandItem(UnitCapabilities caps, GearProfile prof, string style, ItemEntity item, bool isShield)
@@ -2879,6 +3100,415 @@ namespace AutoLevelUpPro
             float fit = EvaluateWeaponStyleFit(style, weap.Blueprint, true);
             if (fit <= -200f) return -1000f;
             return bis + basePower + fit;
+        }
+
+        // =========================================================================
+        // Rectangular Maximum-Weight Assignment (Kuhn-Munkres / Hungarian Algorithm)
+        // Inspired by community contributor AOIKAMI1 (GitHub) / DEATHBLUE1KAMI (Nexus)
+        // Partitioned by connected components of the bipartite graph for <0.5ms solve.
+        // =========================================================================
+        public static int[] SolveMaxWeightAssignment(double[] w, int n, int m)
+        {
+            int[] p = new int[m + 1];
+            int[] way = new int[m + 1];
+            double[] u = new double[n + 1];
+            double[] v = new double[m + 1];
+
+            for (int i = 1; i <= n; i++)
+            {
+                p[0] = i;
+                int j0 = 0;
+                double[] minv = new double[m + 1];
+                bool[] used = new bool[m + 1];
+                for (int j = 1; j <= m; j++)
+                {
+                    minv[j] = 1e30;
+                }
+
+                do
+                {
+                    used[j0] = true;
+                    int i0 = p[j0];
+                    int j1 = 0;
+                    double delta = 1e30;
+                    int rowOffset = (i0 - 1) * m;
+
+                    for (int j = 1; j <= m; j++)
+                    {
+                        if (used[j]) continue;
+                        double cur = -w[rowOffset + j - 1] - u[i0] - v[j];
+                        if (cur < minv[j])
+                        {
+                            minv[j] = cur;
+                            way[j] = j0;
+                        }
+                        if (minv[j] < delta)
+                        {
+                            delta = minv[j];
+                            j1 = j;
+                        }
+                    }
+
+                    for (int j = 0; j <= m; j++)
+                    {
+                        if (used[j])
+                        {
+                            u[p[j]] += delta;
+                            v[j] -= delta;
+                        }
+                        else
+                        {
+                            minv[j] -= delta;
+                        }
+                    }
+                    j0 = j1;
+                } while (p[j0] != 0);
+
+                do
+                {
+                    int j1 = way[j0];
+                    p[j0] = p[j1];
+                    j0 = j1;
+                } while (j0 != 0);
+            }
+
+            return p;
+        }
+
+        public static void ReorderCandidatesByHungarian<TCandidate>(
+            List<TCandidate> candidates,
+            Func<TCandidate, object> getSlotKey,
+            Func<TCandidate, object> getItemKey,
+            Func<TCandidate, float> getScore,
+            Func<TCandidate, int> getRolePriority)
+        {
+            if (candidates == null || candidates.Count <= 1) return;
+
+            try
+            {
+                int count = candidates.Count;
+                Dictionary<object, int> slotToId = new Dictionary<object, int>();
+                Dictionary<object, int> itemToId = new Dictionary<object, int>();
+                List<List<int>> slotEdges = new List<List<int>>();
+                List<List<int>> itemEdges = new List<List<int>>();
+
+                int[] candSlot = new int[count];
+                int[] candItem = new int[count];
+                double[] candWeight = new double[count];
+                bool[] candEligible = new bool[count];
+
+                for (int i = 0; i < count; i++)
+                {
+                    TCandidate c = candidates[i];
+                    float sc = getScore(c);
+                    if (float.IsNaN(sc) || float.IsInfinity(sc) || sc <= 0f) continue;
+
+                    object sk = getSlotKey(c);
+                    object ik = getItemKey(c);
+                    if (sk == null || ik == null) continue;
+
+                    int sid;
+                    if (!slotToId.TryGetValue(sk, out sid))
+                    {
+                        sid = slotToId.Count;
+                        slotToId[sk] = sid;
+                        slotEdges.Add(new List<int>());
+                    }
+
+                    int iid;
+                    if (!itemToId.TryGetValue(ik, out iid))
+                    {
+                        iid = itemToId.Count;
+                        itemToId[ik] = iid;
+                        itemEdges.Add(new List<int>());
+                    }
+
+                    candSlot[i] = sid;
+                    candItem[i] = iid;
+                    candWeight[i] = (double)sc + getRolePriority(c) * 0.001;
+                    candEligible[i] = true;
+                    slotEdges[sid].Add(i);
+                    itemEdges[iid].Add(i);
+                }
+
+                int totalSlots = slotToId.Count;
+                int totalItems = itemToId.Count;
+                if (totalSlots <= 1 || totalItems == 0) return;
+
+                bool[] visitedSlot = new bool[totalSlots];
+                bool[] visitedItem = new bool[totalItems];
+                bool[] isOptimalPick = new bool[count];
+                int optimalCount = 0;
+
+                int[] localSlotMap = new int[totalSlots];
+                int[] localItemMap = new int[totalItems];
+
+                for (int startSlot = 0; startSlot < totalSlots; startSlot++)
+                {
+                    if (visitedSlot[startSlot]) continue;
+
+                    List<int> compSlots = new List<int>();
+                    List<int> compItems = new List<int>();
+                    List<int> compCands = new List<int>();
+
+                    Queue<int> qSlots = new Queue<int>();
+                    Queue<int> qItems = new Queue<int>();
+                    visitedSlot[startSlot] = true;
+                    qSlots.Enqueue(startSlot);
+
+                    while (qSlots.Count > 0 || qItems.Count > 0)
+                    {
+                        while (qSlots.Count > 0)
+                        {
+                            int s = qSlots.Dequeue();
+                            localSlotMap[s] = compSlots.Count;
+                            compSlots.Add(s);
+                            List<int> edges = slotEdges[s];
+                            for (int e = 0; e < edges.Count; e++)
+                            {
+                                int ci = edges[e];
+                                compCands.Add(ci);
+                                int it = candItem[ci];
+                                if (!visitedItem[it])
+                                {
+                                    visitedItem[it] = true;
+                                    qItems.Enqueue(it);
+                                }
+                            }
+                        }
+                        while (qItems.Count > 0)
+                        {
+                            int it = qItems.Dequeue();
+                            localItemMap[it] = compItems.Count;
+                            compItems.Add(it);
+                            List<int> edges = itemEdges[it];
+                            for (int e = 0; e < edges.Count; e++)
+                            {
+                                int ci = edges[e];
+                                int s = candSlot[ci];
+                                if (!visitedSlot[s])
+                                {
+                                    visitedSlot[s] = true;
+                                    qSlots.Enqueue(s);
+                                }
+                            }
+                        }
+                    }
+
+                    int n = compSlots.Count;
+                    int k = compItems.Count;
+                    if (n == 0 || k == 0) continue;
+
+                    if (n == 1)
+                    {
+                        int bestCi = -1;
+                        double bestW = -1.0;
+                        for (int e = 0; e < compCands.Count; e++)
+                        {
+                            int ci = compCands[e];
+                            if (candWeight[ci] > bestW)
+                            {
+                                bestW = candWeight[ci];
+                                bestCi = ci;
+                            }
+                        }
+                        if (bestCi >= 0)
+                        {
+                            isOptimalPick[bestCi] = true;
+                            optimalCount++;
+                        }
+                        continue;
+                    }
+
+                    int m = k + n; // k real items + n zero-weight dummy columns
+                    if (n > 256 || m > 4096) continue;
+
+                    double[] w = new double[n * m];
+                    int[] pick = new int[n * m];
+                    // Mark all non-existent real-item edges as forbidden (-1e9), while dummy columns remain 0.0
+                    for (int r = 0; r < n; r++)
+                    {
+                        int rowBase = r * m;
+                        for (int cIdx = 0; cIdx < k; cIdx++)
+                        {
+                            w[rowBase + cIdx] = -1e9;
+                        }
+                    }
+
+                    for (int e = 0; e < compCands.Count; e++)
+                    {
+                        int ci = compCands[e];
+                        int r = localSlotMap[candSlot[ci]];
+                        int cIdx = localItemMap[candItem[ci]];
+                        int cell = r * m + cIdx;
+                        if (candWeight[ci] > w[cell])
+                        {
+                            w[cell] = candWeight[ci];
+                            pick[cell] = ci + 1;
+                        }
+                    }
+
+                    int[] match = SolveMaxWeightAssignment(w, n, m);
+                    for (int j = 1; j <= k; j++)
+                    {
+                        int matchedRow = match[j];
+                        if (matchedRow <= 0) continue;
+                        int ci = pick[(matchedRow - 1) * m + (j - 1)] - 1;
+                        if (ci >= 0 && candEligible[ci])
+                        {
+                            isOptimalPick[ci] = true;
+                            optimalCount++;
+                        }
+                    }
+                }
+
+                if (optimalCount == 0) return;
+
+                List<TCandidate> reordered = new List<TCandidate>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    if (isOptimalPick[i]) reordered.Add(candidates[i]);
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    if (!isOptimalPick[i]) reordered.Add(candidates[i]);
+                }
+                candidates.Clear();
+                candidates.AddRange(reordered);
+            }
+            catch (Exception ex)
+            {
+                if (Main.ModEntry != null)
+                {
+                    Main.ModEntry.Logger.Warning("[AutoEquip] Hungarian solver fallback: " + ex.Message);
+                }
+            }
+        }
+
+        // Read-only diagnostic dump for troubleshooting user saves & bug reports (never mutates gear or inventory!)
+        public static bool ExportDiagnosticReport(out string summaryEn, out string summaryZh)
+        {
+            summaryEn = "";
+            summaryZh = "";
+            try
+            {
+                if (!Game.HasInstance || Game.Instance.Player == null)
+                {
+                    summaryEn = "Load a save game first to export diagnostics.";
+                    summaryZh = "请先读取存档后再导出诊断报告。";
+                    return false;
+                }
+
+                string dir = !string.IsNullOrEmpty(_gearJsonPath) ? Path.GetDirectoryName(_gearJsonPath) : "";
+                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+                {
+                    summaryEn = "Builds directory not found.";
+                    summaryZh = "未找到 Builds 目录。";
+                    return false;
+                }
+
+                string outPath = Path.Combine(dir, "AutoLevelUpPro_Diagnostics.txt");
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("=== AutoLevelUpPro Read-Only Diagnostic Report ===");
+                sb.AppendLine("Timestamp: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                sb.AppendLine("Version: " + (Main.ModEntry != null && Main.ModEntry.Info != null ? Main.ModEntry.Info.Version : "unknown"));
+                if (Main.Settings != null)
+                {
+                    sb.AppendLine(string.Format("Settings: AutoLevelCompanions={0}, AutoLevelPC={1}, AutoLevelPets={2}, EquipBench={3}, FillEmptyOnly={4}, SelectedPcBuild={5}",
+                        Main.Settings.AutoLevelCompanionsInBackground,
+                        Main.Settings.AutoLevelPlayerInBackground,
+                        Main.Settings.AutoLevelPetsInBackground,
+                        Main.Settings.EquipIncludeBench,
+                        Main.Settings.EquipFillEmptyOnly,
+                        Main.Settings.SelectedPcBuildId ?? "(none)"));
+                }
+                sb.AppendLine(string.Format("GearDB: {0}", LastLoadStatus ?? "(unloaded)"));
+                sb.AppendLine();
+
+                List<BaseUnitEntity> roster = LevelUpEngine.GetAllManageableUnits();
+                sb.AppendLine(string.Format("=== Manageable Roster ({0} units) ===", roster.Count));
+                for (int i = 0; i < roster.Count; i++)
+                {
+                    BaseUnitEntity u = roster[i];
+                    if (u == null) continue;
+                    BuildProfile bp = u.IsPet ? null : BuildMatcher.ResolveProfileForUnit(u);
+                    GearProfile gp = ResolveGearProfile(u);
+                    UnitCapabilities caps = BuildUnitCapabilities(u, gp);
+                    string bpName = u.Blueprint != null ? u.Blueprint.name : "(null)";
+                    int curLv = u.Progression != null ? u.Progression.CharacterLevel : 0;
+                    int maxLv = u.Progression != null ? u.Progression.ExperienceLevel : 0;
+                    int pending = Math.Max(0, maxLv - curLv);
+
+                    sb.AppendLine(string.Format("[{0}] {1} (BP={2}, IsPC={3}, IsPet={4}, Lv={5}, Pending={6})",
+                        i + 1, u.CharacterName, bpName, u.IsMainCharacter, u.IsPet, curLv, pending));
+                    sb.AppendLine(string.Format("    Build={0} | GearPref={1}, Set1={2}, Set2={3}, Prio={4}",
+                        bp != null ? bp.NameEn : "(none)",
+                        gp != null ? gp.ArmorPreference : "",
+                        gp != null ? gp.PrimaryWeaponStyle : "",
+                        gp != null ? gp.SecondaryWeaponStyle : "",
+                        gp != null ? gp.RolePriority : 0));
+                    sb.AppendLine(string.Format("    Caps: Psyker={0}, Pyro={1}, Nav={2}, Medikit={3}, DeathCult={4}, Shield={5}, PriMelee={6}, PriRanged={7}, LearnedFacts={8}",
+                        caps.IsPsyker, caps.IsPyromancer, caps.IsNavigator, caps.CanUseMedikit, caps.IsDeathCult,
+                        caps.UsesShield, caps.PrimaryIsMelee, caps.PrimaryIsRanged,
+                        caps.LearnedFactGuids != null ? caps.LearnedFactGuids.Count : 0));
+                    sb.AppendLine(string.Format("    PermBonus: STR={0} TOU={1} AGI={2} INT={3} PER={4} WP={5} FEL={6}",
+                        caps.PermStrBonus, caps.PermTouBonus, caps.PermAgiBonus, caps.PermIntBonus,
+                        caps.PermPerBonus, caps.PermWpBonus, caps.PermFelBonus));
+
+                    if (u.Body != null)
+                    {
+                        List<string> eqList = new List<string>();
+                        if (!u.IsPet && u.Body.HandsEquipmentSets != null)
+                        {
+                            int maxSets = Math.Min(2, u.Body.HandsEquipmentSets.Count);
+                            for (int h = 0; h < maxSets; h++)
+                            {
+                                HandsEquipmentSet hs = u.Body.HandsEquipmentSets[h];
+                                if (hs == null) continue;
+                                if (hs.PrimaryHand != null && hs.PrimaryHand.HasItem && hs.PrimaryHand.MaybeItem.Blueprint != null)
+                                    eqList.Add(string.Format("W{0}P={1}", h + 1, hs.PrimaryHand.MaybeItem.Blueprint.name));
+                                if (hs.SecondaryHand != null && hs.SecondaryHand.HasItem && hs.SecondaryHand.MaybeItem.Blueprint != null)
+                                    eqList.Add(string.Format("W{0}S={1}", h + 1, hs.SecondaryHand.MaybeItem.Blueprint.name));
+                            }
+                        }
+                        List<ItemSlot> slots = GetManagedNonWeaponSlots(u, u.Body);
+                        for (int s = 0; s < slots.Count; s++)
+                        {
+                            ItemSlot sl = slots[s];
+                            if (sl != null && sl.HasItem && sl.MaybeItem.Blueprint != null)
+                            {
+                                eqList.Add(string.Format("{0}={1}", GetSlotLabel(u.Body, sl), sl.MaybeItem.Blueprint.name));
+                            }
+                        }
+                        sb.AppendLine("    Equipped: " + (eqList.Count > 0 ? string.Join(", ", eqList.ToArray()) : "(none)"));
+                    }
+                }
+
+                sb.AppendLine();
+                sb.AppendLine(string.Format("=== Recent Auto-Equip Logs ({0}) ===", _recentLogs.Count));
+                for (int i = 0; i < _recentLogs.Count; i++)
+                {
+                    sb.AppendLine("  " + _recentLogs[i]);
+                }
+
+                sb.AppendLine();
+                sb.AppendLine(string.Format("=== Recent Auto-Level Logs ({0}) ===", LevelUpEngine.RecentLogs.Count));
+                for (int i = 0; i < LevelUpEngine.RecentLogs.Count; i++)
+                {
+                    sb.AppendLine("  " + LevelUpEngine.RecentLogs[i]);
+                }
+
+                File.WriteAllText(outPath, sb.ToString(), new UTF8Encoding(false));
+                summaryEn = "Saved read-only diagnostics to Builds/AutoLevelUpPro_Diagnostics.txt";
+                summaryZh = "已导出只读诊断报告至 Builds/AutoLevelUpPro_Diagnostics.txt";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                summaryEn = "Diagnostic export failed: " + ex.Message;
+                summaryZh = "诊断报告导出失败：" + ex.Message;
+                return false;
+            }
         }
     }
 }

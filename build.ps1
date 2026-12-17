@@ -111,8 +111,11 @@ if ($null -ne $savedImported) {
     [System.IO.File]::WriteAllBytes($importedPath, $savedImported)
 }
 
-# Package Nexus-ready ZIP
-$zipPath = "d:\gemini\AutoLevelUpPro_2.1.4.zip"
+# Package Nexus-ready ZIP (auto-reads Version from Info.json)
+$modVersion = (Get-Content (Join-Path $projectDir "Info.json") -Raw -Encoding UTF8 | ConvertFrom-Json).Version
+$archivesDir = Join-Path (Split-Path -Parent $projectDir) "archives"
+if (-not (Test-Path $archivesDir)) { New-Item -ItemType Directory -Path $archivesDir -Force | Out-Null }
+$zipPath = Join-Path $archivesDir "AutoLevelUpPro_$modVersion.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Push-Location $distDir
 7z a -tzip $zipPath * | Out-Null

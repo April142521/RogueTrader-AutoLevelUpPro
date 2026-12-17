@@ -1,15 +1,15 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
-> **v2.1.0 重磅升级 / MAJOR UPDATE v2.1.0 — 词条语义级「一键智能分装」全面进化！**
-> - **词条语义引擎（`Builds/item_tags.json`，全游戏 845 件装备词条）**：真正读懂全本体 + DLC1–DLC4 每件装备的真实效果描述（全语言通用），自动识别 15 种职业专属技能词条、15 种武器专精词条与纯近战/纯远程硬限制，**彻底杜绝跨职业/跨流派乱穿装**！
-> - **三阶段闭环 + 294 件毕业神器 + 使魔协议 + 一键撤回**：先护甲 → 再主/副武器与盾牌 → 再按角色**实际手持武器与已学职业**精准分饰品；首发 6 人 + 机械使魔（`PetProtocol`）优先 → 替补席顺延；支持自定义与 `rt-planner.pages.dev` 动态适配；**绝不碰植入物、消耗品、货舱、诅咒装与离队/临时 NPC**！
-> - 完整保留全部 `v1.3.x` 核心能力：全语言 1,208 条精准蓝图 GUID 匹配、`rt-planner.pages.dev` 离线导入、全 28 套不公强度预设及百宝袋三层防卡死保护！
+> **v2.2.0 重磅升级 / MAJOR UPDATE v2.2.0 — 匈牙利全局最优共享分装 + 语义引擎再进化！**
+> - **全局最优共享装备分配（匈牙利 / Kuhn-Munkres 算法）**：彻底升级原有的贪心分装，按二分图连通分量全局权衡队友间的「机会成本」——当核心角色有次优毕业装可用时，自动让出争夺神器给缺口更大的队友，使全队总战力最大化，且完整保留双武器组/盾牌互斥/双双手/起源与医疗包硬门槛！
+> - **词条语义引擎（`Builds/item_tags.json`，959 条跨语言词条 + 可选技能 `REQ_FACT` 精准门控）**：彻底修复法杖角色（卡西娅/伊迪拉/灵能主角）误穿近战饰品、乌尔法星际战士手套被误标纯近战、以及双法杖重复装同名蓝图等问题；自动过滤装备赋予/未激活词条，并加入永久基础属性加值微调与一键只读诊断报告导出！
+> - **特别鸣谢社区贡献者 [AOIKAMI1](https://github.com/AOIKAMI1)（Nexus: `DEATHBLUE1KAMI`）** 在 [GitHub Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1) 中提出的全局最优分配、法杖近战隔离与多项实战反馈！
 >
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.1.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.2.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -52,7 +52,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.1.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.2.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -197,7 +197,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-> **MAJOR UPDATE v2.1.0 — Semantic Smart One-Click Auto-Equip!** Reads actual item descriptions across **845 tagged items (`Builds/item_tags.json`)** in every language so melee tanks never touch Soldier/Ranged gear and ranged units never steal melee cloaks like *Malpian Shroud*! Equips **Active 6 + active Familiars (`PetProtocol`) first**, then **Bench**, across **294 verified BiS items** (`Builds/gear_profiles.json`), dynamically adapts to custom & `rt-planner.pages.dev` builds, strictly excludes **Implants, QuickSlots, Cargo, Halo Device, and Ex/Temp NPCs**, and includes one-click **Undo**!
+> **MAJOR UPDATE v2.2.0 — Global Optimal Shared Auto-Equip (Hungarian Algorithm) + Semantic Engine Upgrades!** Upgrades shared gear allocation from greedy sorting to connected-component **maximum-weight bipartite matching (Kuhn-Munkres / Hungarian)** so contested uniques are routed by party-wide opportunity cost! Fixes staff casters (Cassia/Idira/Psyker) being treated as melee in Phase 3, fixes Ulfar's Space Marine gauntlets fallback tagging, adds optional ability-fact gates (`REQ_FACT:`) across **959 tagged items (`Builds/item_tags.json`)**, filters equipment-granted facts, deduplicates Set 2 staff blueprints, adds permanent stat-bonus refinement, and adds a one-click read-only **Export Diagnostics** report! Huge thanks to community contributor **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus: **`DEATHBLUE1KAMI`**) for [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1)!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod combining **Smart One-Click Auto-Equip (with Undo & Familiar PetProtocols)**, **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, all-language 1,208-feature exact GUID matching, and ToyBox-safe anti-softlock protection.
 
@@ -234,7 +234,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.1.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.2.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -377,6 +377,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 - **[AlterAsc](https://github.com/alterasc)** for creating the awesome online **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**. AutoLevelUpPro's build-code importer is an independent C# interoperability decoder written from scratch so players can easily use community build codes from `rt-planner.pages.dev` alongside our one-click/background auto-leveler and anti-softlock features; no third-party mod source code or binaries are reused.
   - 特别致谢 **[AlterAsc](https://github.com/alterasc)** 制作了极为出色的在线配装器 **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**。本 Mod 的代码导入功能为独立从零编写的 C# 互操作解码器，未复用任何第三方 Mod 源码或二进制文件，方便玩家将 `rt-planner.pages.dev` 的社区分享代码直接配合本 Mod 使用。
+- **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus Mods: **`DEATHBLUE1KAMI`**) for submitting the detailed technical review package in [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1), inspiring `v2.2.0`'s Hungarian maximum-weight shared equipment allocation solver, staff-vs-melee Phase 3 isolation, Space Marine gauntlet fix, equipment-fact filtering, and read-only diagnostic reporting!
+  - 特别致谢 **[AOIKAMI1](https://github.com/AOIKAMI1)**（Nexus Mods: **`DEATHBLUE1KAMI`**）在 [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1) 中提供的详尽源码分析与测试参考，直接促成了 `v2.2.0` 的匈牙利全局最优分装算法、法杖近战隔离修复、乌尔法星际战士手套修复、装备赋予词条过滤与只读诊断导出功能！
 - **Community Contributors / 社区反馈致谢**：感谢 **AtWhim**、**sabergg4**、**Cavendicoo**、**iKoritsu**、**kangjiajinlong**、**youngstove** 及所有在 Nexus Mods、贴吧和小黑盒提供测试与建议的玩家！
 
 ## License
