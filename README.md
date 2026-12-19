@@ -1,5 +1,7 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
+> **v2.3.1 热修复 / HOTFIX v2.3.1**：新增 `WeaponSetsUtils.IsWeaponSetVisible` 隐藏武器栏防护，彻底修复 DLC3 伊奥贡隐藏 Set 2 吞装备问题并**自动救回**已卡武器至共享仓库；同时从伊奥贡 `BisItems` 移除 1 级初始白板斧 `OmnissiahAxe_Mani_Item`。
+>
 > **v2.3.0 重磅升级 / MAJOR UPDATE v2.3.0 — 队友二阶职业双流派二选一 + v1.7 (DLC4) 配装与智能分装全面进化！**
 > - **队友二阶职业双流派预设（二选一）**：新增 **「3. 队友二阶职业流派预设（二选一）」**，阿贝拉德、伊莉耶特、绮贝菈、伊奥贡 4 位队友可自由切换经典 / Revan619 v1.7 路线（存档自动兼容现有二阶职业；导入的 `rt-planner` 代码仍保持最高优先级）。斯特拉默认升级为帝皇导管灵能流，并支持 Set 1 双单手锤 + Set 2 双手锤。
 > - **智能分装与 948 条语义词条深度体检**：新增 `GrenadeLauncher`、`TwoHandedHammer`、`MeltaAndOmnissianAxe` 风格与 `W_AREA` / `W_DUAL_MELEE` / `W_DUAL_PISTOL` 精准判定；支持索罗蒙单手霰弹+盾牌与副手榴弹发射器；清查修复 50 处蓝图误标/死词条及非拜死教/非刺客/非双近战/非灵能误穿问题，修复宠物不可洗点提示。
@@ -9,7 +11,7 @@
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.1)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -52,7 +54,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.1.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -197,6 +199,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
+> **HOTFIX v2.3.1**: Guards hidden Weapon Set 2 slots via `WeaponSetsUtils.IsWeaponSetVisible` — fixing DLC3 Eogunn (Manipulus) trapping weapons inside his invisible Set 2 and **automatically rescuing** previously trapped weapons back to the shared stash — and removes the Lv.1 starter clone `OmnissiahAxe_Mani_Item` from Eogunn's `BisItems`.
+>
 > **MAJOR UPDATE v2.3.0 — Companion 2-Way Tier-2 Presets, Revan619 v1.7 (DLC4) Meta & Deep Auto-Equip Audit!** Adds a dedicated **Section 3: Companion Tier-2 Build Presets (2-Way Choice)** for Abelard (`Vanguard` / `Arch-Militant`), Yrliet (`Bounty Hunter` / `Assassin`), Kibellah (`Executioner` / `Arch-Militant`), and Eogunn (`Overseer` / `Grand Strategist`) with automatic mid-save Tier-2 detection (while keeping imported `rt-planner` overrides at highest priority). Upgrades default Stella to Psyker Conduit (`Dual 1H Hammers` + `2H Hammer`), adds `GrenadeLauncher` / `TwoHandedHammer` / `MeltaAndOmnissianAxe` weapon styles plus `W_DUAL_MELEE` / `W_DUAL_PISTOL` / `W_AREA` / `REQ_FACT` gating across **948 tagged items & 32 gear profiles**, handles Solomorne's Shotgun+Shield & Grenade Launcher setups, fixes 50 blueprint tag/dead-item misassignments (`DeathCult` party buff, `ForceSword` non-psyker, `PowerArmour` light-dodge flip, `SwashbucklerCloak` dual-melee gate, `ParryingGloves`, `DeadeyeVisor`, `VolitionInhibitor`, `XenoEmitter`, `BootsOfKarskin`, `CommissarsAquila`), and guards pet respecs! Huge thanks to **[Revan619](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** for the v1.7 (DLC4) meta builds, Nexus user **`galedekarios`** for sharing the 14 `rt-planner` codes, and **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus: **`DEATHBLUE1KAMI`**)!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod combining **Smart One-Click Auto-Equip (with Undo & Familiar PetProtocols)**, **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, all-language 1,208-feature exact GUID matching, and ToyBox-safe anti-softlock protection.
@@ -234,7 +238,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.3.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.3.1.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\

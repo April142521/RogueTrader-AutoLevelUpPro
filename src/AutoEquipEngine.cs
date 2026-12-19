@@ -673,12 +673,12 @@ namespace AutoLevelUpPro
                 if (t2.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     dyn.PrimaryWeaponStyle = "MeltaAndOmnissianAxe";
-                    dyn.SecondaryWeaponStyle = "ArcAndOmnissianAxe";
+                    dyn.SecondaryWeaponStyle = "None";
                 }
                 else
                 {
                     dyn.PrimaryWeaponStyle = "ArcAndOmnissianAxe";
-                    dyn.SecondaryWeaponStyle = "PlasmaAndOmnissianAxe";
+                    dyn.SecondaryWeaponStyle = "None";
                 }
             }
             else if (isZealot)
@@ -1422,6 +1422,26 @@ namespace AutoLevelUpPro
             return u.UniqueId ?? LevelUpEngine.GetUnitIdentifierGuid(u);
         }
 
+        // Owlcat DLC3 Manipulus (Eogunn) has HandsEquipmentSets.Count == 2 in backend,
+        // but WeaponSetsUtils.IsWeaponSetVisible(u, 1) is FALSE (single weapon set only in UI!).
+        // Never equip into hidden weapon sets or items become trapped invisibly!
+        private static bool IsWeaponSetUsable(BaseUnitEntity u, int setIndex)
+        {
+            if (u == null || setIndex < 0) return false;
+            if (setIndex == 0) return true;
+            try
+            {
+                if (!Kingmaker.UI.Common.WeaponSetsUtils.IsWeaponSetVisible(u, setIndex))
+                {
+                    return false;
+                }
+            }
+            catch
+            {
+            }
+            return true;
+        }
+
         private static void UnequipRemovableManagedGear(List<BaseUnitEntity> units)
         {
             if (units == null) return;
@@ -1487,6 +1507,7 @@ namespace AutoLevelUpPro
                     int maxSets = Math.Min(2, body.HandsEquipmentSets.Count);
                     for (int h = 0; h < maxSets; h++)
                     {
+                        if (!IsWeaponSetUsable(u, h)) continue;
                         HandsEquipmentSet hs = body.HandsEquipmentSets[h];
                         if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
                         if (hs.PrimaryHand != null)
@@ -1868,6 +1889,40 @@ namespace AutoLevelUpPro
                 if (body.HandsEquipmentSets == null || body.HandsEquipmentSets.Count <= setIndex) continue;
 
                 HandsEquipmentSet hs = body.HandsEquipmentSets[setIndex];
+                if (!IsWeaponSetUsable(u, setIndex))
+                {
+                    // Rescue any weapons previously trapped in an invisible/hidden Set 2 (e.g. DLC3 Eogunn) back to shared stash!
+                    if (hs != null)
+                    {
+                        if (hs.SecondaryHand != null && !hs.IsOverrideSecondaryHand &&
+                            hs.SecondaryHand.HasItem && hs.SecondaryHand.CanRemoveItem() &&
+                            IsItemAllowed(hs.SecondaryHand.MaybeItem))
+                        {
+                            try
+                            {
+                                string rescued = hs.SecondaryHand.MaybeItem.Name ?? "Weapon";
+                                hs.SecondaryHand.RemoveItem(false, false);
+                                AddLog(string.Format("{0} [Hidden WeaponSet{1}-Off]: {2} -> (Rescued to stash)", u.CharacterName, setIndex + 1, rescued));
+                                swaps++;
+                            }
+                            catch { }
+                        }
+                        if (hs.PrimaryHand != null && !hs.IsOverridePrimaryHand &&
+                            hs.PrimaryHand.HasItem && hs.PrimaryHand.CanRemoveItem() &&
+                            IsItemAllowed(hs.PrimaryHand.MaybeItem))
+                        {
+                            try
+                            {
+                                string rescued = hs.PrimaryHand.MaybeItem.Name ?? "Weapon";
+                                hs.PrimaryHand.RemoveItem(false, false);
+                                AddLog(string.Format("{0} [Hidden WeaponSet{1}-Main]: {2} -> (Rescued to stash)", u.CharacterName, setIndex + 1, rescued));
+                                swaps++;
+                            }
+                            catch { }
+                        }
+                    }
+                    continue;
+                }
                 if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
 
                 HandSlot pSlot = hs.PrimaryHand;
@@ -2054,6 +2109,7 @@ namespace AutoLevelUpPro
                 if (u == null || u.IsPet || u.Body == null) continue;
                 PartUnitBody body = u.Body;
                 if (body.HandsEquipmentSets == null || body.HandsEquipmentSets.Count <= setIndex) continue;
+                if (!IsWeaponSetUsable(u, setIndex)) continue;
 
                 HandsEquipmentSet hs = body.HandsEquipmentSets[setIndex];
                 if (hs == null || hs.IsOverridePrimaryHand || hs.IsOverrideSecondaryHand) continue;
@@ -2101,6 +2157,7 @@ namespace AutoLevelUpPro
                 for (int o = 0; o < Math.Min(2, body.HandsEquipmentSets.Count); o++)
                 {
                     if (o == setIndex) continue;
+                    if (!IsWeaponSetUsable(u, o)) continue;
                     HandsEquipmentSet ohs = body.HandsEquipmentSets[o];
                     if (ohs == null || ohs.PrimaryHand == null) continue;
                     ItemEntityWeapon ow = ohs.PrimaryHand.MaybeItem as ItemEntityWeapon;
@@ -2624,6 +2681,7 @@ namespace AutoLevelUpPro
                     int maxSets = Math.Min(2, u.Body.HandsEquipmentSets.Count);
                     for (int h = 0; h < maxSets; h++)
                     {
+                        if (!IsWeaponSetUsable(u, h)) continue;
                         HandsEquipmentSet hs = u.Body.HandsEquipmentSets[h];
                         if (hs == null) continue;
                         ItemEntity pItem = hs.PrimaryHand != null ? hs.PrimaryHand.MaybeItem : null;
@@ -3817,10 +3875,11 @@ namespace AutoLevelUpPro
                             {
                                 HandsEquipmentSet hs = u.Body.HandsEquipmentSets[h];
                                 if (hs == null) continue;
+                                string setPrefix = IsWeaponSetUsable(u, h) ? "W" : "HiddenW";
                                 if (hs.PrimaryHand != null && hs.PrimaryHand.HasItem && hs.PrimaryHand.MaybeItem.Blueprint != null)
-                                    eqList.Add(string.Format("W{0}P={1}", h + 1, hs.PrimaryHand.MaybeItem.Blueprint.name));
+                                    eqList.Add(string.Format("{0}{1}P={2}", setPrefix, h + 1, hs.PrimaryHand.MaybeItem.Blueprint.name));
                                 if (hs.SecondaryHand != null && hs.SecondaryHand.HasItem && hs.SecondaryHand.MaybeItem.Blueprint != null)
-                                    eqList.Add(string.Format("W{0}S={1}", h + 1, hs.SecondaryHand.MaybeItem.Blueprint.name));
+                                    eqList.Add(string.Format("{0}{1}S={2}", setPrefix, h + 1, hs.SecondaryHand.MaybeItem.Blueprint.name));
                             }
                         }
                         List<ItemSlot> slots = GetManagedNonWeaponSlots(u, u.Body);

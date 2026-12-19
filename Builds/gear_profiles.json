@@ -704,7 +704,7 @@
     "EogannCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "ArcAndOmnissianAxe",
-      "SecondaryWeaponStyle": "PlasmaAndOmnissianAxe",
+      "SecondaryWeaponStyle": "None",
       "RolePriority": 94,
       "StatKeywords": [
         "Manipulus",
@@ -733,7 +733,6 @@
         "DLC3_DL_Exalt117_ArcRifle_Item",
         "DLC3_OP_Dogmatic_Technomat_ArcRifle_Item",
         "PlasmaRifleDLC3Unique_Item",
-        "OmnissiahAxe_Mani_Item",
         "HandOfXenocide_OmnissiahAxe_Item",
         "DLC3_OP_Xenarite_TechPriest_OmnissiahAxe_Item",
         "OmnissiahAxeCH04Unique_Item",
@@ -1039,7 +1038,7 @@
     "eogunn_strategist": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "MeltaAndOmnissianAxe",
-      "SecondaryWeaponStyle": "ArcAndOmnissianAxe",
+      "SecondaryWeaponStyle": "None",
       "RolePriority": 95,
       "StatKeywords": [
         "Manipulus",
@@ -1070,7 +1069,6 @@
         "ArcRifleUniqueCh4V1_Item",
         "DLC3_DL_Exalt117_ArcRifle_Item",
         "DLC3_OP_Dogmatic_Technomat_ArcRifle_Item",
-        "OmnissiahAxe_Mani_Item",
         "HandOfXenocide_OmnissiahAxe_Item",
         "DLC3_OP_Xenarite_TechPriest_OmnissiahAxe_Item",
         "OmnissiahAxeCH04Unique_Item",
