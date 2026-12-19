@@ -92,9 +92,10 @@ namespace AutoLevelUpPro
                         int importedCount = (ImportedStore.PcImportedBuilds != null ? ImportedStore.PcImportedBuilds.Count : 0) +
                                             (ImportedStore.CompanionOverrides != null ? ImportedStore.CompanionOverrides.Count : 0);
                         LastLoadMessage = string.Format(
-                            "Loaded builds.json ({0} PC, {1} Companions, {2} Imported)",
+                            "Loaded builds.json ({0} PC, {1} Companions, {2} Alt, {3} Imported)",
                             db.PcBuilds.Count,
                             db.CompanionBuilds.Count,
+                            db.CompanionAltBuilds != null ? db.CompanionAltBuilds.Count : 0,
                             importedCount);
                         if (Main.ModEntry != null)
                         {
@@ -428,12 +429,192 @@ namespace AutoLevelUpPro
             else
                 db.CompanionBuilds = new Dictionary<string, BuildProfile>(db.CompanionBuilds, StringComparer.OrdinalIgnoreCase);
 
+            if (db.CompanionAltBuilds == null)
+                db.CompanionAltBuilds = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
+            else
+                db.CompanionAltBuilds = new Dictionary<string, BuildProfile>(db.CompanionAltBuilds, StringComparer.OrdinalIgnoreCase);
+
             if (db.UniversalArchetypeFallbacks == null)
                 db.UniversalArchetypeFallbacks = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
             else
                 db.UniversalArchetypeFallbacks = new Dictionary<string, BuildProfile>(db.UniversalArchetypeFallbacks, StringComparer.OrdinalIgnoreCase);
 
             if (db.GlobalMetaFallbackFeatures == null) db.GlobalMetaFallbackFeatures = new List<string>();
+
+            for (int i = 0; i < db.PcBuilds.Count; i++)
+            {
+                NormalizeProfile(db.PcBuilds[i]);
+            }
+            foreach (KeyValuePair<string, BuildProfile> kv in db.CompanionBuilds)
+            {
+                NormalizeProfile(kv.Value);
+            }
+            foreach (KeyValuePair<string, BuildProfile> kv in db.CompanionAltBuilds)
+            {
+                NormalizeProfile(kv.Value);
+            }
+            foreach (KeyValuePair<string, BuildProfile> kv in db.UniversalArchetypeFallbacks)
+            {
+                NormalizeProfile(kv.Value);
+            }
+        }
+
+        public static List<string> GetDualPresetCompanionKeys()
+        {
+            List<string> result = new List<string>();
+            if (Database == null || Database.CompanionBuilds == null || Database.CompanionAltBuilds == null)
+            {
+                return result;
+            }
+            string[] preferredOrder = new string[]
+            {
+                "AbelardCompanion",
+                "YrlietCompanion",
+                "KibellahCompanion",
+                "EogannCompanion"
+            };
+            for (int i = 0; i < preferredOrder.Length; i++)
+            {
+                string key = preferredOrder[i];
+                if (Database.CompanionBuilds.ContainsKey(key) && Database.CompanionAltBuilds.ContainsKey(key))
+                {
+                    result.Add(key);
+                }
+            }
+            foreach (KeyValuePair<string, BuildProfile> kv in Database.CompanionAltBuilds)
+            {
+                if (!Database.CompanionBuilds.ContainsKey(kv.Key)) continue;
+                bool exists = false;
+                for (int i = 0; i < result.Count; i++)
+                {
+                    if (string.Equals(result[i], kv.Key, StringComparison.OrdinalIgnoreCase))
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) result.Add(kv.Key);
+            }
+            return result;
+        }
+
+        public static bool TryGetCompanionPresetPair(string companionKey, out BuildProfile primary, out BuildProfile alt)
+        {
+            primary = null;
+            alt = null;
+            if (Database == null || string.IsNullOrEmpty(companionKey)) return false;
+            if (Database.CompanionBuilds == null || !Database.CompanionBuilds.TryGetValue(companionKey, out primary) || primary == null)
+            {
+                return false;
+            }
+            if (Database.CompanionAltBuilds != null)
+            {
+                Database.CompanionAltBuilds.TryGetValue(companionKey, out alt);
+            }
+            return alt != null;
+        }
+
+        private static bool UnitHasCareerInList(BaseUnitEntity unit, CareerPathTier tier, List<string> careerIds)
+        {
+            if (unit == null || unit.Progression == null || careerIds == null || careerIds.Count == 0) return false;
+            foreach (ValueTuple<BlueprintCareerPath, int> entry in unit.Progression.AllCareerPaths)
+            {
+                BlueprintCareerPath path = entry.Item1;
+                if (path == null || path.Tier != tier) continue;
+                string g = path.AssetGuid ?? "";
+                string n = path.name ?? "";
+                for (int i = 0; i < careerIds.Count; i++)
+                {
+                    string target = careerIds[i];
+                    if (string.IsNullOrEmpty(target)) continue;
+                    if (string.Equals(g, target, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(n, target, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public static BuildProfile GetEffectiveCompanionBuiltInProfile(string companionKey, BaseUnitEntity unit)
+        {
+            if (Database == null || Database.CompanionBuilds == null || string.IsNullOrEmpty(companionKey))
+            {
+                return null;
+            }
+            BuildProfile primary;
+            if (!Database.CompanionBuilds.TryGetValue(companionKey, out primary) || primary == null)
+            {
+                return null;
+            }
+            BuildProfile alt = null;
+            if (Database.CompanionAltBuilds == null || !Database.CompanionAltBuilds.TryGetValue(companionKey, out alt) || alt == null)
+            {
+                return primary;
+            }
+
+            string selectedId = Main.Settings != null ? Main.Settings.GetSelectedCompanionBuildId(companionKey) : null;
+            if (!string.IsNullOrEmpty(selectedId))
+            {
+                if (string.Equals(selectedId, alt.Id, StringComparison.OrdinalIgnoreCase)) return alt;
+                if (string.Equals(selectedId, primary.Id, StringComparison.OrdinalIgnoreCase)) return primary;
+            }
+
+            // Mid-save upgrade protection: if user has no explicit selection yet and the unit already picked alt's primary Tier-2 career
+            if (unit != null && unit.Progression != null &&
+                primary.Tier2Careers != null && primary.Tier2Careers.Count > 0 &&
+                alt.Tier2Careers != null && alt.Tier2Careers.Count > 0)
+            {
+                List<string> priFirst = new List<string> { primary.Tier2Careers[0] };
+                List<string> altFirst = new List<string> { alt.Tier2Careers[0] };
+                if (!UnitHasCareerInList(unit, CareerPathTier.Two, priFirst) &&
+                    UnitHasCareerInList(unit, CareerPathTier.Two, altFirst))
+                {
+                    return alt;
+                }
+            }
+
+            return primary;
+        }
+
+        public static bool DoesUnitMatchCompanionKey(BaseUnitEntity unit, string companionKey)
+        {
+            if (unit == null || Database == null || Database.CompanionBuilds == null || string.IsNullOrEmpty(companionKey))
+            {
+                return false;
+            }
+            BuildProfile primary;
+            if (!Database.CompanionBuilds.TryGetValue(companionKey, out primary) || primary == null)
+            {
+                return false;
+            }
+            string bpName = unit.Blueprint != null ? unit.Blueprint.name : null;
+            string origBpName = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.name : null;
+            string bpGuid = unit.Blueprint != null ? unit.Blueprint.AssetGuid : null;
+            string origGuid = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.AssetGuid : null;
+
+            if (!string.IsNullOrEmpty(origBpName) && string.Equals(origBpName, companionKey, StringComparison.OrdinalIgnoreCase)) return true;
+            if (!string.IsNullOrEmpty(bpName) && string.Equals(bpName, companionKey, StringComparison.OrdinalIgnoreCase)) return true;
+            if (primary.UnitGuids != null)
+            {
+                for (int i = 0; i < primary.UnitGuids.Count; i++)
+                {
+                    string g = primary.UnitGuids[i];
+                    if (string.Equals(g, origGuid, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(g, bpGuid, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+            string checkName = (origBpName ?? bpName ?? "").ToLowerInvariant();
+            string keyRoot = companionKey.Replace("Companion", "").Replace("_", "").ToLowerInvariant();
+            if (!string.IsNullOrEmpty(checkName) && keyRoot.Length >= 3 && checkName.Contains(keyRoot))
+            {
+                return true;
+            }
+            return false;
         }
 
         private static BuildsDatabase CreateMinimalFallbackDatabase()
@@ -500,11 +681,10 @@ namespace AutoLevelUpPro
             string origGuid = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.AssetGuid : null;
 
             // 1. Direct companion name match
-            BuildProfile matched;
-            if (!string.IsNullOrEmpty(origBpName) && Database.CompanionBuilds.TryGetValue(origBpName, out matched))
-                return matched;
-            if (!string.IsNullOrEmpty(bpName) && Database.CompanionBuilds.TryGetValue(bpName, out matched))
-                return matched;
+            if (!string.IsNullOrEmpty(origBpName) && Database.CompanionBuilds.ContainsKey(origBpName))
+                return GetEffectiveCompanionBuiltInProfile(origBpName, unit);
+            if (!string.IsNullOrEmpty(bpName) && Database.CompanionBuilds.ContainsKey(bpName))
+                return GetEffectiveCompanionBuiltInProfile(bpName, unit);
 
             // 2. Direct companion GUID match
             foreach (KeyValuePair<string, BuildProfile> kv in Database.CompanionBuilds)
@@ -517,7 +697,7 @@ namespace AutoLevelUpPro
                     if (string.Equals(g, origGuid, StringComparison.OrdinalIgnoreCase) ||
                         string.Equals(g, bpGuid, StringComparison.OrdinalIgnoreCase))
                     {
-                        return p;
+                        return GetEffectiveCompanionBuiltInProfile(kv.Key, unit);
                     }
                 }
             }
@@ -531,12 +711,13 @@ namespace AutoLevelUpPro
                     string keyRoot = kv.Key.Replace("Companion", "").Replace("_", "").ToLowerInvariant();
                     if (keyRoot.Length >= 3 && checkName.Contains(keyRoot))
                     {
-                        return kv.Value;
+                        return GetEffectiveCompanionBuiltInProfile(kv.Key, unit);
                     }
                 }
             }
 
             // 4. Universal Tier-1 archetype fallback (handles mercenaries & modded companions)
+            BuildProfile matched;
             if (unit.Progression != null)
             {
                 foreach (ValueTuple<BlueprintCareerPath, int> entry in unit.Progression.AllCareerPaths)

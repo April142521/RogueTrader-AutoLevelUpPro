@@ -135,6 +135,10 @@ namespace AutoLevelUpPro
                     {
                         if (parsed.ExcludedUnitGuids == null)
                             parsed.ExcludedUnitGuids = new List<string>();
+                        if (parsed.SelectedCompanionBuildIds == null)
+                            parsed.SelectedCompanionBuildIds = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                        else
+                            parsed.SelectedCompanionBuildIds = new Dictionary<string, string>(parsed.SelectedCompanionBuildIds, StringComparer.OrdinalIgnoreCase);
                         Settings = parsed;
                         return;
                     }
@@ -284,10 +288,13 @@ namespace AutoLevelUpPro
             {
 
             // Header + Language Switch
+            string ver = (modEntry != null && modEntry.Info != null && !string.IsNullOrEmpty(modEntry.Info.Version))
+                ? modEntry.Info.Version
+                : "2.3.0";
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T(
-                "<b>Auto Level-Up & Smart Auto-Equip v2.1.4</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
-                "<b>智能自动加点与一键分装 v2.1.4</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
+                "<b>Auto Level-Up & Smart Auto-Equip v" + ver + "</b> (DLC1-DLC4 + rt-planner + Semantic Auto-Equip)",
+                "<b>智能自动加点与一键分装 v" + ver + "</b>（全 DLC1–DLC4 + rt-planner 导入 + 词条语义智能分装）"));
             GUILayout.FlexibleSpace();
             GUILayout.Label(UiText.T("UI Language:", "界面语言:"), GUILayout.ExpandWidth(false));
             if (GUILayout.Button("Auto", GUILayout.ExpandWidth(false))) { Settings.LanguageOverride = "Auto"; SaveSettings(); }
@@ -400,11 +407,74 @@ namespace AutoLevelUpPro
 
             GUILayout.Space(8f);
 
-            // Section 3: Import rt-planner.pages.dev Build Code
+            // Section 3: Companion Tier-2 Build Presets (2-Way Choice)
+            List<string> dualPresetKeys = BuildMatcher.GetDualPresetCompanionKeys();
+            if (dualPresetKeys != null && dualPresetKeys.Count > 0)
+            {
+                GUILayout.BeginVertical(GUI.skin.box);
+                GUILayout.Label(UiText.T(
+                    "<b>3. Companion Tier-2 Build Presets (2-Way Choice)</b>",
+                    "<b>3. 队友二阶职业双预设（二选一）</b>"));
+                GUIStyle dualHintStyle = new GUIStyle(GUI.skin.label);
+                dualHintStyle.wordWrap = true;
+                GUILayout.Label("<color=#bbbbbb>" + UiText.T(
+                    "Pick between two built-in Tier-2 routes for companions with alternate v1.7 meta builds. Imported rt-planner codes still take priority until Reset.",
+                    "为拥有双二阶流派的队友自由切换内置预设（自动同步对应智能分装）。若已为该队友导入 rt-planner 代码，仍以导入代码优先，点击队列中的【还原】即可切回。") + "</color>", dualHintStyle);
+
+                for (int i = 0; i < dualPresetKeys.Count; i++)
+                {
+                    string compKey = dualPresetKeys[i];
+                    BuildProfile primary;
+                    BuildProfile alt;
+                    if (!BuildMatcher.TryGetCompanionPresetPair(compKey, out primary, out alt)) continue;
+
+                    BaseUnitEntity liveUnit = null;
+                    for (int r = 0; r < rosterUnits.Count; r++)
+                    {
+                        BaseUnitEntity cand = rosterUnits[r];
+                        if (cand == null || cand.IsMainCharacter || cand.IsPet) continue;
+                        if (BuildMatcher.DoesUnitMatchCompanionKey(cand, compKey))
+                        {
+                            liveUnit = cand;
+                            break;
+                        }
+                    }
+
+                    BuildProfile effective = BuildMatcher.GetEffectiveCompanionBuiltInProfile(compKey, liveUnit);
+                    bool isPrimary = effective != null && string.Equals(effective.Id, primary.Id, StringComparison.OrdinalIgnoreCase);
+                    bool isAlt = effective != null && string.Equals(effective.Id, alt.Id, StringComparison.OrdinalIgnoreCase);
+                    bool isOverridden = liveUnit != null && BuildMatcher.HasCompanionOverride(liveUnit);
+
+                    string compLabel = GetCompanionShortLabel(compKey, zh);
+                    if (isOverridden)
+                    {
+                        compLabel += UiText.T(" [Imported]", " [已导入]");
+                    }
+
+                    GUILayout.BeginHorizontal();
+                    GUILayout.Label(compLabel, GUILayout.MinWidth(95f), GUILayout.ExpandWidth(false));
+                    if (GUILayout.Button((isPrimary ? "[●] " : "[  ] ") + primary.GetDisplayName(zh), GUILayout.ExpandWidth(true)))
+                    {
+                        Settings.SetSelectedCompanionBuildId(compKey, primary.Id);
+                        SaveSettings();
+                    }
+                    if (GUILayout.Button((isAlt ? "[●] " : "[  ] ") + alt.GetDisplayName(zh), GUILayout.ExpandWidth(true)))
+                    {
+                        Settings.SetSelectedCompanionBuildId(compKey, alt.Id);
+                        SaveSettings();
+                    }
+                    GUILayout.EndHorizontal();
+                }
+                GUILayout.EndVertical();
+
+                GUILayout.Space(8f);
+            }
+
+            // Section 4: Import rt-planner.pages.dev Build Code
             GUILayout.BeginVertical(GUI.skin.box);
             GUILayout.Label(UiText.T(
-                "<b>3. Import rt-planner.pages.dev Build Code</b> (paste share code or full ?buildCode= URL)",
-                "<b>3. 导入 rt-planner.pages.dev 配装代码</b>（支持直接粘贴代码或完整 ?buildCode= 分享链接）"));
+                "<b>4. Import rt-planner.pages.dev Build Code</b> (paste share code or full ?buildCode= URL)",
+                "<b>4. 导入 rt-planner.pages.dev 配装代码</b>（支持直接粘贴代码或完整 ?buildCode= 分享链接）"));
 
             GUILayout.BeginHorizontal();
             GUILayout.Label(UiText.T("Code / URL:", "代码/链接:"), GUILayout.ExpandWidth(false));
@@ -486,9 +556,9 @@ namespace AutoLevelUpPro
 
             GUILayout.Space(8f);
 
-            // Section 4: One-Click Manual Auto-Level Controls
+            // Section 5: One-Click Manual Auto-Level Controls
             GUILayout.BeginVertical(GUI.skin.box);
-            GUILayout.Label(UiText.T("<b>4. One-Click Auto Level-Up (Roster)</b>", "<b>4. 一键自动升满与队伍状态</b>"));
+            GUILayout.Label(UiText.T("<b>5. One-Click Auto Level-Up (Roster)</b>", "<b>5. 一键自动升满与队伍状态</b>"));
 
             if (!inGame)
             {
@@ -614,7 +684,7 @@ namespace AutoLevelUpPro
                     {
                         LevelUpEngine.LevelUpUnitFully(u, true);
                     }
-                    GUI.enabled = curLv > 1;
+                    GUI.enabled = curLv > 1 && !u.IsPet;
                     if (GUILayout.Button(UiText.T("Respec", "洗点"), GUILayout.ExpandWidth(false)))
                     {
                         LevelUpEngine.RespecUnit(u);
@@ -642,11 +712,11 @@ namespace AutoLevelUpPro
 
             GUILayout.Space(8f);
 
-            // Section 5: Smart One-Click Auto-Equip (Active 6 Priority + Bench + Undo, Excludes Implants!)
+            // Section 6: Smart One-Click Auto-Equip (Active 6 Priority + Bench + Undo, Excludes Implants!)
             GUILayout.BeginVertical(GUI.skin.box);
             GUILayout.Label(UiText.T(
-                "<b>5. Smart Auto-Equip (Active 6 Priority + Bench, Excludes Implants)</b>",
-                "<b>5. 一键智能分装（首发 6 人组优先 + 替补顺延，绝不碰植入物）</b>"));
+                "<b>6. Smart Auto-Equip (Active 6 Priority + Bench, Excludes Implants)</b>",
+                "<b>6. 一键智能分装（首发 6 人组优先 + 替补顺延，绝不碰植入物）</b>"));
 
             if (!inGame)
             {
@@ -806,7 +876,7 @@ namespace AutoLevelUpPro
 
             GUILayout.Space(6f);
 
-            // Section 6: Recent Auto-Level Logs
+            // Section 7: Recent Auto-Level Logs
             GUILayout.BeginHorizontal();
             _showLogs = GUILayout.Toggle(_showLogs, UiText.T(
                 string.Format(" Show Auto-Level Log ({0})", LevelUpEngine.RecentLogs.Count),
@@ -848,6 +918,19 @@ namespace AutoLevelUpPro
             {
                 GUILayout.EndVertical();
             }
+        }
+
+        private static string GetCompanionShortLabel(string companionKey, bool zh)
+        {
+            if (string.Equals(companionKey, "AbelardCompanion", StringComparison.OrdinalIgnoreCase))
+                return zh ? "阿贝拉德" : "Abelard";
+            if (string.Equals(companionKey, "YrlietCompanion", StringComparison.OrdinalIgnoreCase))
+                return zh ? "伊莉耶特" : "Yrliet";
+            if (string.Equals(companionKey, "KibellahCompanion", StringComparison.OrdinalIgnoreCase))
+                return zh ? "绮贝菈" : "Kibellah";
+            if (string.Equals(companionKey, "EogannCompanion", StringComparison.OrdinalIgnoreCase))
+                return zh ? "伊奥贡" : "Eogunn";
+            return companionKey.Replace("Companion", "");
         }
 
         private static void SetAllCompanionsExcluded(List<BaseUnitEntity> rosterUnits, bool excluded)

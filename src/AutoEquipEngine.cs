@@ -139,10 +139,15 @@ namespace AutoLevelUpPro
             public bool UsesHeavyWeap;
             public bool UsesShield;
             public bool UsesDual;
+            public bool UsesDualMelee;
+            public bool UsesDualPistol;
             public bool Uses2H;
             public bool UsesBurst;
             public bool UsesForce;
             public bool UsesArc;
+            public bool UsesArea;
+            public bool UsesGrenadeLauncher;
+            public bool HasPowerArmourProf;
 
             public HashSet<string> LearnedFactGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             public int PermStrBonus;
@@ -330,7 +335,15 @@ namespace AutoLevelUpPro
             string origBpName = unit.OriginalBlueprint != null ? unit.OriginalBlueprint.name : null;
             string bpName = unit.Blueprint != null ? unit.Blueprint.name : null;
 
-            if (!string.IsNullOrEmpty(origBpName) && _gearDb.Profiles.TryGetValue(origBpName, out matched))
+            // 0. Check if active built-in companion build (e.g. dual-preset Tier-2 selection) has its own dedicated gear profile
+            BuildProfile resolvedBuild = BuildMatcher.ResolveProfileForUnit(unit);
+            if (resolvedBuild != null && !BuildMatcher.IsImportedBuild(resolvedBuild) &&
+                !string.IsNullOrEmpty(resolvedBuild.Id) &&
+                _gearDb.Profiles.TryGetValue(resolvedBuild.Id, out matched))
+            {
+                baseProfile = matched;
+            }
+            else if (!string.IsNullOrEmpty(origBpName) && _gearDb.Profiles.TryGetValue(origBpName, out matched))
                 baseProfile = matched;
             else if (!string.IsNullOrEmpty(bpName) && _gearDb.Profiles.TryGetValue(bpName, out matched))
                 baseProfile = matched;
@@ -361,6 +374,31 @@ namespace AutoLevelUpPro
             return baseProfile;
         }
 
+        private static bool BuildRequestsPowerArmour(BaseUnitEntity unit)
+        {
+            if (unit == null) return false;
+            try
+            {
+                BuildProfile resolved = BuildMatcher.ResolveProfileForUnit(unit);
+                if (resolved == null || resolved.PriorityFeatures == null) return false;
+                for (int i = 0; i < resolved.PriorityFeatures.Count; i++)
+                {
+                    string f = resolved.PriorityFeatures[i];
+                    if (string.IsNullOrEmpty(f)) continue;
+                    if (string.Equals(f, "Power Armour Proficiency", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(f, "PowerArmourProficiency", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(f, "5069a24051354e50a663da0125e19b02", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
         private static bool HasCustomizedDivergentCareer(BaseUnitEntity unit, GearProfile baseProfile)
         {
             if (unit == null || unit.Progression == null || baseProfile == null) return false;
@@ -378,17 +416,38 @@ namespace AutoLevelUpPro
             if (t2.IndexOf("Vanguard", StringComparison.OrdinalIgnoreCase) >= 0 &&
                 !string.Equals(baseProfile.ArmorPreference, "Heavy", StringComparison.OrdinalIgnoreCase))
                 return true;
-            // Detect companion respec into explicit Shield Tank (Shield Mastery learned on a 2H melee profile)
-            if (string.Equals(style, "TwoHandedMelee", StringComparison.OrdinalIgnoreCase) && unit.Facts != null)
+            // Detect companion respec into explicit Shield Tank, Power Armour (only when active build requests it), or Grenade Launcher
+            if (unit.Facts != null)
             {
                 bool requireActive = UnitHasAnyActiveNonItemFact(unit);
+                bool isHeavyPref = string.Equals(baseProfile.ArmorPreference, "Heavy", StringComparison.OrdinalIgnoreCase);
+                bool allowPowerArmourDiv = !isHeavyPref && BuildRequestsPowerArmour(unit);
+                bool hasGlStyle = string.Equals(baseProfile.PrimaryWeaponStyle, "GrenadeLauncher", StringComparison.OrdinalIgnoreCase) ||
+                                  string.Equals(baseProfile.SecondaryWeaponStyle, "GrenadeLauncher", StringComparison.OrdinalIgnoreCase);
                 foreach (EntityFact fact in unit.Facts.List)
                 {
                     if (!IsRealLearnedUnitFact(fact, requireActive)) continue;
                     string fg = fact.Blueprint.AssetGuid ?? "";
                     string fn = fact.Blueprint.name ?? "";
-                    if (string.Equals(fg, "b5c3a94695684d0c8575150db4c57b93", StringComparison.OrdinalIgnoreCase) ||
-                        fn.IndexOf("ShieldMastery", StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (string.Equals(style, "TwoHandedMelee", StringComparison.OrdinalIgnoreCase) &&
+                        (string.Equals(fg, "b5c3a94695684d0c8575150db4c57b93", StringComparison.OrdinalIgnoreCase) ||
+                         fn.IndexOf("ShieldMastery", StringComparison.OrdinalIgnoreCase) >= 0))
+                    {
+                        return true;
+                    }
+                    if (allowPowerArmourDiv &&
+                        (string.Equals(fg, "5069a24051354e50a663da0125e19b02", StringComparison.OrdinalIgnoreCase) ||
+                         fn.IndexOf("PowerArmour", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         fn.IndexOf("PowerArmor", StringComparison.OrdinalIgnoreCase) >= 0))
+                    {
+                        return true;
+                    }
+                    if (!hasGlStyle &&
+                        (fn.IndexOf("GrenadeLauncher", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         string.Equals(fg, "afc147cb5af34827847814dda729197d", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(fg, "a64dbeceb50c4b109892c8f378a0aed4", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(fg, "08ab3dd29e7e4637882c85ef25734a3b", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(fg, "4f05489fa76f4838a93f2bd634dcd20d", StringComparison.OrdinalIgnoreCase)))
                     {
                         return true;
                     }
@@ -422,6 +481,10 @@ namespace AutoLevelUpPro
             bool isPsyker = false;
             bool isNavigator = false;
             bool isAstartes = false;
+            bool isPasqalTechPriest = false;
+            bool isManipulus = false;
+            bool isZealot = (t1.IndexOf("Zealot", StringComparison.OrdinalIgnoreCase) >= 0);
+            bool hasPowerArmour = false;
             bool hasHeavyArmour = false;
             bool hasHeavyWeapon = false;
             bool hasBolter = false;
@@ -431,7 +494,21 @@ namespace AutoLevelUpPro
             bool hasDualWeapon = false;
             bool hasShotgun = false;
             bool hasShieldMastery = false;
+            bool hasGrenadeLauncher = false;
             bool wantsDualPistolName = false;
+
+            string origUnitBp = unit.OriginalBlueprint != null ? (unit.OriginalBlueprint.name ?? "") : "";
+            string curUnitBp = unit.Blueprint != null ? (unit.Blueprint.name ?? "") : "";
+            if (origUnitBp.IndexOf("Pascal", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                curUnitBp.IndexOf("Pascal", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                isPasqalTechPriest = true;
+            }
+            if (origUnitBp.IndexOf("Eogann", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                curUnitBp.IndexOf("Eogann", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                isManipulus = true;
+            }
 
             try
             {
@@ -457,39 +534,74 @@ namespace AutoLevelUpPro
                         if (!IsRealLearnedUnitFact(fact, requireActive)) continue;
                         string fn = fact.Blueprint.name ?? "";
                         string fg = fact.Blueprint.AssetGuid ?? "";
-                        // Exclude DLC4 Miraculist talents from Psyker detection (matches BuildUnitCapabilities Rule 13!)
+                        // Exclude DLC4 Miraculist talents & skill advancement PsykerLoreWarpAdvancement from Psyker detection (Rule 13!)
                         bool isMiraculistFact = fn.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0;
-                        if (!isMiraculistFact &&
+                        bool isLoreWarpSkill = fn.IndexOf("LoreWarp", StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (isMiraculistFact) isZealot = true;
+                        bool isPsyRating1to4 =
+                            string.Equals(fg, "3d0bf78f300a4c618d0f8f2f8f38d429", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "222a60a6bf4c442289378b037c186fde", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "92e05f1a6eb34c44b39353f67bf56601", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "d6a82ff97f524294b8323ce50c100a48", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating1", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating2", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating3", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating4", StringComparison.OrdinalIgnoreCase);
+                        if ((!isMiraculistFact && !isLoreWarpSkill &&
                             (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0))
+                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)) ||
+                            isPsyRating1to4)
                             isPsyker = true;
                         if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
                             isNavigator = true;
-                        if (fn.IndexOf("Astartes", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (fn.IndexOf("Astartes", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("SpaceMarine", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "affa5fdded7e404b910b990f5d344a8c", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "a69ab12837ae4bfea6bb56f834892d7f", StringComparison.OrdinalIgnoreCase))
                             isAstartes = true;
-                        if (fn.IndexOf("HeavyArmour", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("HeavyArmor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        if (string.Equals(fg, "0dec70fc6ade41bdb0d52d0dcb571664", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("PascalMechadendrite", StringComparison.OrdinalIgnoreCase) >= 0)
+                            isPasqalTechPriest = true;
+                        if (string.Equals(fg, "b901e045ca514d53bae43f4a9ecdf0b4", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("ManipulusOccupation", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Manipulus_Talent", StringComparison.OrdinalIgnoreCase) >= 0)
+                            isManipulus = true;
+                        if (string.Equals(fg, "5069a24051354e50a663da0125e19b02", StringComparison.OrdinalIgnoreCase) ||
                             fn.IndexOf("PowerArmour", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("PowerArmor", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            hasPowerArmour = true;
+                            hasHeavyArmour = true;
+                        }
+                        if (fn.IndexOf("HeavyArmour", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("HeavyArmor", StringComparison.OrdinalIgnoreCase) >= 0)
                             hasHeavyArmour = true;
                         if (fn.IndexOf("HeavyWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
                             hasHeavyWeapon = true;
                         if (fn.IndexOf("BolterWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("BolterProficiency", StringComparison.OrdinalIgnoreCase) >= 0)
                             hasBolter = true;
-                        if (fn.IndexOf("PlasmaWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (fn.IndexOf("PlasmaWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("PlasmaProficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "dddb6710ce25490e98608a2c07fbfc51", StringComparison.OrdinalIgnoreCase))
                             hasPlasma = true;
                         if (fn.IndexOf("FlameWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("Flamer", StringComparison.OrdinalIgnoreCase) >= 0)
+                            fn.IndexOf("FlameProficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("Flamer", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "fc6d24dc538f45dc97f10f8b6486c043", StringComparison.OrdinalIgnoreCase))
                             hasFlamer = true;
-                        if (fn.IndexOf("MeltaWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (fn.IndexOf("MeltaWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("MeltaProficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "2818d76d82b341adb2b792ed52f4c203", StringComparison.OrdinalIgnoreCase))
                             hasMelta = true;
-                        if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("TwoWeaponFighting", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "1b26e486d9974b9ca26d055413fb3e01", StringComparison.OrdinalIgnoreCase))
                             hasDualWeapon = true;
                         if (fn.IndexOf("Arbitrator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("Shotgun", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -498,6 +610,12 @@ namespace AutoLevelUpPro
                             fn.IndexOf("ShieldMastery", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("EnduringShield", StringComparison.OrdinalIgnoreCase) >= 0)
                             hasShieldMastery = true;
+                        if (fn.IndexOf("GrenadeLauncher", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "afc147cb5af34827847814dda729197d", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "a64dbeceb50c4b109892c8f378a0aed4", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "08ab3dd29e7e4637882c85ef25734a3b", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "4f05489fa76f4838a93f2bd634dcd20d", StringComparison.OrdinalIgnoreCase))
+                            hasGrenadeLauncher = true;
                     }
                 }
             }
@@ -506,22 +624,25 @@ namespace AutoLevelUpPro
             }
 
             // 1. Determine ArmorPreference dynamically
-            if (isPsyker && !hasHeavyArmour)
+            if (isNavigator)
             {
-                dyn.ArmorPreference = "Psyker";
+                dyn.ArmorPreference = "LightDodge";
             }
-            else if (isAstartes || hasHeavyArmour ||
+            else if (hasPowerArmour || isAstartes || isPasqalTechPriest || isManipulus || isZealot || hasHeavyArmour ||
                      t2.IndexOf("Vanguard", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 dyn.ArmorPreference = "Heavy";
             }
-            else if (isNavigator ||
-                     t1.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            else if (isPsyker)
+            {
+                dyn.ArmorPreference = "Psyker";
+            }
+            else if (t1.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      t2.IndexOf("Assassin", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      t2.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      t2.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                dyn.ArmorPreference = isPsyker ? "Psyker" : "LightDodge";
+                dyn.ArmorPreference = "LightDodge";
             }
             else
             {
@@ -542,6 +663,29 @@ namespace AutoLevelUpPro
                 dyn.PrimaryWeaponStyle = "AstartesBolterAndMelee";
                 dyn.SecondaryWeaponStyle = "HeavyBolter";
             }
+            else if (isPasqalTechPriest)
+            {
+                dyn.PrimaryWeaponStyle = "OmnissianAxeAndPlasma";
+                dyn.SecondaryWeaponStyle = "OmnissianAxeAndArc";
+            }
+            else if (isManipulus)
+            {
+                if (t2.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    dyn.PrimaryWeaponStyle = "MeltaAndOmnissianAxe";
+                    dyn.SecondaryWeaponStyle = "ArcAndOmnissianAxe";
+                }
+                else
+                {
+                    dyn.PrimaryWeaponStyle = "ArcAndOmnissianAxe";
+                    dyn.SecondaryWeaponStyle = "PlasmaAndOmnissianAxe";
+                }
+            }
+            else if (isZealot)
+            {
+                dyn.PrimaryWeaponStyle = "BluntHammer";
+                dyn.SecondaryWeaponStyle = "TwoHandedHammer";
+            }
             else if (isPsyker &&
                      (t1.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0 ||
                       t1.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0))
@@ -555,12 +699,17 @@ namespace AutoLevelUpPro
                       t1.IndexOf("Soldier", StringComparison.OrdinalIgnoreCase) >= 0))
             {
                 dyn.PrimaryWeaponStyle = "PsykerStaff";
-                dyn.SecondaryWeaponStyle = "ForceSword";
+                dyn.SecondaryWeaponStyle = "PsykerStaff";
             }
-            else if (wantsDualPistolName)
+            else if (hasShotgun)
+            {
+                dyn.PrimaryWeaponStyle = "ShotgunAndShield";
+                dyn.SecondaryWeaponStyle = hasGrenadeLauncher ? "GrenadeLauncher" : "ShotgunOrShield";
+            }
+            else if (wantsDualPistolName || (t1.IndexOf("Leader", StringComparison.OrdinalIgnoreCase) >= 0 && hasDualWeapon))
             {
                 dyn.PrimaryWeaponStyle = "DualPistol";
-                dyn.SecondaryWeaponStyle = "DualPistol";
+                dyn.SecondaryWeaponStyle = hasGrenadeLauncher ? "GrenadeLauncher" : "DualPistol";
             }
             else if (t2.IndexOf("Executioner", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      t1.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -586,10 +735,18 @@ namespace AutoLevelUpPro
                 dyn.PrimaryWeaponStyle = "SwordAndShield";
                 dyn.SecondaryWeaponStyle = "SwordAndShield";
             }
-            else if (hasShotgun)
+            else if (t1.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                dyn.PrimaryWeaponStyle = "ShotgunAndShield";
-                dyn.SecondaryWeaponStyle = "ShotgunOrShield";
+                bool prefersDual = hasDualWeapon ||
+                    t2.IndexOf("Veteran", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    t2.IndexOf("Assassin", StringComparison.OrdinalIgnoreCase) >= 0;
+                dyn.PrimaryWeaponStyle = prefersDual ? "DualMelee" : "TwoHandedMelee";
+                dyn.SecondaryWeaponStyle = prefersDual ? "TwoHandedMelee" : "SwordAndShield";
+            }
+            else if (hasGrenadeLauncher && t1.IndexOf("Soldier", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                dyn.PrimaryWeaponStyle = "GrenadeLauncher";
+                dyn.SecondaryWeaponStyle = hasHeavyWeapon ? "HeavyBolter" : "Bolter";
             }
             else if (hasPlasma)
             {
@@ -600,11 +757,6 @@ namespace AutoLevelUpPro
             {
                 dyn.PrimaryWeaponStyle = "HeavyBolter";
                 dyn.SecondaryWeaponStyle = (hasFlamer || hasMelta) ? "FlamerOrMelta" : "Bolter";
-            }
-            else if (t1.IndexOf("Zealot", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                dyn.PrimaryWeaponStyle = "BluntHammer";
-                dyn.SecondaryWeaponStyle = "BluntHammer";
             }
             else if (hasFlamer || hasMelta)
             {
@@ -625,13 +777,8 @@ namespace AutoLevelUpPro
             }
             else if (t1.IndexOf("Leader", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                dyn.PrimaryWeaponStyle = hasDualWeapon ? "DualPistol" : "PistolOrSniper";
-                dyn.SecondaryWeaponStyle = "DualPistol";
-            }
-            else if (t1.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                dyn.PrimaryWeaponStyle = hasDualWeapon ? "DualMelee" : "TwoHandedMelee";
-                dyn.SecondaryWeaponStyle = "SwordAndShield";
+                dyn.PrimaryWeaponStyle = "PistolOrSniper";
+                dyn.SecondaryWeaponStyle = hasGrenadeLauncher ? "GrenadeLauncher" : "DualPistol";
             }
             else if (originBase != null)
             {
@@ -646,10 +793,38 @@ namespace AutoLevelUpPro
                 if (originBase.BisItems != null) AddUniqueRange(dyn.BisItems, originBase.BisItems);
             }
 
-            if (isPsyker)
+            if (hasPowerArmour && !isAstartes)
+            {
+                AddUniqueRange(dyn.StatKeywords, new string[] { "PowerArmour", "PowerArmor", "Armour" });
+                PrependUniqueRange(dyn.BisItems, new string[] { "PurityOfHumanity_PowerArmor_Item", "DragonScalePowerArmour_Item", "FamilialPowerArmor_Item", "Coil_Reactive_PowerArmor_Item" });
+            }
+            if (hasGrenadeLauncher)
+            {
+                AddUniqueRange(dyn.StatKeywords, new string[] { "GrenadeLauncher", "Demolition" });
+                PrependUniqueRange(dyn.BisItems, new string[] { "GrenadeLauncher_Unique_V2_Item", "GrenadeLauncher_Unique_V1_Item", "GrenadeLauncher_Ch4_Item", "GrenadeLauncher_Ch1_Item" });
+            }
+            if (isPsyker && !isZealot)
             {
                 AddUniqueRange(dyn.StatKeywords, new string[] { "Psyker", "Warp", "Sanctic", "Pyro", "Telepath", "Willpower", "Spirit", "Ghost" });
-                AddUniqueRange(dyn.BisItems, new string[] { "SanctifiedStaff_Item", "PyromancersStaff_Item", "TelepathsStaff_Item", "PsykerTempestusCarapace_Item", "GhostHelm_Item", "StarmistScarf_Item", "WarpConductorGloves_Item", "BattlePsykerBoots_Item", "PsykerBoots_Item", "SpiritDrape_Item" });
+                if (hasPowerArmour)
+                    AddUniqueRange(dyn.BisItems, new string[] { "SanctifiedStaff_Item", "PyromancersStaff_Item", "TelepathsStaff_Item", "GhostHelm_Item", "StarmistScarf_Item", "WarpConductorGloves_Item", "BattlePsykerBoots_Item", "PsykerBoots_Item", "SpiritDrape_Item", "WarpSurgeBrooch_Item" });
+                else
+                    AddUniqueRange(dyn.BisItems, new string[] { "SanctifiedStaff_Item", "PyromancersStaff_Item", "TelepathsStaff_Item", "PsykerTempestusCarapace_Item", "GhostHelm_Item", "StarmistScarf_Item", "WarpConductorGloves_Item", "BattlePsykerBoots_Item", "PsykerBoots_Item", "SpiritDrape_Item", "WarpSurgeBrooch_Item" });
+            }
+            if (isPsyker && isZealot)
+            {
+                AddUniqueRange(dyn.StatKeywords, new string[] { "Psyker", "Warp", "Zealot", "Miraculist", "Willpower" });
+                AddUniqueRange(dyn.BisItems, new string[] { "WarpSurgeBrooch_Item", "PsyFocus_Item", "ThassertiumMask_Item", "HandOfOffense_Item", "Requiemator_Item" });
+            }
+            if (isManipulus && t2.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                AddUniqueRange(dyn.StatKeywords, new string[] { "Melta", "Arc", "Manipulus" });
+                PrependUniqueRange(dyn.BisItems, new string[] { "MeltaCH4Unique_Item", "MeltaT2CH4_variation2_Item", "MeltaT2CH4_Item" });
+            }
+            if (t1.IndexOf("Fighter", StringComparison.OrdinalIgnoreCase) >= 0 && t2.IndexOf("Veteran", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                AddUniqueRange(dyn.StatKeywords, new string[] { "Manipulator", "Combi", "Veteran", "Malpian" });
+                AddUniqueRange(dyn.BisItems, new string[] { "CombatManipulator_Item", "MilitaryCombiTool_Item", "BladesCloneField_Item", "VeteranBoots_Item" });
             }
             if (t2.IndexOf("Strategist", StringComparison.OrdinalIgnoreCase) >= 0)
             {
@@ -689,6 +864,30 @@ namespace AutoLevelUpPro
             }
 
             return dyn;
+        }
+
+        private static void PrependUniqueRange(List<string> dest, IEnumerable<string> src)
+        {
+            if (dest == null || src == null) return;
+            List<string> toAdd = new List<string>();
+            foreach (string s in src)
+            {
+                if (string.IsNullOrEmpty(s)) continue;
+                bool exists = false;
+                for (int i = 0; i < dest.Count; i++)
+                {
+                    if (string.Equals(dest[i], s, StringComparison.OrdinalIgnoreCase))
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) toAdd.Add(s);
+            }
+            if (toAdd.Count > 0)
+            {
+                dest.InsertRange(0, toAdd);
+            }
         }
 
         private static void AddUniqueRange(List<string> dest, IEnumerable<string> src)
@@ -1882,13 +2081,21 @@ namespace AutoLevelUpPro
                 // (except dual-2H Tech-Priests/Space Marines whose SecondaryHand is an independent weapon slot!)
                 if (!allowTwoHandedOffhand && (pSlot == null || !pSlot.HasItem)) continue;
 
-                // Skip if PrimaryHand holds a 2-handed weapon (unless style allows 2H off-hand, e.g. Pasqal's Omnissian Axe!)
+                // Skip if PrimaryHand holds a 2-handed weapon (unless style allows 2H off-hand, e.g. Pasqal's Omnissian Axe,
+                // OR unit has Shotgun Mastery / CarryShotgunInOneHand for a 2H Shotgun!)
                 ItemEntityWeapon mainWeap = pSlot != null ? (pSlot.MaybeItem as ItemEntityWeapon) : null;
+                bool canCarryShotgunOneHand = false;
+                try { canCarryShotgunOneHand = (u.Features != null && u.Features.CarryShotgunInOneHand.Value); } catch { }
+                bool mainIsOneHandedShotgun = canCarryShotgunOneHand && mainWeap != null && mainWeap.Blueprint != null &&
+                    mainWeap.Blueprint.Classification == WeaponClassification.Shotgun;
                 if (!allowTwoHandedOffhand && mainWeap != null &&
-                    (mainWeap.HoldInTwoHands || (mainWeap.Blueprint != null && mainWeap.Blueprint.IsTwoHanded)))
+                    (mainWeap.HoldInTwoHands || (!mainIsOneHandedShotgun && mainWeap.Blueprint != null && mainWeap.Blueprint.IsTwoHanded)))
                 {
                     continue;
                 }
+
+                bool canOverrideShieldPlacement = false;
+                try { canOverrideShieldPlacement = (u.Features != null && u.Features.OverrideShieldWeaponSetsPlacement.Value); } catch { }
 
                 bool otherSetHas2H = false;
                 for (int o = 0; o < Math.Min(2, body.HandsEquipmentSets.Count); o++)
@@ -1897,7 +2104,10 @@ namespace AutoLevelUpPro
                     HandsEquipmentSet ohs = body.HandsEquipmentSets[o];
                     if (ohs == null || ohs.PrimaryHand == null) continue;
                     ItemEntityWeapon ow = ohs.PrimaryHand.MaybeItem as ItemEntityWeapon;
-                    if (ow != null && (ow.HoldInTwoHands || (ow.Blueprint != null && ow.Blueprint.IsTwoHanded)))
+                    if (ow == null) continue;
+                    bool owIsOneHandShotgun = canCarryShotgunOneHand && ow.Blueprint != null &&
+                        ow.Blueprint.Classification == WeaponClassification.Shotgun;
+                    if (ow.HoldInTwoHands || (!owIsOneHandShotgun && ow.Blueprint != null && ow.Blueprint.IsTwoHanded))
                     {
                         otherSetHas2H = true;
                         break;
@@ -1921,8 +2131,8 @@ namespace AutoLevelUpPro
 
                     // CRITICAL Owlcat DLC2 engine rule: HandSlot.OnItemInserted calls ClearForShieldInOtherSet()
                     // whenever a Shield is equipped in ANY set, which WIPES OUT any 2-handed weapon in the OTHER set!
-                    // Never equip a Shield if the other weapon set holds a 2-handed weapon (fixes Abelard empty Set 1 + Shield!).
-                    if (isShield && otherSetHas2H) continue;
+                    // Exempt units with Shield Mastery (OverrideShieldWeaponSetsPlacement), which skips ClearForShieldInOtherSet.
+                    if (isShield && otherSetHas2H && !canOverrideShieldPlacement) continue;
 
                     bool isCur = (sSlot.MaybeItem == item);
                     if (!isCur)
@@ -2110,7 +2320,28 @@ namespace AutoLevelUpPro
         {
             if (armor == null || armor.Blueprint == null) return -1000f;
             BlueprintItemArmor bp = armor.Blueprint;
-            float score = GetBisBonus(prof, armor) + GetRarityBonus(armor) + GetKeywordBonus(prof, armor);
+            float bis = GetBisBonus(prof, armor);
+            string pref = prof != null ? (prof.ArmorPreference ?? "Heavy") : "Heavy";
+            WarhammerArmorCategory cat = bp.Category;
+
+            // Dampen mismatched inherited BiS armor bonuses (e.g. Light Death Cult armors on Power-Armour Kibellah/Heinrix)
+            if (string.Equals(pref, "Heavy", StringComparison.OrdinalIgnoreCase))
+            {
+                if (caps != null && caps.HasPowerArmourProf)
+                {
+                    if (cat == WarhammerArmorCategory.Light || cat == WarhammerArmorCategory.Medium) bis *= 0.1f;
+                }
+                else if (cat == WarhammerArmorCategory.Light)
+                {
+                    bis *= 0.15f;
+                }
+            }
+            else if (string.Equals(pref, "LightDodge", StringComparison.OrdinalIgnoreCase))
+            {
+                if (cat == WarhammerArmorCategory.Heavy || cat == WarhammerArmorCategory.Power) bis *= 0.15f;
+            }
+
+            float score = bis + GetRarityBonus(armor) + GetKeywordBonus(prof, armor);
 
             // Hard semantic gate on armor (prevents Death Cult armor on Abelard & Psyker Breastplate on non-psykers!)
             // Gate ONLY: do not add reqBonus to armor score so a generic item with a keyword tag cannot jump over BiS/Power Armour.
@@ -2127,12 +2358,9 @@ namespace AutoLevelUpPro
                 }
             }
 
-            string pref = prof != null ? (prof.ArmorPreference ?? "Heavy") : "Heavy";
-            WarhammerArmorCategory cat = bp.Category;
-
             if (string.Equals(pref, "Heavy", StringComparison.OrdinalIgnoreCase))
             {
-                if (cat == WarhammerArmorCategory.Power) score += 260f;
+                if (cat == WarhammerArmorCategory.Power) score += (caps != null && caps.HasPowerArmourProf) ? 580f : 260f;
                 else if (cat == WarhammerArmorCategory.Heavy) score += 200f;
                 else if (cat == WarhammerArmorCategory.Medium) score += 90f;
                 else if (cat == WarhammerArmorCategory.Light) score += 10f;
@@ -2274,29 +2502,47 @@ namespace AutoLevelUpPro
                             c.LearnedFactGuids.Add(fg);
                         }
 
-                        // Exclude DLC4 Miraculist talents (Miraculist_Talent_04_Sanctic/Pyromancy/Divination) from Psyker detection!
-                        // Stella is a Miraculist Zealot (Psy Rating 0), NOT a Psyker, and must never steal Psyker gear!
+                        // Exclude DLC4 Miraculist talents & skill advancement PsykerLoreWarpAdvancement from Psyker detection!
+                        // Default Stella (PsyRating1 only) stays non-Psyker, while Revan619/Psyker Stella (PsyRating2..4) unlocks Psyker relics.
                         bool isMiraculistFact = fn.IndexOf("Miraculist", StringComparison.OrdinalIgnoreCase) >= 0;
-                        if (!isMiraculistFact &&
+                        bool isLoreWarpSkill = fn.IndexOf("LoreWarp", StringComparison.OrdinalIgnoreCase) >= 0;
+                        bool isPsyRating2to4 =
+                            string.Equals(fg, "222a60a6bf4c442289378b037c186fde", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "92e05f1a6eb34c44b39353f67bf56601", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fg, "d6a82ff97f524294b8323ce50c100a48", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating2", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating3", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "PsyRating4", StringComparison.OrdinalIgnoreCase);
+                        if ((!isMiraculistFact && !isLoreWarpSkill &&
                             (fn.IndexOf("Psyker", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Sanctic", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Telepathy", StringComparison.OrdinalIgnoreCase) >= 0 ||
                              fn.IndexOf("Biomancy", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0))
+                             fn.IndexOf("Divination", StringComparison.OrdinalIgnoreCase) >= 0)) ||
+                            isPsyRating2to4)
                             c.IsPsyker = true;
                         if (!isMiraculistFact && fn.IndexOf("Pyromancy", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.IsPyromancer = true;
                         if (fn.IndexOf("Navigator", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             fn.IndexOf("LidlessStare", StringComparison.OrdinalIgnoreCase) >= 0)
                             c.IsNavigator = true;
-                        if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0)
+                        if (fn.IndexOf("DualWeapon", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("TwoWeaponFighting", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            string.Equals(fg, "1b26e486d9974b9ca26d055413fb3e01", StringComparison.OrdinalIgnoreCase))
                             c.UsesDual = true;
+                        if (string.Equals(fg, "5069a24051354e50a663da0125e19b02", StringComparison.OrdinalIgnoreCase) ||
+                            fn.IndexOf("PowerArmour", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fn.IndexOf("PowerArmor", StringComparison.OrdinalIgnoreCase) >= 0)
+                            c.HasPowerArmourProf = true;
 
                         // Origins & Faction Identities (verified against blueprints-pack.bbp *_Occupation GUIDs!)
+                        // Strict origin-only check for Death Cult so DLC1 party buff BloodspunWebSpreads_Feature
+                        // and ally buffs DeathCultAssassin_*_AllyBuff NEVER mark non-Kibellah party members as Death Cult!
                         if (string.Equals(fg, "9b090810169e4a42b22afd5995d3720d", StringComparison.OrdinalIgnoreCase) ||
-                            fn.IndexOf("DeathCultAssassin", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            fn.IndexOf("BloodspunWeb", StringComparison.OrdinalIgnoreCase) >= 0)
+                            string.Equals(fg, "6d4c042a5a71482d87c6087fb0a3a245", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "DeathCultAssassin_Occupation", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(fn, "DeathCultAssassin_InnateAbility_Feature", StringComparison.OrdinalIgnoreCase))
                             c.IsDeathCult = true;
                         if (string.Equals(fg, "cd1baf99dad544168bbf4962b3389d94", StringComparison.OrdinalIgnoreCase) ||
                             string.Equals(fg, "8ca6cc2ee71748ddab3513339cf05ad6", StringComparison.OrdinalIgnoreCase) ||
@@ -2386,10 +2632,22 @@ namespace AutoLevelUpPro
                         InspectEquippedWeapon(c, pItem, h == 0);
                         InspectEquippedWeapon(c, sItem, h == 0);
 
-                        if (pItem is ItemEntityWeapon && sItem is ItemEntityWeapon &&
-                            !((ItemEntityWeapon)pItem).HoldInTwoHands && !((ItemEntityWeapon)sItem).IsShield)
+                        ItemEntityWeapon pW = pItem as ItemEntityWeapon;
+                        ItemEntityWeapon sW = sItem as ItemEntityWeapon;
+                        if (pW != null && sW != null && pW.Blueprint != null && sW.Blueprint != null &&
+                            !pW.HoldInTwoHands && !sW.IsShield && !pW.Blueprint.IsNatural && !sW.Blueprint.IsNatural)
                         {
                             c.UsesDual = true;
+                            bool pIsStaff = IsCasterStaffBlueprint(pW.Blueprint);
+                            bool sIsStaff = IsCasterStaffBlueprint(sW.Blueprint);
+                            if (pW.Blueprint.IsMelee && !pIsStaff && sW.Blueprint.IsMelee && !sIsStaff)
+                            {
+                                c.UsesDualMelee = true;
+                            }
+                            if (pW.Blueprint.IsRanged && sW.Blueprint.IsRanged)
+                            {
+                                c.UsesDualPistol = true;
+                            }
                         }
                     }
                 }
@@ -2413,16 +2671,43 @@ namespace AutoLevelUpPro
                     c.PrimaryIsRanged = true;
                     c.HasAnyRanged = true;
                 }
-                if (st.IndexOf("Shotgun", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesShotgun = true;
+                if (st.IndexOf("Shotgun", StringComparison.OrdinalIgnoreCase) >= 0) { c.UsesShotgun = true; c.UsesArea = true; }
+                if (st.IndexOf("GrenadeLauncher", StringComparison.OrdinalIgnoreCase) >= 0) { c.UsesGrenadeLauncher = true; c.UsesArea = true; }
                 if (st.IndexOf("Bolter", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesBolter = true;
                 if (st.IndexOf("Plasma", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesPlasma = true;
-                if (st.IndexOf("Flamer", StringComparison.OrdinalIgnoreCase) >= 0) { c.UsesFlamer = true; c.UsesMelta = true; }
+                if (st.IndexOf("Flamer", StringComparison.OrdinalIgnoreCase) >= 0 || st.IndexOf("Melta", StringComparison.OrdinalIgnoreCase) >= 0) { c.UsesFlamer = true; c.UsesMelta = true; c.UsesArea = true; }
+                if (st.IndexOf("Hammer", StringComparison.OrdinalIgnoreCase) >= 0) { c.PrimaryIsMelee = true; c.HasAnyMelee = true; c.UsesArea = true; }
                 if (st.IndexOf("Sniper", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesSniper = true;
                 if (st.IndexOf("Pistol", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesPistol = true;
                 if (st.IndexOf("Shield", StringComparison.OrdinalIgnoreCase) >= 0) c.UsesShield = true;
+                if (string.Equals(st, "DualMelee", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(st, "BluntHammer", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(st, "ForceSword", StringComparison.OrdinalIgnoreCase))
+                {
+                    c.UsesDual = true;
+                    c.UsesDualMelee = true;
+                }
+                if (string.Equals(st, "DualPistol", StringComparison.OrdinalIgnoreCase))
+                {
+                    c.UsesDual = true;
+                    c.UsesDualPistol = true;
+                }
+            }
+            if (c.UsesGrenadeLauncher || c.UsesShotgun || c.UsesFlamer || c.UsesMelta || c.IsZealot || c.IsNavigator)
+            {
+                c.UsesArea = true;
             }
 
             return c;
+        }
+
+        private static bool IsCasterStaffBlueprint(BlueprintItemWeapon bp)
+        {
+            if (bp == null) return false;
+            string bpName = bp.name ?? "";
+            return bp.Classification == WeaponClassification.PsykerStaff ||
+                   bp.Classification == WeaponClassification.NavigatorStaff ||
+                   bpName.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private static void InspectEquippedWeapon(UnitCapabilities c, ItemEntity item, bool isPrimarySet)
@@ -2446,10 +2731,7 @@ namespace AutoLevelUpPro
 
             // CRITICAL Owlcat engine fact: Psyker/Navigator Staves have WeaponCategory.Melee (bp.IsMelee == true)!
             // Never mark staff casters as melee or 2H weapon users, or Phase 3 scores MELEE_ONLY & S_PARRY gear highly on Cassia/Idira!
-            string bpName = bp.name ?? "";
-            if (bp.Classification == WeaponClassification.PsykerStaff ||
-                bp.Classification == WeaponClassification.NavigatorStaff ||
-                bpName.IndexOf("Staff", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (IsCasterStaffBlueprint(bp))
             {
                 return;
             }
@@ -2467,7 +2749,13 @@ namespace AutoLevelUpPro
             if (bp.IsTwoHanded || w.HoldInTwoHands) c.Uses2H = true;
             if (bp.RateOfFire >= 3 || bp.Classification == WeaponClassification.FullAuto) c.UsesBurst = true;
 
-            if (bp.Category == WeaponCategory.Heavy) c.UsesHeavyWeap = true;
+            if (bp.Classification == WeaponClassification.GrenadeLauncher) { c.UsesGrenadeLauncher = true; c.UsesArea = true; }
+            if (bp.Classification == WeaponClassification.RangedArea ||
+                bp.Classification == WeaponClassification.Shotgun ||
+                bp.Family == WeaponFamily.Flame ||
+                bp.Family == WeaponFamily.Melta)
+                c.UsesArea = true;
+            if (bp.Category == WeaponCategory.Heavy && bp.Classification != WeaponClassification.GrenadeLauncher) c.UsesHeavyWeap = true;
             if (bp.Category == WeaponCategory.Pistol || bp.Classification == WeaponClassification.Pistol) c.UsesPistol = true;
             if (bp.Classification == WeaponClassification.Shotgun) c.UsesShotgun = true;
             if (bp.Classification == WeaponClassification.SniperRifle) c.UsesSniper = true;
@@ -2705,10 +2993,20 @@ namespace AutoLevelUpPro
             if (HasTag(tags, "W_HEAVY"))   score += caps.UsesHeavyWeap ? 200f : -450f;
             if (HasTag(tags, "W_SHIELD"))  score += caps.UsesShield ? 200f : -350f;
             if (HasTag(tags, "W_DUAL"))    score += caps.UsesDual ? 160f : -280f;
+            if (HasTag(tags, "W_DUAL_MELEE"))
+            {
+                if (!caps.UsesDualMelee) return -1000f;
+                score += 180f;
+            }
+            if (HasTag(tags, "W_DUAL_PISTOL"))
+            {
+                score += caps.UsesDualPistol ? 180f : -350f;
+            }
             if (HasTag(tags, "W_2H"))      score += caps.Uses2H ? 130f : -240f;
             if (HasTag(tags, "W_BURST"))   score += caps.UsesBurst ? 180f : -520f;
             if (HasTag(tags, "W_FORCE"))   score += caps.UsesForce ? 220f : -500f;
             if (HasTag(tags, "W_ARC"))     score += caps.UsesArc ? 220f : -450f;
+            if (HasTag(tags, "W_AREA"))    score += caps.UsesArea ? 180f : -220f;
 
             // 4. Role & Stat Synergy Bonuses (with mild permanent stat-bonus refinement, max +60, never overriding BiS)
             string armorPref = prof != null ? (prof.ArmorPreference ?? "") : "";
@@ -2734,6 +3032,10 @@ namespace AutoLevelUpPro
         {
             if (weapon == null || weapon.Blueprint == null) return -1000f;
             BlueprintItemWeapon bp = weapon.Blueprint;
+            if (caps != null && bp.Family == WeaponFamily.Force && !caps.IsPsyker)
+            {
+                return -1000f;
+            }
 
             // Hard semantic gate on weapons (prevents Death Cult swords on Abelard, etc.)
             // Gate ONLY: do not add reqBonus to weapon score so wording differences (e.g. Sanctified Staff mentioning "psyker"
@@ -2773,27 +3075,69 @@ namespace AutoLevelUpPro
             if (string.Equals(style, "BluntHammer", StringComparison.OrdinalIgnoreCase))
             {
                 // Zealot / Stella requires bludgeoning weapons (Hammers / Mauls) to trigger Thunderous Echo & Zealous Throw!
+                // Prefer 1H hammers in Set 1 so Stella can dual-wield two 1H hammers (Set 2 uses TwoHandedHammer!).
                 if (!bp.IsMelee) return -600f;
                 if (isOffhand && bp.IsTwoHanded) return -800f;
-                if (cls == WeaponClassification.Hammer || cls == WeaponClassification.MaulOrHammer)
+                bool isBluntClass = (cls == WeaponClassification.Hammer || cls == WeaponClassification.MaulOrHammer || cls == WeaponClassification.Maul);
+                if (!isBluntClass)
                 {
-                    return isOffhand ? 380f : 420f;
+                    string bn = bp.name ?? "";
+                    isBluntClass = (bn.IndexOf("Hammer", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    bn.IndexOf("Maul", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    bn.IndexOf("Mace", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    bn.IndexOf("Sledge", StringComparison.OrdinalIgnoreCase) >= 0);
                 }
+                if (isBluntClass)
+                {
+                    if (isOffhand) return 400f;
+                    return bp.IsTwoHanded ? 180f : 460f;
+                }
+                return -260f;
+            }
+            if (string.Equals(style, "TwoHandedHammer", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!bp.IsMelee || !bp.IsTwoHanded || isOffhand) return -600f;
+                if (cls == WeaponClassification.Hammer || cls == WeaponClassification.MaulOrHammer || cls == WeaponClassification.Maul)
+                    return 450f;
                 string bn = bp.name ?? "";
                 if (bn.IndexOf("Hammer", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     bn.IndexOf("Maul", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     bn.IndexOf("Mace", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     bn.IndexOf("Sledge", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    return isOffhand ? 380f : 420f;
-                }
+                    return 450f;
                 return -260f;
+            }
+            if (string.Equals(style, "GrenadeLauncher", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!bp.IsRanged || isOffhand) return -600f;
+                string bn = bp.name ?? "";
+                if (cls == WeaponClassification.GrenadeLauncher ||
+                    bn.IndexOf("GrenadeLauncher", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return 480f;
+                return -600f;
+            }
+            if (string.Equals(style, "MeltaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!isOffhand)
+                {
+                    if (!bp.IsRanged) return -600f;
+                    if (fam == WeaponFamily.Melta) return 380f;
+                    if (cls == WeaponClassification.ArcRifle) return 260f;
+                    if (fam == WeaponFamily.Plasma) return 240f;
+                    return -220f;
+                }
+                string bn = bp.name ?? "";
+                if (bn.IndexOf("OmnissiahAxe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (bp.IsMelee && cls == WeaponClassification.Axe))
+                    return 420f;
+                return -500f;
             }
             if (string.Equals(style, "TwoHandedMelee", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsMelee) return -600f;
                 float s = bp.IsTwoHanded ? 240f : 90f;
-                if (fam == WeaponFamily.Power || fam == WeaponFamily.Chain || fam == WeaponFamily.Force || cls == WeaponClassification.MaulOrHammer || cls == WeaponClassification.Hammer) s += 80f;
+                if (fam == WeaponFamily.Power || fam == WeaponFamily.Chain || fam == WeaponFamily.Force ||
+                    cls == WeaponClassification.MaulOrHammer || cls == WeaponClassification.Hammer || cls == WeaponClassification.Maul) s += 80f;
                 return s;
             }
             if (string.Equals(style, "DualMelee", StringComparison.OrdinalIgnoreCase))
@@ -3049,6 +3393,7 @@ namespace AutoLevelUpPro
                    string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "MeltaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "AstartesBolterAndMelee", StringComparison.OrdinalIgnoreCase);
         }
 
@@ -3057,7 +3402,8 @@ namespace AutoLevelUpPro
             return string.Equals(style, "OmnissianAxeAndPlasma", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "OmnissianAxeAndArc", StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(style, "PlasmaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase);
+                   string.Equals(style, "ArcAndOmnissianAxe", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(style, "MeltaAndOmnissianAxe", StringComparison.OrdinalIgnoreCase);
         }
 
         private static float ScoreOffhandItem(UnitCapabilities caps, GearProfile prof, string style, ItemEntity item, bool isShield)
@@ -3093,6 +3439,10 @@ namespace AutoLevelUpPro
             if (isShield) return -400f;
             ItemEntityWeapon weap = item as ItemEntityWeapon;
             if (weap == null || weap.Blueprint == null) return -500f;
+            if (caps != null && weap.Blueprint.Family == WeaponFamily.Force && !caps.IsPsyker)
+            {
+                return -1000f;
+            }
 
             float bis = GetBisBonus(prof, weap);
             float avgDmg = (weap.Blueprint.WarhammerDamage + weap.Blueprint.WarhammerMaxDamage) * 0.5f;
@@ -3414,13 +3764,14 @@ namespace AutoLevelUpPro
                 sb.AppendLine("Version: " + (Main.ModEntry != null && Main.ModEntry.Info != null ? Main.ModEntry.Info.Version : "unknown"));
                 if (Main.Settings != null)
                 {
-                    sb.AppendLine(string.Format("Settings: AutoLevelCompanions={0}, AutoLevelPC={1}, AutoLevelPets={2}, EquipBench={3}, FillEmptyOnly={4}, SelectedPcBuild={5}",
+                    sb.AppendLine(string.Format("Settings: AutoLevelCompanions={0}, AutoLevelPC={1}, AutoLevelPets={2}, EquipBench={3}, FillEmptyOnly={4}, SelectedPcBuild={5}, CompAltCount={6}",
                         Main.Settings.AutoLevelCompanionsInBackground,
                         Main.Settings.AutoLevelPlayerInBackground,
                         Main.Settings.AutoLevelPetsInBackground,
                         Main.Settings.EquipIncludeBench,
                         Main.Settings.EquipFillEmptyOnly,
-                        Main.Settings.SelectedPcBuildId ?? "(none)"));
+                        Main.Settings.SelectedPcBuildId ?? "(none)",
+                        Main.Settings.SelectedCompanionBuildIds != null ? Main.Settings.SelectedCompanionBuildIds.Count : 0));
                 }
                 sb.AppendLine(string.Format("GearDB: {0}", LastLoadStatus ?? "(unloaded)"));
                 sb.AppendLine();
@@ -3447,9 +3798,10 @@ namespace AutoLevelUpPro
                         gp != null ? gp.PrimaryWeaponStyle : "",
                         gp != null ? gp.SecondaryWeaponStyle : "",
                         gp != null ? gp.RolePriority : 0));
-                    sb.AppendLine(string.Format("    Caps: Psyker={0}, Pyro={1}, Nav={2}, Medikit={3}, DeathCult={4}, Shield={5}, PriMelee={6}, PriRanged={7}, LearnedFacts={8}",
+                    sb.AppendLine(string.Format("    Caps: Psyker={0}, Pyro={1}, Nav={2}, Medikit={3}, DeathCult={4}, Shield={5}, Area={6}, GL={7}, PowerArm={8}, PriMelee={9}, PriRanged={10}, DualMelee={11}, LearnedFacts={12}",
                         caps.IsPsyker, caps.IsPyromancer, caps.IsNavigator, caps.CanUseMedikit, caps.IsDeathCult,
-                        caps.UsesShield, caps.PrimaryIsMelee, caps.PrimaryIsRanged,
+                        caps.UsesShield, caps.UsesArea, caps.UsesGrenadeLauncher, caps.HasPowerArmourProf,
+                        caps.PrimaryIsMelee, caps.PrimaryIsRanged, caps.UsesDualMelee,
                         caps.LearnedFactGuids != null ? caps.LearnedFactGuids.Count : 0));
                     sb.AppendLine(string.Format("    PermBonus: STR={0} TOU={1} AGI={2} INT={3} PER={4} WP={5} FEL={6}",
                         caps.PermStrBonus, caps.PermTouBonus, caps.PermAgiBonus, caps.PermIntBonus,

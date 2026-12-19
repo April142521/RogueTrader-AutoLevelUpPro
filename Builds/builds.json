@@ -1,5 +1,5 @@
 {
-  "Version": "2.1.0",
+  "Version": "2.3.0",
   "PcBuilds": [
     {
       "Id": "pc_noble_archmilitant",
@@ -466,8 +466,8 @@
   "CompanionBuilds": {
     "AbelardCompanion": {
       "Id": "abelard_vanguard",
-      "NameEn": "Abelard — Unkillable Counter-Attack Vanguard",
-      "NameZh": "阿贝拉德 — 铁壁反击先锋",
+      "NameEn": "Abelard — Vanguard (Tank)",
+      "NameZh": "阿贝拉德 — 先锋（铁壁反击）",
       "UnitGuids": [
         "51604d37ac0e499da70e2c4a4f086066"
       ],
@@ -530,10 +530,13 @@
         "Vanguard_DefensiveStance_Feature",
         "Vanguard_Bulwark_Feature",
         "Vanguard_FollowMyLead_Feature",
-        "Vanguard_ImmovableFortress_Feature"
+        "Vanguard_ImmovableFortress_Feature",
+        "Impetus",
+        "Open Engagement",
+        "Reckless Fury"
       ],
-      "GearTipsEn": "Weapons: Two-Handed Thunder Hammer / Power Claymore (or Power Sword + Shield/Pistol) | Armor: Highest-Deflection Heavy Armour / Power Armour | Accessories & Implants: Malpian Shroud (huge melee damage from Temp HP), Swashbuckler Cloak, Fencing Boots (counter-attack on parry), Heavy Plate Gloves & +TGH/+STR/+WS Augmetics.",
-      "GearTipsZh": "武器：双手雷霆战锤/重型动力大剑（或动力剑+副手）｜护甲：最高偏斜值的重甲/动力甲｜饰品与植入物：马尔皮安裹尸布（临时生命转超高近战伤害）、剑客披风、击剑靴（招架反击）、重甲护手，以及加坚韧/力量/武器技能的植入物。"
+      "GearTipsEn": "Weapons: Thunder Hammer / Power Claymore + Shield backup | Armor: Power Armour / High-Deflection Heavy Armour | Accessories: Malpian Shroud, Invigorating Resolve, Blade's Clone Field, Fencing Boots / Void Veteran Boots, Adaptive Gloves.",
+      "GearTipsZh": "武器：双手雷霆战锤/重型动力大剑（副手盾牌备选）｜护甲：动力甲/高偏斜重甲｜饰品：马尔皮安裹尸布、振奋决心、刃之克隆场、击剑靴/虚空老兵靴、自适应手套。"
     },
     "ArgentaCompanion": {
       "Id": "argenta_archmilitant",
@@ -605,10 +608,24 @@
         "Soldier_RevelInSlaughter_Feature",
         "Veteran_Wildfire_Feature",
         "Veteran_ConfidentApproach_Feature",
-        "Veteran_RecklessRush_Feature"
+        "Veteran_RecklessRush_Feature",
+        "Heavy Gunner",
+        "Rapid Reload",
+        "Unfaltering Fire",
+        "Breaking Point",
+        "All Out",
+        "Adaptability",
+        "Bolt Weapon Expert",
+        "Flame Weapon Expert",
+        "Grenadier",
+        "Litany of Hatred",
+        "Awaiting Orders",
+        "Overpower",
+        "Breaking Attack",
+        "Enough Bullets for Everyone"
       ],
-      "GearTipsEn": "Weapons: Heavy Bolter (Improved Heavy Bolter) + Flamer / Hand Flamer secondary | Armor: Sororitas Power Armour (or Heavy Armour with Str req met) | Accessories & Implants: Blessed Bolter Casing (auto-hit single bolts), Recoil Gloves, Tempestus Carapace Backpack / Ammo Backpack, Stabiliser Bracers & +BS/+AGI/+Crit Augmetics.",
-      "GearTipsZh": "武器：重型爆弹枪（改良重型爆弹枪）+ 副手火焰喷射器｜护甲：战斗修女动力甲（或高防重甲）｜饰品与植入物：祝圣爆弹壳（单发必中）、防后坐力手套、暴风兵弹药背包、稳定护腕，以及加弹道技能/敏捷/暴击率植入物。"
+      "GearTipsEn": "Weapons: Heavy Bolter (Improved Heavy Bolter) + Flamer (Judex / Heavy Flamer) | Armor: Sororitas Power Armour | Accessories: Blessed Bolter Casing, Recoil / Compensator Gloves, Corruption Eradicator Helmet, Tactical Backpack / Tempestus Carapace Elite Backpack.",
+      "GearTipsZh": "武器：重型爆弹枪（改良重型爆弹枪）+ 副手火焰喷射器（审判官重焰）｜护甲：战斗修女动力甲｜饰品：祝圣爆弹壳、防后坐力/补偿手套、腐化根除者头盔、战术背包/暴风兵精英背包。"
     },
     "CassiaCompanion": {
       "Id": "cassia_strategist",
@@ -676,10 +693,21 @@
         "Eager for Battle",
         "Leader_AirOfAuthority_Feature",
         "Leader_TakeAim_Feature",
-        "Strategist_Talent_CommandingStrategy_Feature"
+        "Strategist_Talent_CommandingStrategy_Feature",
+        "Reveal the Light",
+        "Decisive Response",
+        "Focus!",
+        "Undam the Sea of Souls",
+        "Blurred Locus",
+        "Improvised Strategy",
+        "Fire at Will",
+        "Guide of Souls",
+        "Threads and Faults",
+        "The Course Untravelled",
+        "Zone of Fear"
       ],
-      "GearTipsEn": "Weapons: Castigating Staff / Bloodhound Staff (double Navigator attack powers!) | Armor: Light Dodge Armour (scales with WP/PER) | Accessories & Implants: Commander's Chrono (act first every combat), Starmist Scarf, Infusing Staff / Warp Conductor Gloves, +WP/+PER/+FEL Navigator Amulets & Dodge Boots.",
-      "GearTipsZh": "武器：惩戒法杖 / 猎犬法杖（一回合放两次导航者攻击技能！）｜护甲：高闪避轻甲｜饰品与植入物：指挥官怀表（每战必抢先手）、星雾围巾、亚空间传导手套，优先堆意志/感知/社交的导航者护符与闪避战靴。"
+      "GearTipsEn": "Weapons: Castigating / Benetek's Rest / Bloodhound Staff | Armor: Light Dodge Armour (Rags of the Lost Navigator / Slick Bodyglove) | Accessories: Commander's Chrono, Commander's Monocle, Commander's Notes, Starmist Scarf, Focus Incense.",
+      "GearTipsZh": "武器：惩戒法杖/贝内特克之眠/猎犬法杖｜护甲：导航者轻甲/丝滑紧身衣｜饰品：指挥官怀表、指挥官单片镜、指挥官笔记、星雾围巾、专注香炉。"
     },
     "IdiraCompanion": {
       "Id": "idira_overseer",
@@ -748,10 +776,24 @@
         "Continuous Analysis",
         "Peak Condition",
         "Degraded Defence",
-        "Eager for Battle"
+        "Eager for Battle",
+        "Warp Buffer",
+        "Psy-Resonator",
+        "Backdraft",
+        "Melting Armour",
+        "Fire Within",
+        "Strategic Adaptation",
+        "Overcharge",
+        "Enfeeble",
+        "Psychic Assault",
+        "Rite of Calibration",
+        "Thriving in Peril",
+        "Warp Saturation",
+        "Malign Influence",
+        "Heavy Armour Proficiency"
       ],
-      "GearTipsEn": "Weapons: Telepathic Staff / Lightning Arc Staff + Psyber-Raven Familiar (Relays AoE buffs/debuffs!) | Armor: Psyker's Breastplate or Light Armour | Accessories & Implants: Warp Conductor Gloves (scales Psy Rating on phenomena), Ghost Helm, Eyes of Joyeuse / Starmist Scarf, +WP/+INT/+PER Psyker Relics.",
-      "GearTipsZh": "武器：心灵感应法杖/闪电法杖 + 生化渡鸦使魔（群发增益与减益！）｜护甲：灵能者胸甲或轻甲｜饰品与植入物：亚空间传导手套（异象叠灵能等级）、幽灵头盔、喜悦之眼/星雾围巾，以及加意志/智力/感知的灵能饰品与植入物。"
+      "GearTipsEn": "Weapons: Telepathic / Blooddrinker / Shock and Awe Staff + Psyber-Raven | Armor: Psyker's Breastplate / Headhunter Light Carapace | Accessories: Warp Conductor Gloves, Warp Surge Brooch, Thassertium Mask, Vortex Pendant, Ghost Helm, Skirmisher Boots.",
+      "GearTipsZh": "武器：心灵感应法杖/嗜血法杖/震慑法杖 + 生化渡鸦｜护甲：灵能者胸甲/猎头者轻型甲壳甲｜饰品：亚空间传导手套、亚空间涌动胸针、塔瑟提姆面具、漩涡吊坠、幽灵头盔、散兵靴。"
     },
     "PascalCompanion": {
       "Id": "pasqal_bountyhunter",
@@ -821,10 +863,25 @@
         "Deathdealer",
         "Degraded Defence",
         "Peak Condition",
-        "Destroyer"
+        "Destroyer",
+        "Plasma Bank",
+        "External Power Block",
+        "Hunting Surge",
+        "Hunter's Ambush",
+        "Heightened Concentration",
+        "Improved Tactics",
+        "Pinnacle of Weaponry",
+        "Safety Training",
+        "Scanner Mechadendrite",
+        "Expert Finesse",
+        "Share the Spoils",
+        "Flay the Bold",
+        "Pierce and Ruin",
+        "Residual Power",
+        "Deadly Aim"
       ],
-      "GearTipsEn": "Weapons: Ancient Plasma Rifle / Overcharged Plasma Gun + Omnissian Axe (Mechanicus exclusive!) | Armor: Skitarii / Tech-Priest Medium-Heavy Armour | Accessories & Implants: Plasma Coils / Overcharge Gloves, Tactical / Logic Visor (+INT/+BS), Mechadendrite & Servo-Arm Implants, AP-refunding Ring/Cloak.",
-      "GearTipsZh": "武器：远古等离子步枪/过载等离子枪 + 万机神战斧（机械教专属）｜护甲：护教军/技术神甫中重甲｜饰品与植入物：等离子线圈/过载护手、战术逻辑目镜（堆智力/弹道技能）、机械触手与伺服臂植入物、回 AP 披风与戒指。"
+      "GearTipsEn": "Weapons: Ancient / Ragefire Plasma Rifle + Omnissian Axe (Arc Rifle Set 2) | Armor: Tech-Priest Medium-Heavy / Dragon Scale Power Armour | Accessories: Plasmashaper / Overcharge Gloves, Vid-Capture Relay, Shifting Combi-Tool, Long-Range Aim Lens, Xeno Emitter, Sharpshooter Boots.",
+      "GearTipsZh": "武器：远古/怒火等离子步枪 + 万机神战斧（Set 2 电弧步枪）｜护甲：技术神甫中重甲/龙鳞动力甲｜饰品：等离子塑形/过载手套、视频采集继电器、变形组合工具、远程瞄准镜、异形发射器、神射手战靴。"
     },
     "HeinrixCompanion": {
       "Id": "heinrix_executioner",
@@ -904,10 +961,24 @@
         "Destroyer",
         "Executioner_RecklessAbandon_Feature",
         "Executioner_Aggravate_Feature",
-        "Executioner_Ensanguinate_Feature"
+        "Executioner_Ensanguinate_Feature",
+        "Break Through",
+        "Biophysical Distortion",
+        "Body of Flames",
+        "Sparks of the Greater Flame",
+        "Blade of Light",
+        "Firestorm",
+        "Fire Within",
+        "Sower of Distress",
+        "Fragile Playthings",
+        "Racking Weakness",
+        "Edge of Dawn",
+        "Relentless Blaze",
+        "Molten Beam",
+        "Shield of the Emperor"
       ],
-      "GearTipsEn": "Weapons: Force Sword (Ancient Force Sword) + Bio/Sanctic Staff in off-set | Armor: Psyker's Breastplate or Medium Dodge/Parry Armour | Accessories & Implants: Eyes of Joyeuse (+Psy Rating), Fencing Boots, Malpian Shroud or Carnage Cloak, Sanctified / Biomancy Rings & +WS/+WP/+STR Augmetics.",
-      "GearTipsZh": "武器：灵能力场剑（远古力场剑）+ 副手生物/神圣法杖｜护甲：灵能者胸甲或高闪避/招架中甲｜饰品与植入物：喜悦之眼（加灵能等级）、击剑靴、马尔皮安裹尸布或杀戮披风、神圣/生物系戒指，以及加武器技能/意志/力量的植入物。"
+      "GearTipsEn": "Weapons: Force Sword (Cursebringer / Veilrender / Ancient Force Sword) + Pyro/Sanctic Staff | Armor: Psyker's Breastplate (or Power Armour with Power Armour Proficiency) | Accessories: Warp Surge Brooch, Hand of Offence, Psy Focus, Anatomist's Amulet, Hand of Avolius, Inertia Boots.",
+      "GearTipsZh": "武器：灵能力场剑（诅咒使者/裂幕者/远古力场剑）+ 炎术/神圣法杖｜护甲：灵能者胸甲（点重甲/动力甲专精后自动切换动力甲）｜饰品：亚空间涌动胸针、冒犯之手、灵能聚焦器、解剖学者护符、阿沃利乌斯之手、惯性靴。"
     },
     "JaeCompanion": {
       "Id": "jae_tactician",
@@ -968,15 +1039,34 @@
         "Eager Subordinates",
         "Peak Condition",
         "Degraded Defence",
-        "Eager for Battle"
+        "Eager for Battle",
+        "Commanding Voice",
+        "March",
+        "Leader's Assault",
+        "Heroism",
+        "Reliance",
+        "Unwavering Motivation",
+        "Doing My Part",
+        "Hidden Advantage",
+        "Against All Odds",
+        "Personal Involvement",
+        "Dawn of Victory",
+        "Decisive Response",
+        "Brink of Death",
+        "Personal Oversight",
+        "Steel Resolve",
+        "Logistical Superiority",
+        "Be Vigilant!"
       ],
-      "GearTipsEn": "Weapons: Dual Drukhari / Aeldari Pistols or Blast Pistols (Cold Trader Lore scales with Skills!) | Armor: Light Dodge Armour | Accessories & Implants: Pair Holster (free off-hand pistol shot on crit), Commander's Chrono / Resolve Amulet, Skill-boosting Rings/Gloves (+FEL/+Commerce/+Lore) & Mobility Boots.",
-      "GearTipsZh": "武器：双持暗灵族/灵族手枪或爆能手枪（冷贸易专长吃高技能加成）｜护甲：高闪避轻甲｜饰品与植入物：双枪套（暴击白嫖副手射击）、指挥官怀表/决心护符、加社交/商业/学识等技能型饰品与机动战靴。"
+      "GearTipsEn": "Weapons: Dual Blast / Aeldari / Neuro Disruptor Pistols (optional Grenade Launcher in Set 2 when Grenadier GL talents are imported!) | Armor: Light Dodge Armour | Accessories: Pair Holster, Commissar Cap & Boots, Onslaught Amulet, Commander's Chrono, Tactical Backpack.",
+      "GearTipsZh": "武器：双持爆能手枪/灵族手枪/神经干扰手枪（导入榴弹发射器天赋后 Set 2 自动切换榴弹发射器）｜护甲：高闪避轻甲｜饰品：双枪套、政委帽与政委靴、猛攻护符、指挥官怀表、战术背包。"
     },
     "YrlietCompanion": {
-      "Id": "yrliet_assassin",
-      "NameEn": "Yrliet — One-Shot Lethality Sniper Assassin",
-      "NameZh": "伊莉耶特 — 破甲致命狙击刺客",
+      "Id": "yrliet_bountyhunter",
+      "NameEn": "Yrliet — Bounty Hunter (Outcast Ranger)",
+      "NameZh": "伊莉耶特 — 赏金猎人（放逐游侠）",
+      "DescriptionEn": "Operative -> Bounty Hunter -> Exemplar. Revan619 v1.7 top-rated Yrliet route with Hunt Down the Prey, Savour the Kill, and Aeldari/Drukhari long rifles.",
+      "DescriptionZh": "特工 → 赏金猎人 → 典范。Revan619 v1.7 推荐路线，利用猎物标记、品尝杀戮与灵族/暗灵族长步枪高频点杀。",
       "UnitGuids": [
         "20c5ce9f1e2bcf9448a7a0fd0850f5d2"
       ],
@@ -984,8 +1074,8 @@
         "1529e5a0e7844bf3bb8d0cc0501264d4"
       ],
       "Tier2Careers": [
-        "7b90955673a54136be9c11743943fdfe",
-        "6f276e8a8e2c4a548504ae39d2a7f22a"
+        "6f276e8a8e2c4a548504ae39d2a7f22a",
+        "7b90955673a54136be9c11743943fdfe"
       ],
       "Tier3Careers": [
         "bcefe9c41c7841c9a99b1dbac1793025"
@@ -993,51 +1083,67 @@
       "Attributes": [
         "WarhammerPerception",
         "WarhammerBallisticSkill",
-        "WarhammerAgility",
         "WarhammerIntelligence",
+        "WarhammerAgility",
         "WarhammerToughness",
         "WarhammerWillpower"
       ],
       "Skills": [
         "SkillAwareness",
         "SkillLoreXenos",
-        "SkillAthletics",
-        "SkillLoreWarp",
-        "SkillMedicae"
+        "SkillMedicae",
+        "SkillDemolition",
+        "SkillAthletics"
       ],
       "PriorityFeatures": [
-        "Tide of Excellence",
-        "Tactical Knowledge",
         "Precise Attack",
-        "Expose Weakness",
-        "Killing Edge",
-        "Death Whisper",
-        "Elusive Shadow",
-        "Deadly Calculation",
-        "Lethality Heightens",
-        "Create an Opening",
-        "Seek the Opening",
-        "Imminent Demise",
-        "Lone Killer",
-        "Seize the Advantage",
-        "Leave No Witness",
+        "Perfect Spot",
+        "Claim the Bounty",
+        "Cull the Bold",
+        "Ensnare the Prey",
+        "Tactical Knowledge",
+        "Hot on the Trail",
+        "Joint Analysis",
         "Sharpshooter",
+        "Nimble",
         "Ballistics Calculation",
-        "Sniper Expertise",
-        "Comprehensive Analysis",
-        "Continuous Analysis",
+        "Fresh Target",
+        "Swift Movements",
         "Uncanny Sight",
-        "Extermination",
+        "Las Weapon Expert",
+        "Insightful Precision",
+        "Swift Sight",
+        "Hunting Surge",
+        "Path of the Outcast",
+        "Heightened Concentration",
+        "Inspiring Trophy",
+        "Deadly Accuracy",
+        "Hunter's Ambush",
+        "Savour the Kill",
+        "Drukhari Weapon Proficiency",
+        "Expert Finesse",
+        "Flay the Bold",
+        "Drukhari Equipment",
         "Deathdealer",
-        "Pinpoint Accuracy",
-        "Degraded Defence",
-        "Peak Condition",
-        "Assassin_KillingEdge_Feature",
-        "Assassin_DeathWhisper_Feature",
-        "Assassin_ElusiveShadow_Feature"
+        "Tide of Excellence",
+        "Withdraw",
+        "Masterful Precision",
+        "Share the Spoils",
+        "Improved Tactics",
+        "Trail and Shatter",
+        "Deadly Aim",
+        "Continuous Analysis",
+        "Comprehensive Analysis",
+        "Pierce the Armour",
+        "Extermination",
+        "Sniper Expertise",
+        "Gruesome Kill",
+        "Weak Body, Weak Soul",
+        "Vital Points",
+        "Combat Insight"
       ],
-      "GearTipsEn": "Weapons: Aeldari Long Rifle / Eye of Hecaton / Deadshot Sniper Rifle | Armor: Aeldari Mesh / Light Stealth Armour | Accessories & Implants: Camo Cloak (stay untargeted), Sharpshooter / Crit-Damage Gloves, PER/Ballistic Visor, +AGI/+PER Boots & Aeldari Spirit Stone Trinkets.",
-      "GearTipsZh": "武器：灵族长步枪/赫卡同之眼/高穿甲狙击步枪｜护甲：灵族网甲/隐匿轻甲｜饰品与植入物：光学迷彩披风（降仇恨）、神射手/暴伤手套、感知/弹道瞄准目镜、加敏捷/感知战靴与灵族魂石饰品。"
+      "GearTipsEn": "Weapons: Wanderer's Portent / Silence of Sha'eil / Lullaby of Sha'eil / Ynnealith | Armor: Aeldari Mesh / Light Dodge Armour | Accessories: Cameleoline Cloak, Wraithbone Necklace, Target Designator, Prey Scanner, Sharpshooter Boots, Aeldari Ring.",
+      "GearTipsZh": "武器：流浪者预兆/沙伊尔的寂静/沙伊尔摇篮曲/伊涅利斯｜护甲：灵族网甲/高闪避轻甲｜饰品：光学迷彩披风、灵骨项链、目标指示器、猎物扫描仪、神射手战靴、灵族戒指。"
     },
     "UlfarCompanion": {
       "Id": "ulfar_archmilitant",
@@ -1099,10 +1205,29 @@
         "Destroyer",
         "Veteran_Wildfire_Feature",
         "Veteran_ConfidentApproach_Feature",
-        "Veteran_RecklessRush_Feature"
+        "Veteran_RecklessRush_Feature",
+        "Controlled Shot",
+        "Rapid Reload",
+        "Unfaltering Fire",
+        "Rack and Ruin",
+        "Alacrity",
+        "Dual-Weapon Combat",
+        "Chain Weapon Expert",
+        "Martial Art",
+        "Bolt Weapon Expert",
+        "Brutal Hunter",
+        "Adaptability",
+        "Armsmaster",
+        "Power Weapon Expert",
+        "Point-Blank",
+        "Enough Bullets for Everyone",
+        "Integrity",
+        "Trusty Weapons",
+        "Deadly Aim",
+        "Dismantle"
       ],
-      "GearTipsEn": "Weapons: Astartes Heavy Bolter / Bolt Pistol + Astartes Chainsword / Power Axe (Astartes-only gear!) | Armor: Space Wolf Astartes Power Armour | Accessories & Implants: Astartes Recoil/Melee Gloves, Iron Cape / Wolf Pelt Cloak, Heavy Charge Boots, +STR/+BS/+TGH Astartes Relics.",
-      "GearTipsZh": "武器：阿斯塔特重型爆弹枪/爆弹手枪 + 阿斯塔特链锯剑/动力斧（星际战士专属装备）｜护甲：太空野狼阿斯塔特动力甲｜饰品与植入物：阿斯塔特近战/防后坐力护手、铁披风/狼皮披风、冲锋战靴，以及加力量/弹道/坚韧的阿斯塔特圣物。"
+      "GearTipsEn": "Weapons: Set 1 1H Astartes Bolt Pistol + Chainsword/Knife, Set 2 2H Astartes Bolter (Typhoon/Annihilator) | Armor: Astartes Power Armour | Accessories: Pair Holster, Compensator / Power Gloves, Astartes Power Boots, Shroud of Dauntlessness, Wolf Pelt Cloak, Wolf Tooth Necklace, Blood Angels Ring.",
+      "GearTipsZh": "武器：Set 1 单手阿斯塔特爆弹手枪 + 链锯剑/匕首，Set 2 双手爆弹枪（台风/歼灭者）｜护甲：阿斯塔特动力甲｜饰品：双枪套、补偿/动力护手、阿斯塔特动力靴、无畏裹尸布、狼皮披风、狼牙项链、圣血天使戒指。"
     },
     "MarazhaiCompanion": {
       "Id": "marazhai_assassin",
@@ -1164,15 +1289,42 @@
         "Destroyer",
         "Assassin_KillingEdge_Feature",
         "Assassin_DeathWhisper_Feature",
-        "Assassin_ElusiveShadow_Feature"
+        "Assassin_ElusiveShadow_Feature",
+        "Break Through",
+        "Defensive Manoeuvres",
+        "Easy Target",
+        "Blade Flurry",
+        "Duelling Mastery",
+        "Combat Master",
+        "An Eye for the Unscathed",
+        "Lone Killer",
+        "Ambush",
+        "Finesse",
+        "Killing Spree",
+        "Emboldened by Bloodshed",
+        "Malign Influence",
+        "Shearing Strikes",
+        "Perfect Opening",
+        "Prey on the Weak",
+        "Lethal Threat",
+        "Open Engagement",
+        "Disarray",
+        "Aeldari Weapon Proficiency",
+        "Ramming Speed",
+        "Impetus",
+        "Crowd Kill",
+        "Bringer of Doom",
+        "Esquive",
+        "Mantle of Agony",
+        "Trueborn Superiority"
       ],
-      "GearTipsEn": "Weapons: Dual Drukhari Klaives / Venom Blades / Djinn Blade (high bleed & crit!) | Armor: Drukhari Kabalite / Wych Light Dodge Armour | Accessories & Implants: Camo / Assassin Cloak, Fencing or Acrobat Boots (ultra-high dodge), Crit/Bleed Gloves & +AGI/+WS Drukhari Trinkets.",
-      "GearTipsZh": "武器：双持暗灵族利刃/毒液剑/巨灵之刃（高流血与暴击）｜护甲：暗灵族高闪避轻甲｜饰品与植入物：刺客/迷彩披风、击剑靴或特技战靴（极限闪避）、暴击/流血手套，以及加敏捷/武器技能的暗灵族饰品。"
+      "GearTipsEn": "Weapons: Dual Drukhari Klaives / Venom Blades / Djin Blade of Yremeryss / Hekatarii Bloodthirst Blade | Armor: Incubus Blade Armour / Light Dodge Armour | Accessories: Swiftshroud Cloak, Slicing Symbol, Notes on Weaknesses, Undying Rage, Inertia Boots.",
+      "GearTipsZh": "武器：双持暗灵族利刃/毒液剑/伊蕾梅瑞丝巨灵之刃/血渴赫卡塔利刃｜护甲：梦魇利刃甲/高闪避轻甲｜饰品：疾影披风、切割徽记、弱点笔记、不灭怒火、惯性靴。"
     },
     "KibellahCompanion": {
       "Id": "kibellah_executioner",
-      "NameEn": "Kibellah — Bladedancer Executioner (S+ Room Wiper)",
-      "NameZh": "绮贝菈 — 刀锋舞者行刑者（版本 S+ 清屏战神）",
+      "NameEn": "Kibellah — Executioner (Bleed Reaper)",
+      "NameZh": "绮贝菈 — 行刑者（流血清屏）",
       "UnitGuids": [
         "88d4190122cd4b6c9c91d7fef4066651"
       ],
@@ -1235,10 +1387,15 @@
         "Executioner_RecklessAbandon_Feature",
         "Executioner_Aggravate_Feature",
         "Executioner_Ensanguinate_Feature",
-        "Executioner_PainAnticipation_Feature"
+        "Executioner_PainAnticipation_Feature",
+        "Death Warden",
+        "Crimson Tide",
+        "Rising Tempo",
+        "Sweeping Motions",
+        "Drukhari Weapon Proficiency"
       ],
-      "GearTipsEn": "Weapons: Dual Two-Handed/One-Handed Swords (Bloodspinner / Sawtooth / Drukhari Blades for massive Bleed stacks!) | Armor: Death Cult Light Dodge Armour | Accessories & Implants: Carnage / Bleed Cloak, Fencing Boots / Daredevil Boots, Medicae & Bleed Gloves (Executioner scales HP & DoT off Medicae!), +AGI/+WS/+Medicae Augmetics.",
-      "GearTipsZh": "武器：双持长剑或死神教双刃（织血剑/锯齿剑/暗灵族利刃，疯狂叠流血）｜护甲：拜死教高闪避轻甲｜饰品与植入物：流血/杀戮披风、击剑靴/无畏战靴、医疗与流血护手（行刑者吃医疗加成血量与持续伤害），以及加敏捷/武器技能/医疗植入物。"
+      "GearTipsEn": "Weapons: Dual Swords / Blackhaze Venom Blade / Death Cult Blades | Armor: Death Cult Light Dodge Armour | Accessories: Carmine Crown, Hand of Avolius, Anatomist's Amulet, Diagnostor / Anatomical Diagnostor, Navy Breacher Boots, Cape of Death, Inertia Boots.",
+      "GearTipsZh": "武器：双持长剑/黑雾毒液剑/拜死教双刃｜护甲：拜死教高闪避轻甲｜饰品：绯红之冠、阿沃利乌斯之手、解剖学者护符、诊断仪/解剖诊断仪、海军突破靴、死亡披风、惯性靴。"
     },
     "SolomorneCompanion": {
       "Id": "solomorne_overseer",
@@ -1307,15 +1464,43 @@
         "Deathdealer",
         "Degraded Defence",
         "Peak Condition",
-        "Destroyer"
+        "Destroyer",
+        "Shotgun Mastery",
+        "Grisly Adjudication",
+        "Lawful Intervention",
+        "Pillar of the Law",
+        "Rapid Reload",
+        "Rack and Ruin",
+        "Demolition Engineer",
+        "Second Skin",
+        "Armour-Piercing",
+        "Relentless Pursuit",
+        "Advanced Tracking",
+        "Overcharge",
+        "Strategic Adaptation",
+        "Consolidation",
+        "Bite!",
+        "Camaraderie",
+        "Prepared Prosecution",
+        "Rite of Calibration",
+        "Enhanced Augmetics",
+        "Chain-Maw",
+        "Suppression Factor",
+        "Side by Side",
+        "Perimeter Defence",
+        "Automatic Protection",
+        "Cohesion",
+        "Law and Order",
+        "Tenderise",
+        "Public Sentencing"
       ],
-      "GearTipsEn": "Weapons: Arbites Combat Shotgun / Foehammer + Shield or Shock Maul, paired with Cyber-Mastiff Familiar! | Armor: Arbites Carapace / Heavy Armour | Accessories & Implants: Shotgun Recoil/Knockback Gloves, Familiar-buffing Arbites Relics, Heavy Deflection Cloak & +BS/+STR/+TGH Augmetics.",
-      "GearTipsZh": "武器：法务部战斗霰弹枪/破敌霰弹手枪 + 盾牌或电击权杖，配合生化獒犬使魔联动！｜护甲：法务部甲壳甲/重甲｜饰品与植入物：霰弹枪防后坐力/击退护手、使魔强化法务部圣物、高偏斜披风，以及加弹道/力量/坚韧的植入物。"
+      "GearTipsEn": "Weapons: Arbites Shotgun + Shield (Set 1, Shield Mastery allows 2H Shotguns + Shield!) + optional Grenade Launcher in Set 2 when GL talents are imported | Armor: Arbites Carapace / Heavy Armour | Accessories: Demolition Instructions, Elastic Gloves, Steel Guidance, Ironclad Argument, Navy Breacher Boots.",
+      "GearTipsZh": "武器：法务部霰弹枪 + 盾牌（Set 1，盾牌精通支持双手霰弹配盾；导入榴弹天赋后 Set 2 自动装榴弹发射器）｜护甲：法务部甲壳甲/重甲｜饰品：爆破指南、弹性手套、钢铁指引、铁证如山、海军突破靴。"
     },
     "StellaCompanion": {
       "Id": "stella_miraculist_archmilitant",
-      "NameEn": "Stella (DLC4) — Miraculist Zealot Arch-Militant (Halo Flare & Sweep Carry)",
-      "NameZh": "斯特拉（DLC4 圣迹士）— 狂信徒首席战士（圣环耀斑+狂热投掷爆发）",
+      "NameEn": "Stella (DLC4) — Conduit Arch-Militant (Psyker)",
+      "NameZh": "斯特拉（DLC4）— 帝皇导管首席战士（灵能）",
       "UnitGuids": [
         "749a845097f94b0186c2a30db8ce620f",
         "f5d87d71d2b34598bb5b3381741ae34b"
@@ -1349,6 +1534,30 @@
         "SkillLoreWarp"
       ],
       "PriorityFeatures": [
+        "Come and Be Judged!",
+        "Twofold Zeal",
+        "Enlightened Wrath",
+        "Suffer Not the Abomination",
+        "Inner Strength",
+        "Faith Over Reason",
+        "Beacon",
+        "Knowledge Strikes True",
+        "Psyker Minoris",
+        "Psyker Majoris",
+        "Psyker Terminus",
+        "Psyker Extremis",
+        "All Out",
+        "Adaptability",
+        "Melee Weapon Specialist",
+        "Let His Light Shine Forth",
+        "Echo",
+        "Shatter the Unbroken",
+        "Resonant Halo",
+        "Threefold Thunder",
+        "None Escape Judgement",
+        "Pervasive Echo",
+        "Hunt the Heretic",
+        "Chain Sweep",
         "Thunderous Echo",
         "Blessed Ardour",
         "Heavy Armour Proficiency",
@@ -1411,13 +1620,15 @@
         "Veteran_RecklessRush_Feature",
         "Veteran_DevastatingAttack_Feature"
       ],
-      "GearTipsEn": "Weapons: Blunt Weapons ONLY — Two-Handed Thunder Hammer / Zealot Hammer or Dual One-Handed Power Mauls/Hammers (REQUIRED to trigger Thunderous Echo & Zealous Throw!) | Armor: Heavy Armour / Power Armour | Accessories & Implants: DLC4 Zealot Relics, Miraculist Faith/Resolve Amulets & Rings, +WS/+STR/+WP/+TGH Augmetics.",
-      "GearTipsZh": "武器：必须使用钝击武器——双手雷霆战锤/狂信徒战锤，或双持单手动力权杖/单手战锤（触发【雷霆回响】与【狂热投掷】的硬前提！）｜护甲：重甲/动力甲｜饰品与植入物：DLC4 狂信徒专属圣物、圣迹士信仰/决心护符与戒指，以及加武器技能/力量/意志/坚韧植入物。"
+      "GearTipsEn": "Weapons: Set 1 Dual 1H Hammers/Mauls + Set 2 Two-Handed Hammer (blunt ONLY for Thunderous Echo!) | Armor: Heavy / Power Armour | Accessories: Requiemator, Warp Surge Brooch (unlocked by Psy Rating 2+), Hand of Offence, Psy Focus, Thassertium Mask, Impulse Boots, DLC4 Zealot Relics.",
+      "GearTipsZh": "武器：Set 1 双持单手战锤/权杖 + Set 2 双手战锤（必须钝击触发【雷霆回响】与【狂热投掷】！）｜护甲：重甲/动力甲｜饰品：安魂器、亚空间涌动胸针（灵能等级 2+ 解锁）、冒犯之手、灵能聚焦器、塔瑟提姆面具、冲量靴及 DLC4 狂信徒圣物。",
+      "DescriptionEn": "Zealot -> Arch-Militant -> Exemplar. Psyker Conduit route: Set 1 dual 1H hammers, Set 2 two-handed hammer, scales Warp Surge Brooch with Psy Rating 2-4.",
+      "DescriptionZh": "狂信徒 → 首席战士 → 典范。灵能导管路线：Set 1 双持单手战锤，Set 2 双手战锤，点出灵能等级 2–4 激活亚空间涌动胸针与灵能圣物。"
     },
     "EogannCompanion": {
-      "Id": "eogunn_manipulus_strategist",
-      "NameEn": "Eogunn (DLC3) — Manipulus Overseer (Servo-Skull Buffer)",
-      "NameZh": "伊奥贡（DLC3）— 操纵者监察官（伺服颅骨全队增幅）",
+      "Id": "eogunn_overseer",
+      "NameEn": "Eogunn (DLC3) — Overseer (Servo-Skull)",
+      "NameZh": "伊奥贡（DLC3）— 监察官（伺服颅骨）",
       "UnitGuids": [
         "2e5e746cc6d043ab8d395c67d07ac56b"
       ],
@@ -1503,13 +1714,13 @@
     },
     "Chorda_Companion": {
       "Id": "chorda_tactician",
-      "NameEn": "Incendia Chorda — Dogmatic Officer Master Tactician",
-      "NameZh": "因森蒂娅·库尔达 — 教条军官战术专家",
+      "NameEn": "Incendia Chorda — Dogmatic Soldier Master Tactician",
+      "NameZh": "因森蒂娅·库尔达 — 教条士兵战术专家",
       "UnitGuids": [
         "884b70bd817640dda143966166587b98"
       ],
       "Tier1Careers": [
-        "33725d84e95e4323ac46d8fbf899b250"
+        "06f4f78a9c1a472b85cd79a9a142153d"
       ],
       "Tier2Careers": [
         "604fa184d7d944c8ae5965f9700782b5",
@@ -1543,7 +1754,14 @@
         "Lasting Impression",
         "Eager Subordinates",
         "Peak Condition",
-        "Degraded Defence"
+        "Degraded Defence",
+        "Rapid Fire",
+        "Concentrated Fire",
+        "Revel in Slaughter",
+        "Dash",
+        "Fired Up",
+        "Rapid Reload",
+        "Muzzle Velocity"
       ],
       "GearTipsEn": "Weapons: Holy Bolter / Bolt Pistol + Power Sword (Master Tactician burst + Officer buffs) | Armor: High-Resolve Heavy/Medium Armour | Accessories & Implants: Aquila Pendant / Resolve Amulet, Blessed Bolter Casing, Commander's Chrono & +FEL/+BS/+WP Augmetics.",
       "GearTipsZh": "武器：神圣爆弹枪/爆弹手枪 + 动力剑（战术专家爆发+军官辅助）｜护甲：高决心重甲/中甲｜饰品与植入物：双头鹰吊坠/决心护符、祝圣爆弹壳、指挥官怀表，以及加社交/弹道/意志的植入物。"
@@ -1926,9 +2144,6 @@
     "Flagship",
     "Eager Subordinates",
     "Attention!",
-    "Heavy Armour Proficiency",
-    "Power Armour Proficiency",
-    "Dual-Weapon Combat",
     "Wildfire",
     "Confident Approach",
     "Where It Hurts",
@@ -1937,5 +2152,326 @@
     "Tide of Excellence",
     "Tactical Knowledge",
     "Rapid Fire"
-  ]
+  ],
+  "CompanionAltBuilds": {
+    "AbelardCompanion": {
+      "Id": "abelard_archmilitant",
+      "NameEn": "Abelard — Arch-Militant (Breacher)",
+      "NameZh": "阿贝拉德 — 首席战士（海军突破手）",
+      "DescriptionEn": "Warrior -> Arch-Militant -> Exemplar. Revan619 v1.7 offensive dual-melee tank route with Power Armour & Combat Manipulator/Military Combi-Tool.",
+      "DescriptionZh": "战士 → 首席战士 → 典范。Revan619 v1.7 帝国海军突破手双持近战输出坦路线，后期换装动力甲与战斗操纵器/军用组合工具。",
+      "UnitGuids": [
+        "51604d37ac0e499da70e2c4a4f086066"
+      ],
+      "Tier1Careers": [
+        "974496d72fbe4329b438ee15cf004bd2"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "fec9cd09f11b4615b7a17f441350d2d4"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerToughness",
+        "WarhammerPerception",
+        "WarhammerStrength",
+        "WarhammerAgility"
+      ],
+      "Skills": [
+        "SkillAthletics",
+        "SkillCarouse",
+        "SkillMedicae",
+        "SkillCoercion",
+        "SkillAwareness"
+      ],
+      "PriorityFeatures": [
+        "Taunting Scream",
+        "Reckless Strike",
+        "Reckless Rush",
+        "Wildfire",
+        "Kick",
+        "Sworn Enemy",
+        "Devastating Attack",
+        "Forceful Strike",
+        "Thick Skin",
+        "Ramming Speed",
+        "Fleet Combat Training",
+        "Impetus",
+        "Open Engagement",
+        "Get off Me!",
+        "Reckless Fury",
+        "Duelling Mastery",
+        "Always Ready",
+        "Dependable",
+        "Melee Weapon Specialist",
+        "Flashfire",
+        "Dual-Weapon Combat",
+        "All Out",
+        "Adaptability",
+        "Dual-Weapon Specialist",
+        "Critical Versatility",
+        "Martial Art",
+        "Power Armour Proficiency",
+        "Peak Condition",
+        "Easy Target",
+        "Contempt for the Weak",
+        "Stentorian Voice",
+        "Destroyer",
+        "Focal Point",
+        "Crowd Kill",
+        "Breaking Attack",
+        "Evasive Manoeuvres",
+        "Degraded Defence",
+        "Hardened Scars",
+        "Desolation",
+        "Exploit Weakness",
+        "Extermination",
+        "Contempt",
+        "Distract",
+        "Preferred Targets",
+        "Power Weapon Expert",
+        "Cataclysm",
+        "Accustomed to Glory"
+      ],
+      "GearTipsEn": "Weapons: Dual 1H Swords/Axes/Mauls (Set 1) + 2H Melee (Set 2) | Armor: Power Armour / Heavy Armour | Accessories: Malpian Shroud, Invigorating Resolve, Blade's Clone Field, Combat Manipulator, Military Combi-Tool, Void Veteran Boots / Inertia Boots.",
+      "GearTipsZh": "武器：Set 1 双持单手剑/斧/锤 + Set 2 双手近战｜护甲：动力甲/重甲｜饰品：马尔皮安裹尸布、振奋决心、刃之克隆场、战斗操纵器、军用组合工具、虚空老兵靴/惯性靴。"
+    },
+    "YrlietCompanion": {
+      "Id": "yrliet_assassin",
+      "NameEn": "Yrliet — Assassin (Sniper)",
+      "NameZh": "伊莉耶特 — 刺客（破甲狙击）",
+      "UnitGuids": [
+        "20c5ce9f1e2bcf9448a7a0fd0850f5d2"
+      ],
+      "Tier1Careers": [
+        "1529e5a0e7844bf3bb8d0cc0501264d4"
+      ],
+      "Tier2Careers": [
+        "7b90955673a54136be9c11743943fdfe",
+        "6f276e8a8e2c4a548504ae39d2a7f22a"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerPerception",
+        "WarhammerBallisticSkill",
+        "WarhammerAgility",
+        "WarhammerIntelligence",
+        "WarhammerToughness",
+        "WarhammerWillpower"
+      ],
+      "Skills": [
+        "SkillAwareness",
+        "SkillLoreXenos",
+        "SkillAthletics",
+        "SkillLoreWarp",
+        "SkillMedicae"
+      ],
+      "PriorityFeatures": [
+        "Tide of Excellence",
+        "Tactical Knowledge",
+        "Precise Attack",
+        "Expose Weakness",
+        "Killing Edge",
+        "Death Whisper",
+        "Elusive Shadow",
+        "Deadly Calculation",
+        "Lethality Heightens",
+        "Create an Opening",
+        "Seek the Opening",
+        "Imminent Demise",
+        "Lone Killer",
+        "Seize the Advantage",
+        "Leave No Witness",
+        "Sharpshooter",
+        "Ballistics Calculation",
+        "Sniper Expertise",
+        "Comprehensive Analysis",
+        "Continuous Analysis",
+        "Uncanny Sight",
+        "Extermination",
+        "Deathdealer",
+        "Pinpoint Accuracy",
+        "Degraded Defence",
+        "Peak Condition",
+        "Assassin_KillingEdge_Feature",
+        "Assassin_DeathWhisper_Feature",
+        "Assassin_ElusiveShadow_Feature"
+      ],
+      "GearTipsEn": "Weapons: Aeldari Long Rifle / Silence of Sha'eil | Armor: Aeldari Mesh / Light Dodge Armour | Accessories: Cameleoline Cloak, Wraithbone Necklace, Target Designator, Prey Scanner, Notes on Weaknesses, Sharpshooter Boots.",
+      "GearTipsZh": "武器：灵族长步枪/沙伊尔的寂静｜护甲：灵族网甲/高闪避轻甲｜饰品：光学迷彩披风、灵骨项链、目标指示器、猎物扫描仪、弱点笔记、神射手战靴。",
+      "DescriptionEn": "Operative -> Assassin -> Exemplar. Classic lethal one-shot sniper route (Killing Edge + Openings).",
+      "DescriptionZh": "特工 → 刺客 → 典范。经典一枪致命狙击路线（致命一击 + 破绽打击）。"
+    },
+    "KibellahCompanion": {
+      "Id": "kibellah_archmilitant",
+      "NameEn": "Kibellah — Arch-Militant (Duellist)",
+      "NameZh": "绮贝菈 — 首席战士（决斗者）",
+      "DescriptionEn": "Bladedancer -> Arch-Militant -> Exemplar. Revan619 v1.7 consistent duellist route with Versatility bursts and late-game Power Armour.",
+      "DescriptionZh": "刀锋舞者 → 首席战士 → 典范。Revan619 v1.7 稳健决斗者路线，依靠多面手高频连击，后期可点出动力甲专精。",
+      "UnitGuids": [
+        "88d4190122cd4b6c9c91d7fef4066651"
+      ],
+      "Tier1Careers": [
+        "dd6948ee596346a69733d0bb107c2f42"
+      ],
+      "Tier2Careers": [
+        "651684417def4c258c72ba91f481b817",
+        "d6c0498a227040c891e4e2703eb55c13"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerWeaponSkill",
+        "WarhammerAgility",
+        "WarhammerPerception",
+        "WarhammerStrength",
+        "WarhammerToughness"
+      ],
+      "Skills": [
+        "SkillMedicae",
+        "SkillAwareness",
+        "SkillDemolition",
+        "SkillAthletics",
+        "SkillLoreImperium"
+      ],
+      "PriorityFeatures": [
+        "Blood Oath",
+        "Acrobatic Artistry",
+        "Reckless Rush",
+        "Wildfire",
+        "Devastating Attack",
+        "Captive Audience",
+        "Kick",
+        "Veil of Blades",
+        "Death Warden",
+        "Duelling Mastery",
+        "Blood Rush",
+        "Crimson Tide",
+        "Facing the End",
+        "Rising Tempo",
+        "Sweeping Motions",
+        "Always Ready",
+        "All Out",
+        "Flashfire",
+        "Drukhari Weapon Proficiency",
+        "Adaptability",
+        "Critical Versatility",
+        "Finesse",
+        "Breaking Attack",
+        "Distract",
+        "Bloody Mess",
+        "Peak Condition",
+        "Duellist",
+        "Preferred Targets",
+        "Open the Veins",
+        "Destroyer",
+        "Exploit Weakness",
+        "Grand Performance",
+        "Martial Art",
+        "Power Armour Proficiency",
+        "Extermination",
+        "It Takes Two",
+        "Dance Partners",
+        "Dismantle",
+        "Degraded Defence",
+        "Guillotine",
+        "Contempt for the Weak",
+        "Blade in His Hand",
+        "Jinx",
+        "Cataclysm",
+        "Anticipation"
+      ],
+      "GearTipsEn": "Weapons: Dual 1H Swords (Duelling Sword / Auto-Striking Power Sword / Death Cult Blades) | Armor: Death Cult Light Armour (auto-upgrades to Power Armour once proficient!) | Accessories: Malpian Shroud, Invigorating Resolve, Inertia Boots, Fencing Boots, Augmented Gloves.",
+      "GearTipsZh": "武器：双持单手剑（决斗剑/自动打击动力剑/拜死教利刃）｜护甲：拜死教轻甲（点出动力甲专精后自动升级动力甲）｜饰品：马尔皮安裹尸布、振奋决心、惯性靴、击剑靴、强化手套。"
+    },
+    "EogannCompanion": {
+      "Id": "eogunn_strategist",
+      "NameEn": "Eogunn — Grand Strategist (Manipulus)",
+      "NameZh": "伊奥贡 — 战略大师（大操纵者）",
+      "DescriptionEn": "Officer -> Grand Strategist -> Exemplar. Revan619 v1.7 alpha-strike alternative to Cassia using Melta + Omnissian Axe (Set 1) and Arc Rifle + Axe (Set 2).",
+      "DescriptionZh": "军官 → 战略大师 → 典范。Revan619 v1.7 替代卡西娅的先手战术区方案，Set 1 热熔 + 万机神战斧，Set 2 电弧步枪 + 战斧。",
+      "UnitGuids": [
+        "2e5e746cc6d043ab8d395c67d07ac56b"
+      ],
+      "Tier1Careers": [
+        "33725d84e95e4323ac46d8fbf899b250"
+      ],
+      "Tier2Careers": [
+        "a31b390cabe7464fbfd0e1ba53c4112f",
+        "21b0fc8cfbe940ecbef0114d5d27b44a"
+      ],
+      "Tier3Careers": [
+        "bcefe9c41c7841c9a99b1dbac1793025"
+      ],
+      "Attributes": [
+        "WarhammerIntelligence",
+        "WarhammerBallisticSkill",
+        "WarhammerFellowship",
+        "WarhammerToughness",
+        "WarhammerPerception"
+      ],
+      "Skills": [
+        "SkillLogic",
+        "SkillTechUse",
+        "SkillPersuasion",
+        "SkillLoreImperium",
+        "SkillAwareness",
+        "SkillMedicae"
+      ],
+      "PriorityFeatures": [
+        "Air of Authority",
+        "Take Aim!",
+        "Charge Distribution",
+        "Combat Locus Stratagem",
+        "Defend the Divine Work",
+        "Move, Move, Move!",
+        "Galvanic Gate Mechadendrite",
+        "Repair Mechadendrite",
+        "Lasting Impression",
+        "Decisive Response",
+        "Steel Resolve",
+        "Inspiring Speech",
+        "Focus!",
+        "Calculated Relations",
+        "Improvised Strategy",
+        "Conduction",
+        "Blurred Locus",
+        "Liturgy of Insulation",
+        "Galvanic Reaction",
+        "Fire at Will",
+        "The Machine God's Protection",
+        "Residual Charge",
+        "Overclocking Module",
+        "Staggering Jolt",
+        "Firebrand",
+        "Personal Oversight",
+        "Reserve Optimisation",
+        "Echopulse",
+        "Eager Subordinates",
+        "Lost Energy",
+        "Seize the Initiative",
+        "High Voltage",
+        "Motive-Force Overload",
+        "Eager for Battle",
+        "Leader's Assault",
+        "No Respite",
+        "Critical Zone",
+        "Deathdealer",
+        "Steady!",
+        "Personal Zone",
+        "Be Vigilant!",
+        "Residual Power",
+        "Degraded Defence",
+        "Trajectory Calculation"
+      ],
+      "GearTipsEn": "Weapons: Set 1 Meltagun + Omnissian Axe, Set 2 Arc Rifle + Omnissian Axe | Armor: Tech-Priest Medium/Heavy Armour | Accessories: Portative Manipulator, Hadd-Pattern Data-Loom, Manipulus Relics, Commander's Chrono, Abyss Spinner Gloves.",
+      "GearTipsZh": "武器：Set 1 热熔枪 + 万机神战斧，Set 2 电弧步枪 + 战斧｜护甲：技术神甫中重甲｜饰品：便携操纵器、哈德型数据织机、操纵者圣物、指挥官怀表、深渊织者手套。"
+    }
+  }
 }

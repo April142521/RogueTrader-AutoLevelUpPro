@@ -14,8 +14,43 @@ namespace AutoLevelUpPro
         public bool EquipIncludeBench = true;
         public bool EquipFillEmptyOnly = false;
         public string SelectedPcBuildId = "pc_noble_archmilitant";
+        public Dictionary<string, string> SelectedCompanionBuildIds = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public string LanguageOverride = "Auto"; // Auto, zhCN, enGB
         public List<string> ExcludedUnitGuids = new List<string>();
+
+        public string GetSelectedCompanionBuildId(string companionKey)
+        {
+            if (string.IsNullOrEmpty(companionKey) || SelectedCompanionBuildIds == null)
+            {
+                return null;
+            }
+            string id;
+            if (SelectedCompanionBuildIds.TryGetValue(companionKey, out id))
+            {
+                return id;
+            }
+            return null;
+        }
+
+        public void SetSelectedCompanionBuildId(string companionKey, string buildId)
+        {
+            if (string.IsNullOrEmpty(companionKey))
+            {
+                return;
+            }
+            if (SelectedCompanionBuildIds == null)
+            {
+                SelectedCompanionBuildIds = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            }
+            if (string.IsNullOrEmpty(buildId))
+            {
+                SelectedCompanionBuildIds.Remove(companionKey);
+            }
+            else
+            {
+                SelectedCompanionBuildIds[companionKey] = buildId;
+            }
+        }
 
         public bool IsUnitExcluded(string unitGuid)
         {
@@ -109,6 +144,7 @@ namespace AutoLevelUpPro
         public string Version = "1.0.0";
         public List<BuildProfile> PcBuilds = new List<BuildProfile>();
         public Dictionary<string, BuildProfile> CompanionBuilds = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, BuildProfile> CompanionAltBuilds = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, BuildProfile> UniversalArchetypeFallbacks = new Dictionary<string, BuildProfile>(StringComparer.OrdinalIgnoreCase);
         public List<string> GlobalMetaFallbackFeatures = new List<string>();
     }

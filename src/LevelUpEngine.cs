@@ -361,6 +361,11 @@ namespace AutoLevelUpPro
             {
                 return false;
             }
+            if (unit.IsPet)
+            {
+                AddLog(string.Format("{0}: Pets are automatically respecced when their master is respecced.", unit.CharacterName));
+                return false;
+            }
             _isLevelingNow = true;
             try
             {

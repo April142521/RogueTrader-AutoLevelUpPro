@@ -1,15 +1,15 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
-> **v2.2.0 重磅升级 / MAJOR UPDATE v2.2.0 — 匈牙利全局最优共享分装 + 语义引擎再进化！**
-> - **全局最优共享装备分配（匈牙利 / Kuhn-Munkres 算法）**：彻底升级原有的贪心分装，按二分图连通分量全局权衡队友间的「机会成本」——当核心角色有次优毕业装可用时，自动让出争夺神器给缺口更大的队友，使全队总战力最大化，且完整保留双武器组/盾牌互斥/双双手/起源与医疗包硬门槛！
-> - **词条语义引擎（`Builds/item_tags.json`，959 条跨语言词条 + 可选技能 `REQ_FACT` 精准门控）**：彻底修复法杖角色（卡西娅/伊迪拉/灵能主角）误穿近战饰品、乌尔法星际战士手套被误标纯近战、以及双法杖重复装同名蓝图等问题；自动过滤装备赋予/未激活词条，并加入永久基础属性加值微调与一键只读诊断报告导出！
-> - **特别鸣谢社区贡献者 [AOIKAMI1](https://github.com/AOIKAMI1)（Nexus: `DEATHBLUE1KAMI`）** 在 [GitHub Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1) 中提出的全局最优分配、法杖近战隔离与多项实战反馈！
+> **v2.3.0 重磅升级 / MAJOR UPDATE v2.3.0 — 队友二阶职业双流派二选一 + v1.7 (DLC4) 配装与智能分装全面进化！**
+> - **队友二阶职业双流派预设（二选一）**：新增 **「3. 队友二阶职业流派预设（二选一）」**，阿贝拉德、伊莉耶特、绮贝菈、伊奥贡 4 位队友可自由切换经典 / Revan619 v1.7 路线（存档自动兼容现有二阶职业；导入的 `rt-planner` 代码仍保持最高优先级）。斯特拉默认升级为帝皇导管灵能流，并支持 Set 1 双单手锤 + Set 2 双手锤。
+> - **智能分装与 948 条语义词条深度体检**：新增 `GrenadeLauncher`、`TwoHandedHammer`、`MeltaAndOmnissianAxe` 风格与 `W_AREA` / `W_DUAL_MELEE` / `W_DUAL_PISTOL` 精准判定；支持索罗蒙单手霰弹+盾牌与副手榴弹发射器；清查修复 50 处蓝图误标/死词条及非拜死教/非刺客/非双近战/非灵能误穿问题，修复宠物不可洗点提示。
+> - **特别鸣谢 [Revan619](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** 的 v1.7 (DLC4) 社区配装体系与 Nexus Mods 玩家 **`galedekarios`** 的分享反馈，以及持续鸣谢 **[AOIKAMI1](https://github.com/AOIKAMI1)**（Nexus: `DEATHBLUE1KAMI`）！
 >
 > **Language / 语言导航**：[简体中文](#简体中文) | [English](#english)
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.2.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.0)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -19,10 +19,10 @@
 
 ### 核心功能
 
-1. **一键智能分装（v2.1.0 词条语义全面升级！）**
-   - **全游戏 845 件装备词条语义解析（`Builds/item_tags.json`）**：通过语言无关的描述 `Key` 读懂每件装备的真实词条效果，硬隔离 15 种职业专属技能（奔袭射击/灵能/导航者/冲锋/破绽/多面手/使魔等）、15 种武器专精（霰弹/爆弹/等离子/火焰/热熔/狙击/盾牌等）以及纯近战/纯远程限制，绝不把远程/奔袭射击装给近战坦克，也绝不把近战裹尸布给远程射手。
+1. **一键智能分装（v2.3.0 深度语义体检升级！）**
+   - **全游戏 948 条装备词条语义解析（`Builds/item_tags.json`）**：通过语言无关的描述 `Key` 读懂每件装备的真实词条效果，硬隔离 15 种职业专属技能（奔袭射击/灵能/导航者/冲锋/破绽/多面手/使魔/控制射击等）、武器专精（霰弹/爆弹/等离子/火焰/热熔/狙击/盾牌/榴弹发射器等）、双持近战/范围攻击与纯近战/纯远程限制，绝不把死词条或错配装给队友。
    - **三阶段闭环 + 首发 6 人组与使魔优先**：先穿护甲 → 再配齐主/副双武器栏与盾牌 → 最后读取每个角色**实际手持武器与已学职业**精准分配全身饰品与机械使魔 **协议芯片（`PetProtocol`）**；首发 6 人组优先，第二轮用仓库剩余装备武装替补席。
-   - **294 件毕业神器全局冲突仲裁 + 真·动态构筑感知**：内置 **294 件经游戏蓝图校验的毕业神器清单**（可编辑 `Builds/gear_profiles.json`，含 DLC4 斯特拉专属钝器战锤/权杖流派 `BluntHammer`），撞神器时按最强契合度全局仲裁；自定义 BD、`rt-planner.pages.dev` 导入与雇佣兵均可实时动态适配。
+   - **32 套分装档案 + 全局最优分配 + 真·动态构筑感知**：内置 **32 套分装档案**（可编辑 `Builds/gear_profiles.json`，含 DLC4 斯特拉双单手锤 + 双手锤 `BluntHammer`/`TwoHandedHammer`、榴弹发射器 `GrenadeLauncher` 与热熔欧姆尼塞亚斧 `MeltaAndOmnissianAxe`），通过匈牙利算法全局最优分配；自定义 BD、`rt-planner.pages.dev` 导入与雇佣兵均可实时动态适配。
    - **五重防翻车护栏**：严格屏蔽 **离队/临时任务 NPC（防吞装备）**、**植入物（`Augments`）、腰带消耗品、货舱、任务锁定件与诅咒件（如光环装置 `HaloDevice`）**；纯手动点击触发，勾选设置自动持久化保存，自带 **一键「撤回上次分装（Undo）」** 与完整换装明细日志！
 2. **原生导入 `rt-planner.pages.dev` 配装代码**
    - 在线配装器 **WH40K Rogue Trader Character Planner**（[rt-planner.pages.dev](https://rt-planner.pages.dev/)）生成的分享代码或完整 `?buildCode=...` 链接，现在可直接粘贴进 `Ctrl + F10` 面板（自带「粘贴」剪贴板按钮），纯离线精准解码。
@@ -52,7 +52,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.2.0.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.0.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -60,20 +60,20 @@
    确保 `Info.json`、`AutoLevelUpPro.dll`、`Builds\builds.json`、`Builds\gear_profiles.json`、`Builds\item_tags.json`、`Builds\en_feature_guids.json` 与 `Builds\rt_planner_map.json` 位于 `AutoLevelUpPro` 文件夹内。
 3. 启动游戏并读取存档，按 **`Ctrl + F10`** 即可配置和使用（与 ToyBox 完全兼容）。
 
-### 一键智能分装使用说明（v2.1.0）
+### 一键智能分装使用说明（v2.3.0）
 
-1. 在非战斗状态下按 **`Ctrl + F10`**，下拉到 **「5. 一键智能分装」**（也可在上方第 4 区队伍列表对单个角色或宠物点 **「分装」**）。
+1. 在非战斗状态下按 **`Ctrl + F10`**，下拉到 **「6. 一键智能分装」**（也可在上方第 5 区队伍列表对单个角色或宠物点 **「分装」**）。
 2. 按需勾选：
    - **「替补席顺延分配仓库剩余装备」**：先给首发 6 人组 + 随行机械使魔分配全库最优装，再把剩下的装备分给替补席；
    - **「仅补空槽」**：保留角色身上所有已穿戴的装备，只把空着的槽位从仓库里自动补满；
-   - **排除指定角色**：取消勾选第 4 区角色名字最左侧的复选框，一键分装会自动跳过该角色，不动他身上任何装备。
+   - **排除指定角色**：取消勾选第 5 区角色名字最左侧的复选框，一键分装会自动跳过该角色，不动他身上任何装备。
 3. 点击 **「一键分装队友（跳过主角）」** 或 **「一键分装全队（含主角）」** 即可完成，点开 **「查看换装明细日志」** 可逐条查看每件装备的变更；如不满意，随时点 **「撤回上次分装」** 1 秒无损恢复原样！
 4. 高阶玩家还可打开 `Builds/gear_profiles.json` 自定义任意角色的 `ArmorPreference`、`PrimaryWeaponStyle`、`SecondaryWeaponStyle` 与 `BisItems`（改完点「重新加载配装」免重启生效）。
 
 ### 导入 `rt-planner.pages.dev` 配装代码教程
 
 1. 在 [rt-planner.pages.dev](https://rt-planner.pages.dev/) 配好主角或任意队友的加点后，点击网站上的 **Share / Copy Build Code** 复制代码或完整链接。
-2. 回到游戏按 **`Ctrl + F10`**，找到 **「3. 导入 rt-planner.pages.dev 配装代码」** 区域。
+2. 回到游戏按 **`Ctrl + F10`**，找到 **「4. 导入 rt-planner.pages.dev 配装代码」** 区域。
 3. 点击 **「粘贴」**（自动读取剪贴板，避免游戏内 Ctrl+V 失效），套用目标默认 **「自动识别代码所属角色」**（也可点击切换套用到指定队友或雇佣兵），可选填自定义备注名，最后点击 **「导入并应用」**。
 4. 导入成功后，直接点击该角色的 **「升满」** 或等待后台自动升级，Mod 会严格按你导入的配装逐级点出每一级的一/二/三阶职业、属性、技能、能力与天赋；如需恢复默认内置配装，点击该角色右侧的 **「还原」**（或主角配装旁的 `×`）即可。
 
@@ -118,21 +118,21 @@
 **全 17 位队友键名对照表（在 `CompanionBuilds` 中按此查找）**：
 | 队友（官方简中） | `builds.json` 键名 | 默认路线 |
 |---|---|---|
-| 阿贝拉德 | `AbelardCompanion` | 战士 → 先锋 → 典范 |
+| 阿贝拉德 | `AbelardCompanion` | 战士 → 先锋 / 首席战士（二选一） → 典范 |
 | 阿洁塔 | `ArgentaCompanion` | 士兵 → 首席战士 → 典范 |
 | 卡西娅 | `CassiaCompanion` | 军官 → 战略大师 → 典范 |
 | 伊迪拉 | `IdiraCompanion` | 特工 → 监察官 → 典范 |
 | 帕斯卡 | `PascalCompanion` | 特工 → 赏金猎人 → 典范 |
 | 海因里希 | `HeinrixCompanion` | 战士 → 行刑者 → 典范 |
 | 婕伊 | `JaeCompanion` | 军官 → 战术专家 → 典范 |
-| 伊莉耶特 | `YrlietCompanion` | 特工 → 刺客 → 典范 |
+| 伊莉耶特 | `YrlietCompanion` | 特工 → 赏金猎人 / 刺客（二选一） → 典范 |
 | 乌尔法 | `UlfarCompanion` | 士兵 → 首席战士 → 典范 |
 | 玛拉斋 | `MarazhaiCompanion` | 战士 → 刺客 → 典范 |
-| 绮贝菈（DLC1） | `KibellahCompanion` | 刀锋舞者 → 行刑者 → 典范 |
+| 绮贝菈（DLC1） | `KibellahCompanion` | 刀锋舞者 → 行刑者 / 首席战士（二选一） → 典范 |
 | 索罗蒙（DLC2） | `SolomorneCompanion` | 士兵 → 监察官（专属） → 典范 |
-| 伊奥贡（DLC3） | `EogannCompanion` | 军官 → 监察官（伺服颅骨） / 战术专家 → 典范 |
-| 斯特拉（DLC4） | `StellaCompanion` | 狂信徒 → 首席战士 → 典范 |
-| 因森蒂娅·库尔达 | `Chorda_Companion` | 军官 → 战术专家 → 典范 |
+| 伊奥贡（DLC3） | `EogannCompanion` | 军官 → 监察官 / 战略大师（二选一） → 典范 |
+| 斯特拉（DLC4） | `StellaCompanion` | 狂信徒 → 首席战士（帝皇导管灵能） → 典范 |
+| 因森蒂娅·库尔达 | `Chorda_Companion` | 士兵 → 战术专家 → 典范 |
 | 卡里戈斯·温特斯凯尔 | `Winterscale_Companion` | 战士 → 首席战士 → 典范 |
 | 残暴者乌拉隆 | `UralonCompanion` | 军官 → 战术专家 → 典范 |
 
@@ -197,16 +197,16 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
-> **MAJOR UPDATE v2.2.0 — Global Optimal Shared Auto-Equip (Hungarian Algorithm) + Semantic Engine Upgrades!** Upgrades shared gear allocation from greedy sorting to connected-component **maximum-weight bipartite matching (Kuhn-Munkres / Hungarian)** so contested uniques are routed by party-wide opportunity cost! Fixes staff casters (Cassia/Idira/Psyker) being treated as melee in Phase 3, fixes Ulfar's Space Marine gauntlets fallback tagging, adds optional ability-fact gates (`REQ_FACT:`) across **959 tagged items (`Builds/item_tags.json`)**, filters equipment-granted facts, deduplicates Set 2 staff blueprints, adds permanent stat-bonus refinement, and adds a one-click read-only **Export Diagnostics** report! Huge thanks to community contributor **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus: **`DEATHBLUE1KAMI`**) for [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1)!
+> **MAJOR UPDATE v2.3.0 — Companion 2-Way Tier-2 Presets, Revan619 v1.7 (DLC4) Meta & Deep Auto-Equip Audit!** Adds a dedicated **Section 3: Companion Tier-2 Build Presets (2-Way Choice)** for Abelard (`Vanguard` / `Arch-Militant`), Yrliet (`Bounty Hunter` / `Assassin`), Kibellah (`Executioner` / `Arch-Militant`), and Eogunn (`Overseer` / `Grand Strategist`) with automatic mid-save Tier-2 detection (while keeping imported `rt-planner` overrides at highest priority). Upgrades default Stella to Psyker Conduit (`Dual 1H Hammers` + `2H Hammer`), adds `GrenadeLauncher` / `TwoHandedHammer` / `MeltaAndOmnissianAxe` weapon styles plus `W_DUAL_MELEE` / `W_DUAL_PISTOL` / `W_AREA` / `REQ_FACT` gating across **948 tagged items & 32 gear profiles**, handles Solomorne's Shotgun+Shield & Grenade Launcher setups, fixes 50 blueprint tag/dead-item misassignments (`DeathCult` party buff, `ForceSword` non-psyker, `PowerArmour` light-dodge flip, `SwashbucklerCloak` dual-melee gate, `ParryingGloves`, `DeadeyeVisor`, `VolitionInhibitor`, `XenoEmitter`, `BootsOfKarskin`, `CommissarsAquila`), and guards pet respecs! Huge thanks to **[Revan619](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** for the v1.7 (DLC4) meta builds, Nexus user **`galedekarios`** for sharing the 14 `rt-planner` codes, and **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus: **`DEATHBLUE1KAMI`**)!
 
 A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* + DLC2 *Lex Imperialis* + DLC3 *The Infinite Museion* + DLC4 *Processional of the Damned*) built-in Unity Mod Manager mod combining **Smart One-Click Auto-Equip (with Undo & Familiar PetProtocols)**, **direct `rt-planner.pages.dev` build code import**, curated Hard/Unfair-viable meta builds for all 17 companions + 5 PC builds, all-language 1,208-feature exact GUID matching, and ToyBox-safe anti-softlock protection.
 
 ### Key Features
 
-1. **Semantic Smart One-Click Auto-Equip (Upgraded in v2.1.0!)**
-   - **845-Item Semantic Description Engine (`Builds/item_tags.json`)**: Parses real item descriptions (language-independent via localization keys) to enforce 15 archetype-exclusive ability requirements (`Run and Gun`, `Psychic Power`, `Navigator`, `Exploit`, `Versatility`, `Familiar`, etc.), 15 weapon-family synergies, and strict Melee vs. Ranged separation — refusing off-role dead-weight gear automatically.
+1. **Semantic Smart One-Click Auto-Equip (Upgraded in v2.3.0!)**
+   - **948-Item Semantic Description Engine (`Builds/item_tags.json`)**: Parses real item descriptions (language-independent via localization keys + blueprint overrides) to enforce archetype-exclusive ability requirements (`Run and Gun`, `Psychic Power`, `Navigator`, `Exploit`, `Versatility`, `Familiar`, `Controlled Shot`, etc.), weapon-family synergies (`Shotgun`, `Bolter`, `Plasma`, `Flamer`, `Melta`, `Sniper`, `Shield`, `Grenade Launcher`, etc.), dual-melee/area gates, and strict Melee vs. Ranged separation — refusing off-role dead-weight gear automatically.
    - **3-Phase Pipeline + Active 6 & Familiars First**: Phase 1 Armor -> Phase 2 Primary/Secondary Weapons & Shields -> Phase 3 Accessories & Familiar **PetProtocol chips** scored using each character's **actual equipped weapons + live learned careers**; Active 6 + Active Familiars always equip before Bench.
-   - **294 Verified BiS Items & True Dynamic Adaptation**: Bundles **294 verified BiS items** (`Builds/gear_profiles.json`, including DLC4 Stella's proper `BluntHammer` Zealot weapons for *Thunderous Echo* & *Zealous Throw*), and dynamically adapts to custom PCs, imported `rt-planner.pages.dev` builds, customized companions, and mercenaries!
+   - **32 Curated Gear Profiles & True Dynamic Adaptation**: Bundles **32 curated gear profiles** (`Builds/gear_profiles.json`, including DLC4 Stella's dual 1H + 2H hammer styles, `GrenadeLauncher`, and `MeltaAndOmnissianAxe`), allocates contested uniques globally via the Hungarian algorithm, and dynamically adapts to custom PCs, imported `rt-planner.pages.dev` builds, customized companions, and mercenaries!
    - **Bulletproof Safety & 1-Click Undo**: Strictly filters out **Ex-Companions & Temporary Quest NPCs** (preventing gear loss), and never touches **Implants (`Augments`), QuickSlots, Cargo, locked quest gear, or cursed items (`HaloDevice`)**; persists your equip checkboxes in `Settings.json`, includes **one-click Undo Last Equip**, and logs every swap!
 2. **Direct `rt-planner.pages.dev` Build Code Import**
    - Paste any share code or full `?buildCode=...` URL from **WH40K Rogue Trader Character Planner** ([rt-planner.pages.dev](https://rt-planner.pages.dev/)) directly into the `Ctrl + F10` panel (includes a one-click **Paste** button) — 100% offline decoding!
@@ -234,7 +234,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.2.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.3.0.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -242,20 +242,20 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
    Make sure `Info.json`, `AutoLevelUpPro.dll`, `Builds\builds.json`, `Builds\gear_profiles.json`, `Builds\item_tags.json`, `Builds\en_feature_guids.json`, and `Builds\rt_planner_map.json` are inside `AutoLevelUpPro`.
 3. Launch the game and press **`Ctrl + F10`** to open the mod menu. Fully compatible with ToyBox.
 
-### Using Smart Auto-Equip (v2.1.0)
+### Using Smart Auto-Equip (v2.3.0)
 
-1. Outside combat, press **`Ctrl + F10`** and scroll to **Section 5: Smart Auto-Equip** (or click the individual **Equip** button on any character or pet row in Section 4).
+1. Outside combat, press **`Ctrl + F10`** and scroll to **Section 6: Smart Auto-Equip** (or click the individual **Equip** button on any character or pet row in Section 5).
 2. Choose your options:
    - **Also equip Bench with remaining stash gear**: Optimizes your Active 6 + Active Familiars first, then equips Bench characters & pets from remaining stash items.
    - **Fill empty slots only**: Keeps every currently equipped item untouched and only fills empty slots from your stash.
-   - **Per-character lock**: Uncheck any companion's left checkbox in Section 4 to skip them completely during party Auto-Equip.
+   - **Per-character lock**: Uncheck any companion's left checkbox in Section 5 to skip them completely during party Auto-Equip.
 3. Click **Auto-Equip Companions (Skip PC)** or **Auto-Equip ENTIRE Party (Incl. PC)**, inspect the expandable **Auto-Equip Swap Log**, or click **Undo Last Equip** to instantly revert every slot!
 4. Power users can also edit `Builds/gear_profiles.json` to customize `ArmorPreference`, `PrimaryWeaponStyle`, `SecondaryWeaponStyle`, and `BisItems` and click **Reload Builds** in-game without restarting.
 
 ### Importing `rt-planner.pages.dev` Build Codes
 
 1. Create or open any Rogue Trader or companion build on [rt-planner.pages.dev](https://rt-planner.pages.dev/) and copy the share code or full `?buildCode=...` URL.
-2. In-game, press **`Ctrl + F10`** and open **Section 3: Import rt-planner.pages.dev Build Code**.
+2. In-game, press **`Ctrl + F10`** and open **Section 4: Import rt-planner.pages.dev Build Code**.
 3. Click **Paste** (reads directly from your system clipboard), leave Target on **Auto-detect from code** (or click to target any companion/mercenary), optionally enter a custom label, and click **Import & Apply**.
 4. Hit **Max** (or let background auto-leveling run) — your character will follow the exact Tier 1/2/3 careers and every planned level pick! Click **Reset** on any overridden companion (or `×` on an imported PC build) at any time to revert to the built-in meta builds.
 
@@ -298,21 +298,21 @@ Find the companion's key inside `CompanionBuilds` (see the 17-companion table be
 **All 17 Companion Keys (`CompanionBuilds`)**:
 | Companion | `builds.json` Key | Default Build Path |
 |---|---|---|
-| Abelard | `AbelardCompanion` | Warrior → Vanguard → Exemplar |
+| Abelard | `AbelardCompanion` | Warrior → Vanguard / Arch-Militant (2-Way) → Exemplar |
 | Argenta | `ArgentaCompanion` | Soldier → Arch-Militant → Exemplar |
 | Cassia | `CassiaCompanion` | Officer → Grand Strategist → Exemplar |
 | Idira | `IdiraCompanion` | Operative → Overseer → Exemplar |
 | Pasqal | `PascalCompanion` | Operative → Bounty Hunter → Exemplar |
 | Heinrix | `HeinrixCompanion` | Warrior → Executioner → Exemplar |
 | Jae | `JaeCompanion` | Officer → Master Tactician → Exemplar |
-| Yrliet | `YrlietCompanion` | Operative → Assassin → Exemplar |
+| Yrliet | `YrlietCompanion` | Operative → Bounty Hunter / Assassin (2-Way) → Exemplar |
 | Ulfar | `UlfarCompanion` | Soldier → Arch-Militant → Exemplar |
 | Marazhai | `MarazhaiCompanion` | Warrior → Assassin → Exemplar |
-| Kibellah (DLC1) | `KibellahCompanion` | Bladedancer → Executioner → Exemplar |
+| Kibellah (DLC1) | `KibellahCompanion` | Bladedancer → Executioner / Arch-Militant (2-Way) → Exemplar |
 | Solomorne (DLC2) | `SolomorneCompanion` | Soldier → Overseer (Unique) → Exemplar |
-| Eogunn (DLC3) | `EogannCompanion` | Officer → Grand Strategist / Overseer → Exemplar |
-| Stella (DLC4) | `StellaCompanion` | Zealot → Arch-Militant → Exemplar |
-| Incendia Chorda | `Chorda_Companion` | Officer → Master Tactician → Exemplar |
+| Eogunn (DLC3) | `EogannCompanion` | Officer → Overseer / Grand Strategist (2-Way) → Exemplar |
+| Stella (DLC4) | `StellaCompanion` | Zealot → Arch-Militant (Psyker Conduit) → Exemplar |
+| Incendia Chorda | `Chorda_Companion` | Soldier → Master Tactician → Exemplar |
 | Calligos Winterscale | `Winterscale_Companion` | Warrior → Arch-Militant → Exemplar |
 | Uralon | `UralonCompanion` | Officer → Master Tactician → Exemplar |
 
@@ -379,6 +379,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
   - 特别致谢 **[AlterAsc](https://github.com/alterasc)** 制作了极为出色的在线配装器 **[WH40K Rogue Trader Character Planner (`rt-planner.pages.dev`)](https://rt-planner.pages.dev/)**。本 Mod 的代码导入功能为独立从零编写的 C# 互操作解码器，未复用任何第三方 Mod 源码或二进制文件，方便玩家将 `rt-planner.pages.dev` 的社区分享代码直接配合本 Mod 使用。
 - **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus Mods: **`DEATHBLUE1KAMI`**) for submitting the detailed technical review package in [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1), inspiring `v2.2.0`'s Hungarian maximum-weight shared equipment allocation solver, staff-vs-melee Phase 3 isolation, Space Marine gauntlet fix, equipment-fact filtering, and read-only diagnostic reporting!
   - 特别致谢 **[AOIKAMI1](https://github.com/AOIKAMI1)**（Nexus Mods: **`DEATHBLUE1KAMI`**）在 [Issue #1](https://github.com/April142521/RogueTrader-AutoLevelUpPro/issues/1) 中提供的详尽源码分析与测试参考，直接促成了 `v2.2.0` 的匈牙利全局最优分装算法、法杖近战隔离修复、乌尔法星际战士手套修复、装备赋予词条过滤与只读诊断导出功能！
+- **Revan619** & Nexus Mods user **`galedekarios`** for the comprehensive v1.7 (DLC4) companion meta build spreadsheet and 14 `rt-planner.pages.dev` share codes that directly inspired `v2.3.0`'s Companion 2-Way Tier-2 Presets, Stella Psyker Conduit overhaul, and dynamic auto-equip audit!
+  - 特别鸣谢 **Revan619** 的 v1.7（含 DLC4）全队友配装攻略与 Nexus Mods 玩家 **`galedekarios`** 分享的 14 条 `rt-planner.pages.dev` 配装代码，直接促成了 `v2.3.0` 的二阶职业双流派二选一、斯特拉帝皇导管灵能改造与智能分装深度体检！
 - **Community Contributors / 社区反馈致谢**：感谢 **AtWhim**、**sabergg4**、**Cavendicoo**、**iKoritsu**、**kangjiajinlong**、**youngstove** 及所有在 Nexus Mods、贴吧和小黑盒提供测试与建议的玩家！
 
 ## License

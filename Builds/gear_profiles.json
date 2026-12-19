@@ -1,5 +1,5 @@
 {
-  "Version": "2.2.0",
+  "Version": "2.3.0",
   "ForbiddenItemSubstrings": [
     "HaloDevice",
     "Unlootable",
@@ -41,7 +41,6 @@
         "FencingBoots_Item",
         "TempestusCarapaceEliteBackPack_Item",
         "TacticalBackpack_Item",
-        "SwashbucklerCloak_Item",
         "LeadingAquilaPendant_Item",
         "SoldiersAquilaPendant_Item"
       ]
@@ -184,7 +183,6 @@
         "Power",
         "Thunder",
         "Hammer",
-        "Swashbuckler",
         "Iron",
         "Vanguard",
         "Armour"
@@ -198,10 +196,15 @@
         "ThunderHammerT2CH4_Item",
         "PowerClaymoreCH04Unique_Item",
         "PowerClaymoreFaith_Item",
-        "SwashbucklerCloak_Item",
         "IronCape_Item",
-        "ParryingGloves_Item",
-        "TempestusCarapace4_Item"
+        "TempestusCarapace4_Item",
+        "InvigoratingResolve_Item",
+        "BladesCloneField_Item",
+        "VeteranBoots_Item",
+        "PowerAxeCH04Unique_Item",
+        "BladeOfMalice_Item",
+        "Epiphany_PowerSword_Item",
+        "PurityOfHumanity_PowerArmor_Item"
       ]
     },
     "ArgentaCompanion": {
@@ -233,7 +236,9 @@
         "TempestusCarapaceEliteGloves_Item",
         "JudexHeavyFlamer_Item",
         "FlamerCH05Unique_Item",
-        "SoldiersAquilaPendant_Item"
+        "SoldiersAquilaPendant_Item",
+        "CompensatorGloves_Item",
+        "CorruptionEradicatorHelmet_Item"
       ]
     },
     "CassiaCompanion": {
@@ -267,13 +272,18 @@
         "LeadingAquilaPendant_Item",
         "ArcheotechChrono_Item",
         "FencingBodyglove_Item",
-        "InertiaBoots_Item"
+        "InertiaBoots_Item",
+        "EX_BenetekStaff_Item",
+        "CommandersMonocle_Item",
+        "CommandersNotes_Item",
+        "DLC4_Navi_LightArmour_Item",
+        "SlickBodyglove_Item"
       ]
     },
     "IdiraCompanion": {
       "ArmorPreference": "Psyker",
       "PrimaryWeaponStyle": "PsykerStaff",
-      "SecondaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "PsykerStaff",
       "RolePriority": 94,
       "StatKeywords": [
         "Warp",
@@ -302,7 +312,12 @@
         "BattlePsykerBoots_Item",
         "StarmistScarf_Item",
         "Miraculist_Warp_Amulet_Item",
-        "Miraculist_Divination_Amulet_Item"
+        "Miraculist_Divination_Amulet_Item",
+        "WarpSurgeBrooch_Item",
+        "ThassertiumMask_Item",
+        "VortexPendant_Item",
+        "HeadhunterLightCarapace_Item",
+        "SkirmisherBoots_Item"
       ]
     },
     "PascalCompanion": {
@@ -336,7 +351,12 @@
         "OverchargeGloves_Item",
         "OmnissianHolySymbol_Item",
         "ArcRifleCH4Unique_Item",
-        "ArcRifleUniqueCh4V1_Item"
+        "ArcRifleUniqueCh4V1_Item",
+        "PlasmashaperGloves_Item",
+        "VidCaptureRelay_Item",
+        "ShiftingCombiTool_Item",
+        "Long-rangeAimLens_Item",
+        "SharpshooterBoots_Item"
       ]
     },
     "HeinrixCompanion": {
@@ -374,9 +394,17 @@
         "PsykerTempestusCarapace_Item",
         "BattlePsykerBoots_Item",
         "FencingBoots_Item",
-        "ParryingGloves_Item",
         "SwashbucklerCloak_Item",
-        "Miraculist_Sanctic_Amulet_Item"
+        "Miraculist_Sanctic_Amulet_Item",
+        "WarpSurgeBrooch_Item",
+        "HandOfOffense_Item",
+        "PsyFocus_Item",
+        "AnatomistsAmulet_Item",
+        "HandOfAvolius_Item",
+        "InertiaBoots_Item",
+        "ForceSwordCH2Unique4_Item",
+        "ForceSwordCH1Unique2_Item",
+        "PurityOfHumanity_PowerArmor_Item"
       ]
     },
     "JaeCompanion": {
@@ -406,7 +434,14 @@
         "JewelEncrustedChrono_Item",
         "LeadingAquilaPendant_Item",
         "InertiaBoots_Item",
-        "FencingBodyglove_Item"
+        "FencingBodyglove_Item",
+        "CommissarCap_Item",
+        "CommissarBoots_Item",
+        "OnslaughtAmulet_Item",
+        "CommandersChrono_Item",
+        "TempestusCarapaceEliteBackPack_Item",
+        "TacticalBackpack_Item",
+        "NeuroDisruptor_Item"
       ]
     },
     "YrlietCompanion": {
@@ -431,7 +466,15 @@
         "AeldariScout_LongRifle_Item",
         "DeadshotSplinterRifle_Item",
         "MarksmanRifle_Item",
-        "InertiaBoots_Item"
+        "InertiaBoots_Item",
+        "WraithboneNecklace_Item",
+        "WorthyPreyScanner_Item",
+        "TargetDesignatorUtility_Item",
+        "DLC4_AeldariRing_Item",
+        "SharpshooterBoots_Item",
+        "LongRifleUniqueCh3V1_Item",
+        "SilenceofShaeilLongRifle_Item",
+        "CameleolineCloak_Item"
       ]
     },
     "UlfarCompanion": {
@@ -462,7 +505,15 @@
         "CompensatorAstartesGloves_Item",
         "PowerGloves_Item",
         "IronCape_Item",
-        "RecoilGloves_Item"
+        "RecoilGloves_Item",
+        "HeavyAstarterBoots_Item",
+        "ShroudOfDauntlessness_Item",
+        "WolfPeltCloak_Item",
+        "WolfToothNecklaces_Item",
+        "PairHolster_Item",
+        "AstartesBoltPistolT2_Item",
+        "AstartesCombatKnife_Item",
+        "DLC4_BloodAngels_AstartesRing_Item"
       ]
     },
     "MarazhaiCompanion": {
@@ -492,7 +543,16 @@
         "DrukhariPowerSword_Item",
         "FencingBoots_Item",
         "CamoCloak_Item",
-        "InertiaBoots_Item"
+        "InertiaBoots_Item",
+        "DjinBladeYremeriss_Item",
+        "DjinBladeUniqueCh4_Item",
+        "BloodseekerKlaive_Item",
+        "HekatariiBloodthirstBlade_Item",
+        "IncubusBladeArmour_Item",
+        "SwiftshroudCloak_Item",
+        "SlicingSymbol_Item",
+        "NotesOnWeaknesses_Item",
+        "UndyingRage_Item"
       ]
     },
     "KibellahCompanion": {
@@ -529,9 +589,17 @@
         "DeathCultBladeUnique1_Item",
         "DeathCultKnifeUnique_Item",
         "FencingBoots_Item",
-        "ParryingGloves_Item",
         "SwashbucklerCloak_Item",
-        "FencingBodyglove_Item"
+        "FencingBodyglove_Item",
+        "CarmineCrown_Item",
+        "HandOfAvolius_Item",
+        "AnatomistsAmulet_Item",
+        "AnatomicalDiagnostor_Item",
+        "Diagnostor_Item",
+        "NavyBreacherBoots_Item",
+        "CapeOfDeath_Item",
+        "BlackhazeVenomBlade_Item",
+        "InertiaBoots_Item"
       ]
     },
     "SolomorneCompanion": {
@@ -564,13 +632,18 @@
         "BayonetChainKnife_Item",
         "ArbitesMarshallHelmet_Item",
         "RecoilGloves_Item",
-        "IronCape_Item"
+        "IronCape_Item",
+        "DemolitionInstructions_Item",
+        "ElasticGloves_Item",
+        "SteelGuidance_Item",
+        "IroncladArgument_Item",
+        "NavyBreacherBoots_Item"
       ]
     },
     "StellaCompanion": {
       "ArmorPreference": "Heavy",
       "PrimaryWeaponStyle": "BluntHammer",
-      "SecondaryWeaponStyle": "None",
+      "SecondaryWeaponStyle": "TwoHandedHammer",
       "RolePriority": 96,
       "StatKeywords": [
         "Zealot",
@@ -581,20 +654,27 @@
         "Faith",
         "Power",
         "Heavy",
-        "Resolve"
+        "Resolve",
+        "Psyker",
+        "Warp"
       ],
       "BisItems": [
         "DLC4_Zealot_Back_Ch4_Item",
         "DLC4_Zealot_Boots_Ch4_Item",
         "DLC4_Zealot_Gloves_Ch4_Item",
         "DLC4_Zealot_Neck_Ch4_Item",
-        "DLC4_Hammer_TH_Unique_Ch4_V1_Item",
-        "DLC4_Hammer_TH_Unique_Ch4_V2_Item",
+        "Requiemator_Item",
+        "WarpSurgeBrooch_Item",
+        "HandOfOffense_Item",
+        "PsyFocus_Item",
+        "ThassertiumMask_Item",
         "DLC4_Hammer_OH_Unique_Ch4_V1_Item",
         "DLC4_Hammer_OH_Unique_Ch4_V2_Item",
         "DLC4_Hammer_OH_Unique_Ch4_V3_Item",
-        "DLC4_Hammer_TH_Unique_Ch2_02_Item",
         "DLC4_Hammer_OH_Unique_Ch2_01_Item",
+        "DLC4_Hammer_TH_Unique_Ch4_V1_Item",
+        "DLC4_Hammer_TH_Unique_Ch4_V2_Item",
+        "DLC4_Hammer_TH_Unique_Ch2_02_Item",
         "OrderGift_Hammer_Item",
         "Mjodlner_Hammer_Item",
         "RoaringThunder_ThunderHammer_Item",
@@ -604,6 +684,10 @@
         "BloodySacramentPowerMaul_Item",
         "BonebreakingMaul_PowerMaul_Item",
         "CoffinmakersSledgeMaul_Item",
+        "PurityOfHumanity_PowerArmor_Item",
+        "DragonScalePowerArmour_Item",
+        "ImpulseBoots_Item",
+        "AugmentedlGloves_Item",
         "DLC4_Zealot_Hat_Ch2_Item",
         "DLC4_Zealot_Ring_Ch2_Item",
         "DLC4_Zealot_Back_Ch2_Item",
@@ -614,8 +698,7 @@
         "Miraculist_Sanctic_Amulet_Item",
         "Miraculist_Sanctic_Ring_Ch4_Item",
         "Miraculist_Pyromancy_Amulet_Item",
-        "Miraculist_Pyromancy_Ring_Ch4_Item",
-        "DragonScalePowerArmour_Item"
+        "Miraculist_Pyromancy_Ring_Ch4_Item"
       ]
     },
     "EogannCompanion": {
@@ -657,7 +740,10 @@
         "OmnissiahAxeT2CH4_Item",
         "ServoSkullAntigraviticImpeller_Item",
         "OverchargeGloves_Item",
-        "OmnissianHolySymbol_Item"
+        "OmnissianHolySymbol_Item",
+        "PortativeManipulator_Item",
+        "HaddPatternDataLoom_Item",
+        "DLC4_Eogann_Insanity_Gloves_Item"
       ]
     },
     "Chorda_Companion": {
@@ -693,7 +779,6 @@
         "Hammer",
         "Axe",
         "Malpian",
-        "Swashbuckler",
         "Fencing",
         "Iron"
       ],
@@ -702,7 +787,6 @@
         "RoaringThunder_ThunderHammer_Item",
         "PowerClaymoreCH04Unique_Item",
         "MalpianShroud_Item",
-        "SwashbucklerCloak_Item",
         "IronCape_Item",
         "FencingBoots_Item"
       ]
@@ -743,7 +827,6 @@
       ],
       "BisItems": [
         "FencingBoots_Item",
-        "SwashbucklerCloak_Item",
         "IronCape_Item"
       ]
     },
@@ -817,8 +900,7 @@
       ],
       "BisItems": [
         "FencingBoots_Item",
-        "FencingBodyglove_Item",
-        "ParryingGloves_Item"
+        "FencingBodyglove_Item"
       ]
     },
     "Zealot_CareerPath": {
@@ -839,6 +921,165 @@
         "ZealotCloak_Item",
         "OrderGift_Hammer_Item",
         "RoaringThunder_ThunderHammer_Item"
+      ]
+    },
+    "abelard_archmilitant": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 96,
+      "StatKeywords": [
+        "Malpian",
+        "Manipulator",
+        "Combi",
+        "Veteran",
+        "Power",
+        "Axe",
+        "Sword",
+        "Hammer",
+        "Swashbuckler",
+        "Heavy",
+        "Armour"
+      ],
+      "BisItems": [
+        "MalpianShroud_Item",
+        "InvigoratingResolve_Item",
+        "BladesCloneField_Item",
+        "CombatManipulator_Item",
+        "MilitaryCombiTool_Item",
+        "VeteranBoots_Item",
+        "InertiaBoots_Item",
+        "PurityOfHumanity_PowerArmor_Item",
+        "DragonScalePowerArmour_Item",
+        "PowerAxeCH04Unique_Item",
+        "BladeOfMalice_Item",
+        "Epiphany_PowerSword_Item",
+        "RoaringThunder_ThunderHammer_Item",
+        "ThunderHammerCognatius_Item",
+        "PowerClaymoreCH04Unique_Item",
+        "SwashbucklerCloak_Item",
+        "AdaptiveGauntlets_Item",
+        "AugmentedlGloves_Item"
+      ]
+    },
+    "yrliet_assassin": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "Sniper",
+      "SecondaryWeaponStyle": "DualMelee",
+      "RolePriority": 95,
+      "StatKeywords": [
+        "Aeldari",
+        "Sniper",
+        "Camo",
+        "Marksman",
+        "LongRifle",
+        "Dodge",
+        "Perception",
+        "Crit",
+        "Assassin"
+      ],
+      "BisItems": [
+        "CamoCloak_Item",
+        "CameleolineCloak_Item",
+        "WraithboneNecklace_Item",
+        "DeadeyeVisor_Item",
+        "TargetDesignatorUtility_Item",
+        "DLC4_AeldariRing_Item",
+        "NotesOnWeaknesses_Item",
+        "SniperGloves_Item",
+        "EliteMarksmanGloves_Item",
+        "AeldariScout_LongRifle_Item",
+        "LongRifleUniqueCh3V1_Item",
+        "SilenceofShaeilLongRifle_Item",
+        "DeadshotSplinterRifle_Item",
+        "MarksmanRifle_Item",
+        "SharpshooterBoots_Item",
+        "InertiaBoots_Item"
+      ]
+    },
+    "kibellah_archmilitant": {
+      "ArmorPreference": "LightDodge",
+      "PrimaryWeaponStyle": "DualMelee",
+      "SecondaryWeaponStyle": "TwoHandedMelee",
+      "RolePriority": 99,
+      "StatKeywords": [
+        "DeathCult",
+        "Kibellah",
+        "Duellist",
+        "Fencing",
+        "Dodge",
+        "Sword",
+        "Blade",
+        "Parry",
+        "Crit",
+        "Veteran"
+      ],
+      "BisItems": [
+        "DLC4_Kibellah_Insanity_Boots_Item",
+        "ArmorOfDeathCultChampion_Item",
+        "ReapersDeathCultArmour_Item",
+        "SanctifiedDeathCultArmour_Item",
+        "EliteDeathCultArmour_Item",
+        "DeathCultSwordCH4Unique1_Item",
+        "DeathCultSwordCH4Unique2_Item",
+        "DeathCultPowerBladeUnique_Item",
+        "DeathCultPowerBladeUnique1_Item",
+        "AutoStriking_PowerSword_Item",
+        "DuelingSword_Item",
+        "BlackhazeVenomBlade_Item",
+        "MalpianShroud_Item",
+        "InvigoratingResolve_Item",
+        "FencingBoots_Item",
+        "InertiaBoots_Item",
+        "AugmentedlGloves_Item",
+        "SwashbucklerCloak_Item",
+        "BladeMasteryGloves_Item"
+      ]
+    },
+    "eogunn_strategist": {
+      "ArmorPreference": "Heavy",
+      "PrimaryWeaponStyle": "MeltaAndOmnissianAxe",
+      "SecondaryWeaponStyle": "ArcAndOmnissianAxe",
+      "RolePriority": 95,
+      "StatKeywords": [
+        "Manipulus",
+        "Melta",
+        "Arc",
+        "Omnissian",
+        "Mechanicus",
+        "Chrono",
+        "Intelligence",
+        "Fellowship",
+        "Strategist"
+      ],
+      "BisItems": [
+        "ManipulusHeadCh4_Item",
+        "ManipulusGlovesCh4_Item",
+        "ManipulusNeckCh4_Item",
+        "ManipulusRingCh4P1_Item",
+        "ManipulusRingCh4P2_Item",
+        "ManipulusHeadCh2_Item",
+        "ManipulusGlovesCh2_Item",
+        "ManipulusNeckCh2_Item",
+        "ManipulusRingCh2P1_Item",
+        "ManipulusRingCh2P2_Item",
+        "MeltaCH4Unique_Item",
+        "MeltaT2CH4_variation2_Item",
+        "MeltaT2CH4_Item",
+        "ArcRifleCH4Unique_Item",
+        "ArcRifleUniqueCh4V1_Item",
+        "DLC3_DL_Exalt117_ArcRifle_Item",
+        "DLC3_OP_Dogmatic_Technomat_ArcRifle_Item",
+        "OmnissiahAxe_Mani_Item",
+        "HandOfXenocide_OmnissiahAxe_Item",
+        "DLC3_OP_Xenarite_TechPriest_OmnissiahAxe_Item",
+        "OmnissiahAxeCH04Unique_Item",
+        "OmnissiahAxeT2CH4_Item",
+        "PortativeManipulator_Item",
+        "HaddPatternDataLoom_Item",
+        "DLC4_Eogann_Insanity_Gloves_Item",
+        "CommandersChrono_Item",
+        "OmnissianHolySymbol_Item"
       ]
     }
   }
