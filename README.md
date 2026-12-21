@@ -1,5 +1,9 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
+> **v2.3.2 重磅升级 / UPDATE v2.3.2 — 全员内置 Revan619 v1.7 不公（Unfair）1–55 级逐级精准 BD + 百宝袋无限制免疫！**
+> - **全 26 套内置 BD 升级为 1–55 级逐级精准配装（`LevelPicks`）**：完整接入 **[Revan619 v1.7 (DLC4) Unfair Builds](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** 逐级表，覆盖全部 **17 名队友 + 4 套二阶备选预设 + 5 套主角预设**（共 26 套，100% 精准校验无遗漏词条）；彻底解决旧版优先级池导致阿洁塔前 15 级抢点多余武器/护甲专精的问题！同时新增职业槽 vs 通用槽防抢占机制与中途接管补点扫描（老存档中途启用也能平滑补齐关键核心天赋）。
+> - **免疫 ToyBox「装备槽无限制」冲突 & 隐藏遗留槽自动救回**：移除《开拓者》引擎遗留的 4 个不可见槽位（`Glasses/Wrist/Belt/Shirt`），并在调用 `CanInsertItem` 前按 `BlueprintItemEquipment*` 子类严格白名单校验——即便玩家开启 ToyBox 忽略装备限制，也绝不再把头盔塞进隐藏槽或把普通货物装到身上，且一键分装会自动将已卡装备救回共享仓库并穿回正确槽位！
+>
 > **v2.3.1 热修复 / HOTFIX v2.3.1**：新增 `WeaponSetsUtils.IsWeaponSetVisible` 隐藏武器栏防护，彻底修复 DLC3 伊奥贡隐藏 Set 2 吞装备问题并**自动救回**已卡武器至共享仓库；同时从伊奥贡 `BisItems` 移除 1 级初始白板斧 `OmnissiahAxe_Mani_Item`。
 >
 > **v2.3.0 重磅升级 / MAJOR UPDATE v2.3.0 — 队友二阶职业双流派二选一 + v1.7 (DLC4) 配装与智能分装全面进化！**
@@ -11,7 +15,7 @@
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.1)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.2)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -54,7 +58,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.1.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.2.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -199,6 +203,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
+> **UPDATE v2.3.2 — Full Revan619 v1.7 (DLC4) Unfair Exact Lv.1–55 Built-In Presets + ToyBox "No Equipment Restrictions" Immunity!**
+> - **All 26 Built-In Presets Upgraded to Exact Lv.1–55 `LevelPicks`**: Compiles **[Revan619's v1.7 (DLC4) Unfair Builds](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** into exact level-by-level `LevelPicks` across all **17 Companions + 4 Tier-2 Alt Presets + 5 PC Builds** (0 unresolved entries), eliminating early proficiency bloat (such as Argenta spending Tier-1 slots on extra weapon/armour proficiencies). Adds career-agnostic `Stat:*` matching, Archetype-vs-Common slot tie-breaking, and a mid-save chronological catch-up scan (`Lv.1..N-1`).
+> - **ToyBox "No Equipment Restrictions" Immunity & Hidden Legacy-Slot Rescue**: Removes the 4 invisible Pathfinder legacy slots (`Glasses`/`Wrist`/`Belt`/`Shirt`) from Auto-Equip and enforces strict per-slot `BlueprintItemEquipment*` subtype whitelisting before `CanInsertItem` — preventing helmets from vanishing into hidden slots and preventing cargo/goods from ever being equipped even with ToyBox slot restrictions disabled, while automatically rescuing any previously trapped items back to shared stash.
+>
 > **HOTFIX v2.3.1**: Guards hidden Weapon Set 2 slots via `WeaponSetsUtils.IsWeaponSetVisible` — fixing DLC3 Eogunn (Manipulus) trapping weapons inside his invisible Set 2 and **automatically rescuing** previously trapped weapons back to the shared stash — and removes the Lv.1 starter clone `OmnissiahAxe_Mani_Item` from Eogunn's `BisItems`.
 >
 > **MAJOR UPDATE v2.3.0 — Companion 2-Way Tier-2 Presets, Revan619 v1.7 (DLC4) Meta & Deep Auto-Equip Audit!** Adds a dedicated **Section 3: Companion Tier-2 Build Presets (2-Way Choice)** for Abelard (`Vanguard` / `Arch-Militant`), Yrliet (`Bounty Hunter` / `Assassin`), Kibellah (`Executioner` / `Arch-Militant`), and Eogunn (`Overseer` / `Grand Strategist`) with automatic mid-save Tier-2 detection (while keeping imported `rt-planner` overrides at highest priority). Upgrades default Stella to Psyker Conduit (`Dual 1H Hammers` + `2H Hammer`), adds `GrenadeLauncher` / `TwoHandedHammer` / `MeltaAndOmnissianAxe` weapon styles plus `W_DUAL_MELEE` / `W_DUAL_PISTOL` / `W_AREA` / `REQ_FACT` gating across **948 tagged items & 32 gear profiles**, handles Solomorne's Shotgun+Shield & Grenade Launcher setups, fixes 50 blueprint tag/dead-item misassignments (`DeathCult` party buff, `ForceSword` non-psyker, `PowerArmour` light-dodge flip, `SwashbucklerCloak` dual-melee gate, `ParryingGloves`, `DeadeyeVisor`, `VolitionInhibitor`, `XenoEmitter`, `BootsOfKarskin`, `CommissarsAquila`), and guards pet respecs! Huge thanks to **[Revan619](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** for the v1.7 (DLC4) meta builds, Nexus user **`galedekarios`** for sharing the 14 `rt-planner` codes, and **[AOIKAMI1](https://github.com/AOIKAMI1)** (Nexus: **`DEATHBLUE1KAMI`**)!
@@ -238,7 +246,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.3.1.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.3.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\

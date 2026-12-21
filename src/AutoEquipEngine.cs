@@ -1520,7 +1520,9 @@ namespace AutoLevelUpPro
             _lastUndoSnapshot = snaps;
         }
 
-        // Explicitly lists ONLY non-implant equipment slots (Augments / QuickSlots / Mechadendrites are NEVER touched!)
+        // Explicitly lists ONLY real visible Rogue Trader non-implant equipment slots
+        // (Augments / QuickSlots / Mechadendrites are NEVER touched; invisible Pathfinder legacy slots
+        // Glasses / Wrist / Belt / Shirt are excluded to stay 100% immune to ToyBox "No Equipment Restrictions"!).
         // For Pets/Familiars, manages ONLY their PetProtocol chip slot.
         private static List<ItemSlot> GetManagedNonWeaponSlots(BaseUnitEntity unit, PartUnitBody body)
         {
@@ -1533,17 +1535,83 @@ namespace AutoLevelUpPro
             }
             if (body.Armor != null) list.Add(body.Armor);
             if (body.Head != null) list.Add(body.Head);
-            if (body.Glasses != null) list.Add(body.Glasses);
             if (body.Neck != null) list.Add(body.Neck);
             if (body.Shoulders != null) list.Add(body.Shoulders);
             if (body.Gloves != null) list.Add(body.Gloves);
             if (body.Feet != null) list.Add(body.Feet);
             if (body.Ring1 != null) list.Add(body.Ring1);
             if (body.Ring2 != null) list.Add(body.Ring2);
-            if (body.Wrist != null) list.Add(body.Wrist);
-            if (body.Belt != null) list.Add(body.Belt);
-            if (body.Shirt != null) list.Add(body.Shirt);
             return list;
+        }
+
+        private static bool MatchesSlotBlueprintType(PartUnitBody body, ItemSlot slot, ItemEntity item)
+        {
+            if (body == null || slot == null || item == null || item.Blueprint == null) return false;
+            BlueprintItem bp = item.Blueprint;
+            if (slot == body.Armor) return bp is BlueprintItemArmor;
+            if (slot == body.Head) return bp is BlueprintItemEquipmentHead;
+            if (slot == body.Neck) return bp is BlueprintItemEquipmentNeck;
+            if (slot == body.Shoulders) return bp is BlueprintItemEquipmentShoulders;
+            if (slot == body.Gloves) return bp is BlueprintItemEquipmentGloves;
+            if (slot == body.Feet) return bp is BlueprintItemEquipmentFeet;
+            if (slot == body.Ring1 || slot == body.Ring2) return bp is BlueprintItemEquipmentRing;
+            if (slot == body.PetProtocol) return bp is BlueprintItemEquipmentPetProtocol;
+            if (slot is HandSlot) return (bp is BlueprintItemWeapon) || (bp is BlueprintItemShield);
+            return false;
+        }
+
+        // Auto-rescue items trapped inside invisible Pathfinder legacy slots (Glasses / Wrist / Belt / Shirt)
+        // OR wrong-type items (e.g. Cargo/Goods) stuck in visible slots when a player previously ran Auto-Equip
+        // with ToyBox "No Equipment Restrictions" enabled.
+        private static int RescueInvisibleLegacySlots(List<BaseUnitEntity> group)
+        {
+            if (group == null) return 0;
+            int rescued = 0;
+            for (int i = 0; i < group.Count; i++)
+            {
+                BaseUnitEntity u = group[i];
+                if (u == null || u.Body == null) continue;
+                PartUnitBody body = u.Body;
+                if (!u.IsPet)
+                {
+                    ItemSlot[] hidden = new ItemSlot[] { body.Glasses, body.Wrist, body.Belt, body.Shirt };
+                    for (int s = 0; s < hidden.Length; s++)
+                    {
+                        ItemSlot sl = hidden[s];
+                        if (sl == null || !sl.HasItem || !sl.CanRemoveItem()) continue;
+                        ItemEntity trapped = sl.MaybeItem;
+                        if (trapped == null || trapped.IsNonRemovable) continue;
+                        string lbl = GetSlotLabel(body, sl);
+                        try
+                        {
+                            sl.RemoveItem(false, false);
+                            rescued++;
+                            AddLog(string.Format("{0} [HiddenLegacy:{1}]: Rescued {2} -> Stash", u.CharacterName, lbl, trapped.Name));
+                        }
+                        catch { }
+                    }
+                }
+                List<ItemSlot> visibleSlots = GetManagedNonWeaponSlots(u, body);
+                for (int v = 0; v < visibleSlots.Count; v++)
+                {
+                    ItemSlot vsl = visibleSlots[v];
+                    if (vsl == null || !vsl.HasItem || !vsl.CanRemoveItem()) continue;
+                    ItemEntity eq = vsl.MaybeItem;
+                    if (eq == null || eq.IsNonRemovable) continue;
+                    if (!MatchesSlotBlueprintType(body, vsl, eq))
+                    {
+                        string lbl = GetSlotLabel(body, vsl);
+                        try
+                        {
+                            vsl.RemoveItem(false, false);
+                            rescued++;
+                            AddLog(string.Format("{0} [InvalidSlotItem:{1}]: Rescued {2} -> Stash", u.CharacterName, lbl, eq.Name));
+                        }
+                        catch { }
+                    }
+                }
+            }
+            return rescued;
         }
 
         private static string GetSlotLabel(PartUnitBody body, ItemSlot slot)
@@ -1564,9 +1632,25 @@ namespace AutoLevelUpPro
             return "Slot";
         }
 
+        private static bool IsEquippableBlueprint(BlueprintItem bp)
+        {
+            if (bp == null) return false;
+            return (bp is BlueprintItemArmor) ||
+                   (bp is BlueprintItemWeapon) ||
+                   (bp is BlueprintItemShield) ||
+                   (bp is BlueprintItemEquipmentHead) ||
+                   (bp is BlueprintItemEquipmentNeck) ||
+                   (bp is BlueprintItemEquipmentShoulders) ||
+                   (bp is BlueprintItemEquipmentGloves) ||
+                   (bp is BlueprintItemEquipmentFeet) ||
+                   (bp is BlueprintItemEquipmentRing) ||
+                   (bp is BlueprintItemEquipmentPetProtocol);
+        }
+
         private static bool IsItemAllowed(ItemEntity item)
         {
             if (item == null || item.Blueprint == null) return false;
+            if (!IsEquippableBlueprint(item.Blueprint)) return false;
             if (item.ToCargoAutomatically) return false;
             if (item.IsNonRemovable) return false;
 
@@ -1658,6 +1742,10 @@ namespace AutoLevelUpPro
             if (group == null || group.Count == 0) return 0;
 
             int swaps = 0;
+            // First rescue any items previously trapped in invisible legacy slots (e.g. ToyBox "No Equipment Restrictions")
+            // so they re-enter the shared stash pool and can be equipped into their real visible slots immediately!
+            swaps += RescueInvisibleLegacySlots(group);
+
             Dictionary<BaseUnitEntity, GearProfile> profiles = new Dictionary<BaseUnitEntity, GearProfile>();
             for (int i = 0; i < group.Count; i++)
             {
@@ -1739,6 +1827,7 @@ namespace AutoLevelUpPro
                     {
                         ItemEntity item = pool[pIdx];
                         if (claimedItems.Contains(item)) continue;
+                        if (!MatchesSlotBlueprintType(body, slot, item)) continue;
                         if (isArmorSlot)
                         {
                             if (!(item is ItemEntityArmor)) continue;
@@ -2301,7 +2390,8 @@ namespace AutoLevelUpPro
 
         private static bool TrySafeEquip(BaseUnitEntity unit, ItemSlot targetSlot, ItemEntity item, string slotLabel)
         {
-            if (unit == null || targetSlot == null || item == null) return false;
+            if (unit == null || unit.Body == null || targetSlot == null || item == null) return false;
+            if (!MatchesSlotBlueprintType(unit.Body, targetSlot, item)) return false;
             try
             {
                 // Detach from any previous holding slot cleanly first
@@ -3889,6 +3979,18 @@ namespace AutoLevelUpPro
                             if (sl != null && sl.HasItem && sl.MaybeItem.Blueprint != null)
                             {
                                 eqList.Add(string.Format("{0}={1}", GetSlotLabel(u.Body, sl), sl.MaybeItem.Blueprint.name));
+                            }
+                        }
+                        if (!u.IsPet)
+                        {
+                            ItemSlot[] hiddenLegacy = new ItemSlot[] { u.Body.Glasses, u.Body.Wrist, u.Body.Belt, u.Body.Shirt };
+                            for (int hl = 0; hl < hiddenLegacy.Length; hl++)
+                            {
+                                ItemSlot hsl = hiddenLegacy[hl];
+                                if (hsl != null && hsl.HasItem && hsl.MaybeItem.Blueprint != null)
+                                {
+                                    eqList.Add(string.Format("HiddenLegacy_{0}={1}", GetSlotLabel(u.Body, hsl), hsl.MaybeItem.Blueprint.name));
+                                }
                             }
                         }
                         sb.AppendLine("    Equipped: " + (eqList.Count > 0 ? string.Join(", ", eqList.ToArray()) : "(none)"));

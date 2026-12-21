@@ -1006,23 +1006,30 @@ namespace AutoLevelUpPro
                 }
             }
 
-            // 0b. Level-based exact GUID match fallback
+            // 0b. Level-based exact GUID / canonical English name / Stat:* matching
             if (profile.LevelPicks != null && profile.LevelPicks.Count > 0)
             {
                 int charLevel = ComputeCharacterLevel(selection);
-                List<string> levelGuids;
-                if (charLevel > 0 && profile.LevelPicks.TryGetValue(charLevel, out levelGuids) && levelGuids != null)
+                if (charLevel > 0)
                 {
-                    for (int p = 0; p < levelGuids.Count; p++)
+                    List<string> levelTokens;
+                    if (profile.LevelPicks.TryGetValue(charLevel, out levelTokens) && levelTokens != null && levelTokens.Count > 0)
                     {
-                        string wanted = levelGuids[p];
-                        if (string.IsNullOrEmpty(wanted)) continue;
-                        for (int i = 0; i < legalItems.Count; i++)
+                        FeatureSelectionItem? exactLvPick = MatchLevelPickTokens(selection, legalItems, levelTokens, false);
+                        if (exactLvPick.HasValue) return exactLvPick.Value;
+                    }
+
+                    // 0c. Mid-save chronological catch-up scan (for non-stat talent/ability/upgrade slots):
+                    //     if current level's planned pick isn't legal or was already taken, pick the earliest missed planned feature.
+                    if (!IsStatSelectionSlot(legalItems))
+                    {
+                        for (int lv = 1; lv < charLevel; lv++)
                         {
-                            if (legalItems[i].Feature != null &&
-                                string.Equals(legalItems[i].Feature.AssetGuid, wanted, StringComparison.OrdinalIgnoreCase))
+                            List<string> prevTokens;
+                            if (profile.LevelPicks.TryGetValue(lv, out prevTokens) && prevTokens != null && prevTokens.Count > 0)
                             {
-                                return legalItems[i];
+                                FeatureSelectionItem? catchUp = MatchLevelPickTokens(selection, legalItems, prevTokens, true);
+                                if (catchUp.HasValue) return catchUp.Value;
                             }
                         }
                     }
@@ -1030,6 +1037,146 @@ namespace AutoLevelUpPro
             }
 
             return null;
+        }
+
+        private static bool IsStatSelectionSlot(List<FeatureSelectionItem> legalItems)
+        {
+            if (legalItems == null) return false;
+            for (int i = 0; i < legalItems.Count; i++)
+            {
+                BlueprintFeature f = legalItems[i].Feature;
+                if (f is BlueprintAttributeAdvancement || f is BlueprintSkillAdvancement) return true;
+            }
+            return false;
+        }
+
+        private static bool IsLikelyCommonTalent(BlueprintFeature f)
+        {
+            if (f == null) return false;
+            string n = f.name ?? "";
+            string en = GetEnglishFeatureName(f);
+            if (en.IndexOf("Proficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Weapon Expert", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Characteristic Training:", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Base Skill:", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                en.IndexOf("Advanced Skill:", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return true;
+            }
+            if (n.IndexOf("Common", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("WeaponProficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("ArmourProficiency", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("WeaponExpert", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CharacteristicTraining", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private static FeatureSelectionItem? MatchSingleLevelToken(List<FeatureSelectionItem> legalItems, string wanted, bool isStatSlot)
+        {
+            if (string.IsNullOrEmpty(wanted) || legalItems == null) return null;
+
+            if (wanted.StartsWith("Stat:", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!isStatSlot) return null;
+                string statName = wanted.Substring(5);
+                for (int i = 0; i < legalItems.Count; i++)
+                {
+                    BlueprintFeature f = legalItems[i].Feature;
+                    BlueprintAttributeAdvancement attr = f as BlueprintAttributeAdvancement;
+                    if (attr != null && string.Equals(attr.Stat.ToString(), statName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return legalItems[i];
+                    }
+                    BlueprintSkillAdvancement sk = f as BlueprintSkillAdvancement;
+                    if (sk != null && string.Equals(sk.Stat.ToString(), statName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return legalItems[i];
+                    }
+                }
+                return null;
+            }
+
+            if (isStatSlot) return null;
+
+            List<string> mappedGuids = null;
+            if (_enNameToGuids != null)
+            {
+                _enNameToGuids.TryGetValue(wanted, out mappedGuids);
+            }
+
+            for (int i = 0; i < legalItems.Count; i++)
+            {
+                BlueprintFeature f = legalItems[i].Feature;
+                if (f == null) continue;
+                string fGuid = f.AssetGuid ?? "";
+
+                if (!string.IsNullOrEmpty(fGuid) && string.Equals(fGuid, wanted, StringComparison.OrdinalIgnoreCase))
+                {
+                    return legalItems[i];
+                }
+                if (mappedGuids != null && !string.IsNullOrEmpty(fGuid))
+                {
+                    for (int g = 0; g < mappedGuids.Count; g++)
+                    {
+                        if (string.Equals(fGuid, mappedGuids[g], StringComparison.OrdinalIgnoreCase))
+                        {
+                            return legalItems[i];
+                        }
+                    }
+                }
+                if (string.Equals(f.name ?? "", wanted, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(GetEnglishFeatureName(f), wanted, StringComparison.OrdinalIgnoreCase))
+                {
+                    return legalItems[i];
+                }
+            }
+            return null;
+        }
+
+        private static FeatureSelectionItem? MatchLevelPickTokens(
+            SelectionStateFeature selection,
+            List<FeatureSelectionItem> legalItems,
+            List<string> tokens,
+            bool skipStatTokens)
+        {
+            if (tokens == null || tokens.Count == 0 || legalItems == null || legalItems.Count == 0) return null;
+
+            bool isStatSlot = IsStatSelectionSlot(legalItems);
+            if (skipStatTokens && isStatSlot) return null;
+
+            string selName = (selection != null && selection.Blueprint != null && selection.Blueprint.name != null)
+                ? selection.Blueprint.name
+                : "";
+            bool isCommonSlot = selName.IndexOf("Common", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            FeatureSelectionItem? firstCommonFallback = null;
+            for (int p = 0; p < tokens.Count; p++)
+            {
+                string tok = tokens[p];
+                if (string.IsNullOrEmpty(tok)) continue;
+                if (skipStatTokens && tok.StartsWith("Stat:", StringComparison.OrdinalIgnoreCase)) continue;
+
+                FeatureSelectionItem? hit = MatchSingleLevelToken(legalItems, tok, isStatSlot);
+                if (!hit.HasValue) continue;
+
+                // In non-Common (Archetype) talent slots, prefer career-specific picks over Common/Proficiency picks
+                // when both are planned at the same level, so the Archetype slot never steals the Common slot's pick.
+                if (!isStatSlot && !isCommonSlot && IsLikelyCommonTalent(hit.Value.Feature))
+                {
+                    if (!firstCommonFallback.HasValue)
+                    {
+                        firstCommonFallback = hit.Value;
+                    }
+                    continue;
+                }
+
+                return hit.Value;
+            }
+
+            return firstCommonFallback;
         }
 
         private static int ComputeCharacterLevel(SelectionStateFeature selection)
