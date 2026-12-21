@@ -3151,7 +3151,15 @@ namespace AutoLevelUpPro
                 score += caps.UsesDualPistol ? 180f : -350f;
             }
             if (HasTag(tags, "W_2H"))      score += caps.Uses2H ? 130f : -240f;
-            if (HasTag(tags, "W_BURST"))   score += caps.UsesBurst ? 180f : -520f;
+            if (HasTag(tags, "W_BURST"))
+            {
+                bool pureBurst = !HasTag(tags, "W_SHIELD") &&
+                                 !HasTag(tags, "S_STR") &&
+                                 !HasTag(tags, "S_ARMOUR") &&
+                                 !HasTag(tags, "S_PARRY");
+                if (!caps.UsesBurst && pureBurst) return -1000f;
+                score += caps.UsesBurst ? 180f : -520f;
+            }
             if (HasTag(tags, "W_FORCE"))   score += caps.UsesForce ? 220f : -500f;
             if (HasTag(tags, "W_ARC"))     score += caps.UsesArc ? 220f : -450f;
             if (HasTag(tags, "W_AREA"))    score += caps.UsesArea ? 180f : -220f;
@@ -3299,8 +3307,8 @@ namespace AutoLevelUpPro
             if (string.Equals(style, "SwordAndShield", StringComparison.OrdinalIgnoreCase))
             {
                 if (!bp.IsMelee) return -600f;
-                // Strongly prefer 1H weapon so Shield fits in off-hand, but gracefully accept backup 2H if no 1H is left
-                if (bp.IsTwoHanded) return 70f;
+                // Strictly require 1H weapon so Shield fits in off-hand (prevents 2H BiS weapons from blocking Shield Mastery builds)
+                if (bp.IsTwoHanded) return -450f;
                 return 240f + ((fam == WeaponFamily.Power || fam == WeaponFamily.Chain || cls == WeaponClassification.Sword || cls == WeaponClassification.MaulOrHammer) ? 80f : 0f);
             }
             if (string.Equals(style, "SwordAndPistol", StringComparison.OrdinalIgnoreCase))

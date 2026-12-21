@@ -172,7 +172,7 @@
     },
     "AbelardCompanion": {
       "ArmorPreference": "Heavy",
-      "PrimaryWeaponStyle": "TwoHandedMelee",
+      "PrimaryWeaponStyle": "SwordAndShield",
       "SecondaryWeaponStyle": "SwordAndShield",
       "RolePriority": 96,
       "StatKeywords": [
@@ -181,8 +181,7 @@
         "Parry",
         "Heavy",
         "Power",
-        "Thunder",
-        "Hammer",
+        "Shield",
         "Iron",
         "Vanguard",
         "Armour"
@@ -191,11 +190,6 @@
         "MalpianShroud_Item",
         "FencingBoots_Item",
         "DragonScalePowerArmour_Item",
-        "RoaringThunder_ThunderHammer_Item",
-        "ThunderHammerCognatius_Item",
-        "ThunderHammerT2CH4_Item",
-        "PowerClaymoreCH04Unique_Item",
-        "PowerClaymoreFaith_Item",
         "IronCape_Item",
         "TempestusCarapace4_Item",
         "InvigoratingResolve_Item",

@@ -1,5 +1,7 @@
 # Auto Level-Up & Smart Auto-Equip / 智能自动加点与一键分装
 
+> **v2.3.3 终极细节打磨 / POLISH v2.3.3**：补标 `RecoilGloves_Item`（`W_BURST,RANGED_ONLY`）并在 `ScoreAccessory` 中对纯连射饰品增加 `!UsesBurst` 硬拦截（未持连射武器时绝不再误穿精英背包/后坐力手套）；强化 `SwordAndShield` 风格严格排除双手武器并同步先锋阿贝拉德 `PrimaryWeaponStyle` 为 `SwordAndShield`，确保盾牌精通先锋稳拿单手武器+盾牌。
+>
 > **v2.3.2 重磅升级 / UPDATE v2.3.2 — 全员内置 Revan619 v1.7 不公（Unfair）1–55 级逐级精准 BD + 百宝袋无限制免疫！**
 > - **全 26 套内置 BD 升级为 1–55 级逐级精准配装（`LevelPicks`）**：完整接入 **[Revan619 v1.7 (DLC4) Unfair Builds](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** 逐级表，覆盖全部 **17 名队友 + 4 套二阶备选预设 + 5 套主角预设**（共 26 套，100% 精准校验无遗漏词条）；彻底解决旧版优先级池导致阿洁塔前 15 级抢点多余武器/护甲专精的问题！同时新增职业槽 vs 通用槽防抢占机制与中途接管补点扫描（老存档中途启用也能平滑补齐关键核心天赋）。
 > - **免疫 ToyBox「装备槽无限制」冲突 & 隐藏遗留槽自动救回**：移除《开拓者》引擎遗留的 4 个不可见槽位（`Glasses/Wrist/Belt/Shirt`），并在调用 `CanInsertItem` 前按 `BlueprintItemEquipment*` 子类严格白名单校验——即便玩家开启 ToyBox 忽略装备限制，也绝不再把头盔塞进隐藏槽或把普通货物装到身上，且一键分装会自动将已卡装备救回共享仓库并穿回正确槽位！
@@ -15,7 +17,7 @@
 >
 > **Links / 相关链接**：
 > - **Nexus Mods（N 网发布页）**：[Auto Level-Up and Auto-Equip - Meta Builds (DLC1-DLC4) on Nexus Mods](https://www.nexusmods.com/warhammer40kroguetrader/mods/737)
-> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.2)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
+> - **GitHub Releases 下载**：[点击前往下载最新版 (v2.3.3)](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases)
 
 ---
 
@@ -58,7 +60,7 @@
 
 ### 安装方法
 
-1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.2.zip`。
+1. 前往 [Releases 页面](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases) 下载 `AutoLevelUpPro_2.3.3.zip`。
 2. 解压到《行商浪人》内置 Unity Mod Manager 目录（无需安装外部 UMM 工具）：
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
@@ -203,6 +205,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ## English
 
+> **POLISH v2.3.3**: Tags `RecoilGloves_Item` (`W_BURST,RANGED_ONLY`) and hard-gates pure burst-only accessories when `!caps.UsesBurst` (preventing non-burst carriers from equipping burst backpacks/recoil gloves even if listed in `BisItems`); enforces strict 1H requirement for `SwordAndShield` and updates Vanguard `AbelardCompanion` to `PrimaryWeaponStyle = "SwordAndShield"` so Shield Mastery tanks always pair a 1H weapon with a Shield.
+>
 > **UPDATE v2.3.2 — Full Revan619 v1.7 (DLC4) Unfair Exact Lv.1–55 Built-In Presets + ToyBox "No Equipment Restrictions" Immunity!**
 > - **All 26 Built-In Presets Upgraded to Exact Lv.1–55 `LevelPicks`**: Compiles **[Revan619's v1.7 (DLC4) Unfair Builds](https://docs.google.com/spreadsheets/d/1rskX4sYcNm6Wqt4rtm8EQqRR4__yrEuxCEzjwoKlHOY/edit)** into exact level-by-level `LevelPicks` across all **17 Companions + 4 Tier-2 Alt Presets + 5 PC Builds** (0 unresolved entries), eliminating early proficiency bloat (such as Argenta spending Tier-1 slots on extra weapon/armour proficiencies). Adds career-agnostic `Stat:*` matching, Archetype-vs-Common slot tie-breaking, and a mid-save chronological catch-up scan (`Lv.1..N-1`).
 > - **ToyBox "No Equipment Restrictions" Immunity & Hidden Legacy-Slot Rescue**: Removes the 4 invisible Pathfinder legacy slots (`Glasses`/`Wrist`/`Belt`/`Shirt`) from Auto-Equip and enforces strict per-slot `BlueprintItemEquipment*` subtype whitelisting before `CanInsertItem` — preventing helmets from vanishing into hidden slots and preventing cargo/goods from ever being equipped even with ToyBox slot restrictions disabled, while automatically rescuing any previously trapped items back to shared stash.
@@ -246,7 +250,7 @@ A **Warhammer 40,000: Rogue Trader** (v1.7.0+ / Base Game + DLC1 *Void Shadows* 
 
 ### Installation
 
-1. Download `AutoLevelUpPro_2.3.2.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
+1. Download `AutoLevelUpPro_2.3.3.zip` from [Releases](https://github.com/April142521/RogueTrader-AutoLevelUpPro/releases).
 2. Extract into your game's built-in Unity Mod Manager folder (no external UMM installer required):
    ```text
    %USERPROFILE%\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager\AutoLevelUpPro\
