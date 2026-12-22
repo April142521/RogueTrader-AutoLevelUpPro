@@ -1,3 +1,6 @@
+// Attribution: This C# build-code decoder (and Builds/rt_planner_map.json) is a C# port/adaptation
+// based on AlterAsc's JavaScript decoding code and data tables from the WH40K Rogue Trader Character
+// Planner (https://rt-planner.pages.dev/ | https://github.com/alterasc).
 using System;
 using System.Collections.Generic;
 using System.IO;
